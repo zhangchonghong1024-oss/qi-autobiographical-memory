@@ -4,7 +4,7 @@
 
 ## 再分发前
 
-这个仓库是「栖 · 自传体记忆系统」的私有审阅版。项目名称与内部源码的历史命名分开保留。`autobiography-darkroom` 是独立内核既有的包名，部分读本仍沿用“回忆暗房”。根包标有 `private: true`，没有配置自动发布。
+这个仓库是「栖-自传体记忆系统」的私有审阅版。项目名称与内部源码的历史命名分开保留。`autobiography-darkroom` 是独立内核既有的包名，部分读本仍沿用“回忆暗房”。根包标有 `private: true`，没有配置自动发布。
 
 - [LICENSE](LICENSE) 原样保留日用工程携带的 MIT 版权、许可声明与上游说明。早期桥接与第三方运行时的说明保留其原始语境，不能据此推断本仓库包含那些服务。
 - [SurfCore](https://github.com/Mieksido/surfcore) 的历史移植或启发见 [联想](src/memory-associate.js)、[容量](src/memory-capacity.js)、[分析索引](src/memory-analysis-index.js)，参阅[上游许可](https://github.com/Mieksido/surfcore/blob/main/LICENSE)。保留原始署名与声明。公开发行前需再次检查每项来源和授权范围。

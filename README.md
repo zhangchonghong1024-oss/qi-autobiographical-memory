@@ -2,7 +2,7 @@
   <img src="art/spring-bay.png" width="100%" alt="樱花落进翻开的相册。海湾的灯塔，也在去年留下的照片里。">
 </p>
 
-<h1 align="center">栖 · 自传体记忆系统</h1>
+<h1 align="center">栖-自传体记忆系统</h1>
 
 <p align="center"><em>Qi　/　Autobiographical Memory</em>　·　<code>0.43.0-rc.1</code></p>
 
