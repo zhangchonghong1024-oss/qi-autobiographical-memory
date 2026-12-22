@@ -1,0 +1,3455 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>底片上的白线 · 回忆暗房</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper:#f7f5ed; --ink:#122f38; --blue:#225766; --muted:#50646a;
+      --rule:#c5cec7; --warm:#9c391e; --orange:#c8562d; --cool:#dce9e7;
+      --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+      --mono:"SFMono-Regular","Cascadia Mono","Consolas",monospace;
+    }
+    * { box-sizing:border-box }
+    body { margin:0; color:var(--ink); background:var(--paper); font:16px/1.55 system-ui,"PingFang SC","Microsoft YaHei",sans-serif }
+    main, header, footer { width:min(1100px,92%); margin-inline:auto }
+    button, input { font:inherit; color:inherit; border-radius:0 }
+    button { background:none; border:none; cursor:pointer; padding:0 }
+    :focus-visible { outline:3px solid var(--orange); outline-offset:4px }
+    h1,h2,p,figure,blockquote { margin:0 }
+    header,footer,.line,.top,.tools,.switch,.entry-top,.brand,.reset { display:flex; align-items:center; justify-content:space-between; gap:12px }
+    header { min-height:68px; border-bottom:1px solid var(--rule) }
+    .brand { gap:11px; font:700 21px var(--serif); letter-spacing:.11em }
+    .brand svg { width:38px }
+    .reset { gap:6px; font-size:14px; min-height:40px; color:var(--blue) }
+    .reset:hover,summary:hover { color:var(--warm) }
+    .top { gap:22px }
+    .small,footer { color:var(--muted); font-size:13px }
+    .intro { display:grid; grid-template-columns:44% minmax(0,1fr); gap:clamp(28px,5vw,70px); padding:28px 0 }
+    figure { background:#0b2b3a; position:relative; overflow:hidden; border-radius:3px; isolation:isolate }
+    figure>svg { display:block; position:absolute; inset:0; width:100%; height:100%; z-index:-1 }
+    figcaption { display:flex; justify-content:space-between; align-items:center; position:absolute; bottom:16px; left:5%; right:5%; color:#fff5db; font-size:12px; letter-spacing:.12em }
+    .mono, time, .day { font:13px var(--mono); letter-spacing:.04em }
+    .eyebrow { font-size:12px; font-weight:600; letter-spacing:.18em; color:var(--warm) }
+    h1 { margin:5px 0 9px; font:700 clamp(34px,4vw,49px)/1.2 var(--serif); letter-spacing:.03em }
+    .lead { line-height:1.75; text-wrap:pretty }
+    .when { margin-top:20px }
+    .when label { font-size:14px; font-weight:650 }
+    output { color:var(--warm); font-size:14px; font-weight:600 }
+    .range { margin:1px 18px 0 }
+    input[type="range"] { display:block; margin:0; width:100%; cursor:pointer; accent-color:var(--warm); height:30px }
+    .dates { display:flex; justify-content:space-between; margin-top:-5px }
+    .day { font-size:14px; min-height:29px; width:52px; color:var(--muted) }
+    .day[aria-pressed="true"] { color:var(--warm); font-weight:800; text-decoration:underline; text-underline-offset:4px }
+    .switch { cursor:pointer; margin-top:14px; min-height:44px; justify-content:start; gap:10px; flex-wrap:wrap; font-size:14px; border-top:1px dashed var(--rule); padding-top:10px }
+    .switch input { accent-color:var(--warm); width:19px; height:19px; margin:0; cursor:pointer }
+    .switch span { font-weight:650 }
+    .tools { gap:8px; padding:17px 0; border-bottom:1px solid var(--rule) }
+    .presets { display:flex; flex-wrap:wrap; gap:2px }
+    .presets button { font-size:15px; padding:9px clamp(8px,1.15vw,16px); min-height:44px; border-radius:3px; font-weight:550 }
+    .presets button:hover { background:var(--cool) }
+    .presets button[aria-pressed="true"] { background:var(--ink); color:white }
+    form { display:flex; flex:1; max-width:310px; min-width:225px; height:44px; border:1px solid #778f92; background:#fffef8; border-radius:3px }
+    form input { background:transparent; padding:0 12px; min-width:0; flex:1; border:none }
+    form input::placeholder { font-size:14px; color:#627073 }
+    form button { display:grid; place-items:center; width:44px; background:var(--blue); color:white }
+    form button:hover { background:var(--ink) }
+    form input:focus-visible { outline-offset:0 }
+    form[aria-current] { box-shadow:0 0 0 2px var(--ink) }
+    #error { margin:12px 0; color:var(--warm); font-weight:550 }
+    .readings { display:grid; grid-template-columns:29% minmax(0,1fr); gap:5.6%; padding:28px 0 24px }
+    h2 { font:700 clamp(22px,2.35vw,28px)/1.5 var(--serif); margin:6px 0 12px; text-wrap:balance }
+    .guide { overflow-wrap:anywhere; color:var(--muted); font-size:15px; line-height:1.8 }
+    #count { margin-top:18px; border-left:3px solid var(--orange); padding-left:10px; font-size:14px }
+    .entry { position:relative; padding:0 0 23px 26px; margin-left:5px }
+    .entry:last-child { padding-bottom:0 }
+    .entry:not(:last-child)::after { content:""; position:absolute; left:0; width:1px; background:var(--rule); top:14px; bottom:-8px }
+    .entry::before { content:""; position:absolute; top:8px; left:-4px; width:9px; height:9px; background:var(--blue); border-radius:50% }
+    .entry.old::before { background:var(--paper); border:1.5px solid var(--muted); left:-5px; top:7px }
+    .entry.center-line::before { background:var(--orange); box-shadow:0 0 0 4px var(--paper), 0 0 0 5px var(--orange) }
+    .center-line .entry-top, .center-line > p.small { color:var(--warm); font-weight:650 }
+    .entry-top { align-items:baseline; flex-wrap:wrap; gap:4px 12px; color:var(--blue); font-weight:650; font-size:14px }
+    .entry-top small { font-weight:500; font-size:13px; color:var(--muted) }
+    blockquote { font:600 19px/1.75 var(--serif); margin:5px 0 6px; overflow-wrap:anywhere }
+    mark { color:inherit; background:linear-gradient(transparent 53%,#f7d28f 53%) }
+    .aside, .blank { padding:13px 16px; margin:10px 0 0; background:#e7ede9; border-inline-start:2px solid #72969d; font-size:15px; line-height:1.7 }
+    .aside .entry-top { font-size:13px; margin-bottom:5px }
+    .blank { margin:0; padding:24px; min-height:126px; color:var(--muted) }
+    .blank b { display:block; color:var(--ink); font-size:18px; margin-bottom:8px }
+    .warning { font-size:14px; color:var(--warm); margin-top:8px }
+    details { border-top:1px solid var(--rule); padding:10px 0 16px; color:var(--muted); font-size:14px }
+    summary { width:fit-content; cursor:pointer; color:var(--blue); padding:8px 0 }
+    pre { white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.6; margin-bottom:0 }
+    footer { border-top:1px solid var(--rule); padding:19px 0 27px; line-height:1.7; flex-wrap:wrap }
+    [hidden] { display:none!important }
+    .intro>div,.readings>div,.tools,.presets,form { min-width:0 }
+    .brand { flex-shrink:0 }
+    .strip { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-block:1px solid var(--rule) }
+    .slot { position:relative; display:flex; flex-direction:column; justify-content:flex-start; text-align:start; padding:13px clamp(12px,2vw,24px) 14px; min-width:0 }
+    .slot:hover,.slot[aria-pressed="true"] { background:var(--cool) }
+    .slot[aria-pressed="true"] { box-shadow:inset 0 -3px var(--blue) }
+    .slot+.slot { border-inline-start:1px solid var(--rule) }
+    .slot+.slot::before {
+      content:""; display:block; width:8px; height:8px; border-top:1px solid var(--muted);
+      border-right:1px solid var(--muted); position:absolute; top:46%; left:-6px; transform:rotate(45deg)
+    }
+    .slot b,.slot span { display:block }
+    .slot b { font:700 19px/1.45 var(--serif) }
+    .slot b i { font:12px var(--mono); color:var(--warm); letter-spacing:.06em; margin-inline-end:9px }
+    .slot span { color:var(--muted); font-size:14px; margin-top:5px }
+    .slot time { font:inherit }
+    .slot em { font-style:normal }
+    .slot em::before { content:" · " }
+    .try { color:var(--blue); padding:10px 0 7px; min-height:42px; margin-top:8px; border-bottom:1px solid var(--rule); font-size:14px; text-align:start }
+    .try:hover { color:var(--warm); border-color:currentColor }
+    .slot[data-state="check"] span { color:var(--warm); font-weight:600 }
+    .tools { gap:15px; flex-wrap:wrap }
+    .presets button { font-size:14px; padding:8px clamp(7px,.85vw,12px) }
+    form { min-width:0; max-width:none; flex:1 1 400px; height:auto; align-items:stretch }
+    form select { border:none; border-right:1px solid var(--rule); min-width:5.6em; padding:0 7px; background:var(--paper); color:var(--blue); font:600 14px system-ui,"Microsoft YaHei",sans-serif; cursor:pointer }
+    form button { min-height:44px }
+    .fields { flex:1; min-width:0 }
+    .fields input { display:block; min-height:44px; width:100%; font-size:16px }
+    .fields input#second { border-top:1px dashed var(--rule) }
+    .fields input::placeholder { color:#56696b }
+    .fields textarea {
+      display:block; width:100%; padding:9px 12px; min-height:76px; max-height:16em; field-sizing:content; resize:vertical;
+      border:none; background:transparent; font:inherit; line-height:1.55; color:inherit
+    }
+    .fields textarea:focus-visible { outline-offset:0 }
+    .fields textarea::placeholder { color:#56696b }
+    .presets :is([data-task="frames"],[data-task="use"]):not([aria-pressed="true"]) { color:var(--warm) }
+    #framePicker { display:grid; gap:6px; margin:14px 0 8px; font-size:14px; color:var(--blue) }
+    #frameFilter {
+      min-width:0; max-width:100%; min-height:44px; padding:0 10px; font:inherit; font-weight:600;
+      background:#fffef8; border:1px solid #778f92; border-radius:3px; color:inherit; cursor:pointer
+    }
+    .frame { font-size:13px; padding:2px 7px; border-radius:2px; background:var(--cool); color:var(--blue) }
+    .frame.caution { background:#f6e3d5; color:#833114 }
+    .entry-top:has(.frame) { justify-content:flex-start }
+    .entry-top .frame { margin-right:auto }
+    .inspect { margin:14px 0 0; padding:0; list-style:none; font-size:14px; color:var(--blue) }
+    .inspect li+li { margin-top:5px }
+    .inspect li { overflow-wrap:anywhere }
+    .entry { line-height:1.6 }
+    .entry .warning,.entry .small { overflow-wrap:anywhere }
+    .controls { display:flex; align-items:center; gap:15px; flex-wrap:wrap; margin-top:6px }
+    .controls button,.back { font-size:14px; min-height:34px; color:var(--blue); font-weight:600 }
+    .controls button:hover,.back:hover { color:var(--warm); text-decoration:underline }
+    .back { margin-bottom:8px }
+    .ticket { border-block-start:1px solid var(--rule); padding:21px 0; display:grid; gap:3%; grid-template-columns:31% minmax(0,1fr); align-items:start }
+    .ticket h2 { font-size:22px; margin:5px 0 }
+    .ticket-art { background:var(--cool); padding:18px 20px; border-inline-start:3px solid var(--blue); border-radius:0 3px 3px 0 }
+    .ticket-art[data-state="check"] { border-color:var(--orange); background:#f4e8d6 }
+    .ticket-art b { font-size:17px }
+    .ticket-art p { margin-top:4px; font-size:15px }
+    .ticket-art .switch { border-color:#97a9a4; padding:8px 0 0; margin-top:12px; min-height:36px }
+    .ticket-art .switch span { font-weight:500 }
+    small,h2,b { overflow-wrap:anywhere }
+    .ticket-art input:disabled+span { color:var(--muted) }
+    .warn-note { line-height:1.65; font-size:14px; padding:12px 0; color:var(--warm) }
+    @media(max-width:960px) {
+      .intro { grid-template-columns:39% 1fr }
+      .switch { gap:6px }
+      .switch .small { width:100%; padding-inline-start:25px }
+      .tools { flex-wrap:wrap }
+      .presets { flex:1 0 100% }
+      .presets button { flex:auto }
+      form { max-width:none }
+    }
+    @media(max-width:720px) {
+      main, header, footer { width:90% }
+      header { min-height:55px }
+      .brand { font-size:18px }
+      .brand svg { width:31px }
+      .top .small { display:none }
+      .intro,.readings { grid-template-columns:minmax(0,1fr); gap:14px; padding:15px 0 }
+      figure { height:clamp(118px,34vw,212px) }
+      figcaption { bottom:8px; font-size:11px }
+      .lead { font-size:15px; text-wrap:balance }
+      .lead br { display:none }
+      .switch { margin-top:8px }
+      .switch .small { width:auto; font-size:12px; padding-inline-start:0 }
+      .when { margin-top:14px }
+      .presets { display:grid; grid-template-columns:repeat(3,1fr); gap:4px }
+      .presets button { padding:7px 2px; font-size:14px; min-height:40px }
+      .presets button { grid-column:auto; min-height:44px }
+      .presets { grid-template-columns:repeat(6,minmax(0,1fr)) }
+      .presets button { grid-column:span 2 }
+      .presets :is([data-task="frames"],[data-task="use"]) { grid-column:span 3; background:#e7ede9 }
+      .presets :is([data-task="frames"],[data-task="use"])[aria-pressed="true"] { background:var(--ink) }
+      .ticket { grid-template-columns:minmax(0,1fr); gap:10px; padding:17px 0 }
+      .ticket-art { padding:15px }
+      .strip { align-items:stretch }
+      .slot { padding:10px 10px 12px }
+      .slot b { font-size:17px }
+      .slot b i { display:block; margin:0 0 6px }
+      .slot span { font-size:13px; line-height:1.5 }
+      .slot time,.slot em { display:block }
+      .slot em::before { content:none }
+      .try { margin:0; padding:4px 0; justify-self:start }
+      .intro>div { min-width:0 }
+      .intro .lead { text-wrap:pretty }
+      .day { min-height:36px }
+      form select { padding:0 3px; font-size:14px }
+      .fields input { padding:0 8px }
+      .fields textarea { padding:9px 8px; font-size:16px; min-height:94px }
+      @supports not (field-sizing:content) { .fields textarea { min-height:150px } }
+      .fields input::placeholder { font-size:14px }
+      .controls button { min-height:42px }
+      .inspect { margin:3px 0 }
+      .tools { gap:9px }
+      .tools { padding:9px 0 }
+      .readings { gap:9px }
+      .readings>div:first-child { display:contents }
+      #method { display:none }
+      #count { margin:0 0 7px }
+      .guide { line-height:1.6; font-size:14px }
+      h2 { margin:0 }
+      blockquote { font-size:18px }
+      .entry { padding-left:19px }
+      .aside { padding:10px 12px }
+    }
+    @media(max-width:420px) {
+      .slot { padding-inline:9px }
+      .slot b { font-size:16px }
+      .slot span { font-size:12px }
+      .switch .small { width:100%; padding-left:25px }
+      .presets button { font-size:13px }
+      .entry-top small { font-size:12px }
+    }
+    @media(forced-colors:active) {
+      button[aria-pressed="true"] { outline:2px solid ButtonText }
+      .entry::before { border:1px solid }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 40 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M2 16a18 18 0 0 1 36 0M8 16a12 12 0 0 1 24 0M0 19h40M5 24h30M12 29h16"/>
+        <circle cx="20" cy="16" r="6" fill="#b74a28" stroke="none"/>
+      </svg>
+      回忆暗房
+    </div>
+    <div class="top">
+      <span class="small">自传体记忆实验 &nbsp; / &nbsp; 纯虚构 · 离线运行</span>
+      <button type="button" id="reset" class="reset">
+        <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M3 4v5h5M3.3 9a7 7 0 1 1 1.6 5.9"/>
+        </svg>
+        重新开始
+      </button>
+    </div>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="title">
+      <figure>
+        <svg viewBox="0 0 620 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="air" x2="0" y2="1">
+              <stop stop-color="#081e32"/><stop offset=".47" stop-color="#13475e"/>
+              <stop offset=".79" stop-color="#457b89"/><stop offset="1" stop-color="#f1a675"/>
+            </linearGradient>
+            <linearGradient id="sea" x2="0" y2="1">
+              <stop stop-color="#456d7b"/><stop offset=".34" stop-color="#203f53"/><stop offset="1" stop-color="#041c2c"/>
+            </linearGradient>
+            <linearGradient id="streak" x2="1" y2="0">
+              <stop stop-color="#bee3e6" stop-opacity="0"/><stop offset=".42" stop-color="#c1ebea"/>
+              <stop offset=".9" stop-color="#fff7dd"/><stop offset="1" stop-color="#fff7dd" stop-opacity="0"/>
+            </linearGradient>
+            <radialGradient id="glow">
+              <stop stop-color="#ffe296" stop-opacity=".92"/><stop offset=".24" stop-color="#ffa65f" stop-opacity=".3"/>
+              <stop offset="1" stop-color="#ffba7d" stop-opacity="0"/>
+            </radialGradient>
+            <pattern id="stars" width="195" height="129" patternUnits="userSpaceOnUse" patternTransform="rotate(10)">
+              <g fill="#d3e9e2">
+                <circle cx="62" cy="7" r=".7"/><circle cx="40" cy="26" r="1"/><circle cx="70" cy="87" r=".55"/>
+                <circle cx="139" cy="43" r=".85"/><circle cx="124" cy="117" r=".65"/><circle cx="88" cy="69" r=".9"/>
+                <circle cx="13" cy="103" r=".7"/><circle cx="180" cy="90" r=".6"/><circle cx="192" cy="30" r=".5"/>
+                <circle cx="105" cy="10" r=".4"/><circle cx="14" cy="65" r=".6"/><circle cx="153" cy="81" r=".6"/>
+              </g>
+            </pattern>
+            <filter id="grain" x="0" y="0" width="100%" height="100%">
+              <feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" stitchTiles="stitch"/>
+            </filter>
+          </defs>
+          <path fill="url(#air)" d="M0 0h620v267H0z"/>
+          <path fill="url(#stars)" d="M0 0h620v214H0z"/>
+          <g fill="none" stroke="#bdd4de" stroke-width=".7" opacity=".45">
+            <path d="M20 132Q87 97 134 51M162 16Q93 88 51 97M72 188Q118 157 153 102M143 132Q162 112 171 94M31 56Q48 50 75 32M8 201Q42 185 69 165M177 48Q198 14 210-10"/>
+            <path d="M231 104Q263 63 267 21M221 164Q262 128 271 99M362 134Q374 118 386 64M426 24Q429 79 411 122M444 95Q450 74 452 24M514 98Q524 51 521 34M548 105Q555 66 552 43"/>
+          </g>
+          <g fill="#fff4d4">
+            <circle cx="125" cy="63" r="1.8"/><circle cx="288" cy="89" r="1.3"/><circle cx="485" cy="161" r="1.7"/>
+            <path d="m173 78 1 5 5 1-5 1-1 5-1-5-5-1 5-1zM362 47l1 4 4 1-4 1-1 4-1-4-4-1 4-1z"/>
+          </g>
+          <path stroke="url(#streak)" stroke-width="1.5" d="M128 184 481 65"/>
+          <path fill="#26465b" d="m0 210 40 17 34 2 43 23 45-8 28 3 19 9 75 10H0zM620 190l-43 18-52 15-74 33-40 1-24 11h233z"/>
+          <path fill="url(#sea)" d="M0 266h620v114H0z"/>
+          <path fill="#a0bec3" opacity=".5" d="M0 275h116l-109 2zM118 272h126l-84 1zM154 296h186l-167 2zM219 287h137l-77 1zM54 319h229l-129 2zM17 309h112l-81 1zM254 326h125l-80 2zM6 354h150l-86 2zM247 274h160l-120 1z"/>
+          <g fill="#e3ac79">
+            <path d="M330 268h50l-26 2zM349 278h48l-35 2zM323 283h89l-61 2zM350 290h42l-25 2zM309 299h88l-74 2zM331 307h49l-28 2z"/>
+            <circle cx="102" cy="252" r="1.5"/><circle cx="113" cy="254" r="1.3"/><circle cx="126" cy="259" r="1"/>
+          </g>
+          <path d="m0 236 48 19 52 11 10 8H0zM620 225l-82 25-62 7-43 7-28 9h215z" fill="#132e40"/>
+          <g transform="translate(366 171)">
+            <path fill="#061b2b" d="M-14 87-7 8H7l7 79zM-12 5h24v5h-24zM-10-7 0-14 10-7zM-8-7H8V6H-8z"/>
+            <path fill="#cec3a2" d="M-11 78-6 11h8l-1 67z"/>
+            <path d="M0-21v10M-12 0h24M-11 0v8M11 0v8" fill="none" stroke="#061b2b" stroke-width="1.6"/>
+            <path fill="#ffe692" d="M-6-5H5v8H-6z"/>
+            <path fill="#061b2b" d="M-5 29h3v6h-3zM-6 49h3v6h-3z"/>
+            <circle r="43" fill="url(#glow)"/>
+            <path fill="#ffedb5" opacity=".13" d="M-3-3-239 1-241 56-3 2z"/>
+          </g>
+          <path fill="#071d2c" d="M620 249 535 264 501 249 452 250 410 236 374 241 337 245 319 257 286 265 458 268 436 280 393 304 365 335 301 352 254 380H620z"/>
+          <g fill="#091c29">
+            <path d="M394 237h29v16h-29zM389 238l17-11 22 11z"/>
+            <path d="M-1 325 42 319 139 345 189 380H-1z"/>
+          </g>
+          <path fill="#ffb768" d="M401 241h4v4h-4zM408 241h4v4h-4z"/>
+          <path d="M0 0h620v380H0z" opacity=".105" filter="url(#grain)"/>
+        </svg>
+        <figcaption><span>海岬 · 示意图</span><span class="mono">08 / 12 &nbsp; 21:42</span></figcaption>
+      </figure>
+      <div>
+        <p class="eyebrow">一卷星空底片 &nbsp; / &nbsp; 五天的记录</p>
+        <h1 id="title">底片上的白线</h1>
+        <p class="lead">我想把那晚的照片印成明信片。题名刚写好，同伴却改了底片说明。我的决定会跟着改变吗？</p>
+        <div class="when">
+          <div class="line">
+            <label for="cutoff">把日历拨到</label>
+            <output id="date" for="cutoff"></output>
+          </div>
+          <div class="range"><input type="range" id="cutoff" min="0" max="4" step="1" value="3"></div>
+          <div class="dates">
+            <button type="button" data-day="0" class="day" aria-label="截至八月十二日">08.12</button>
+            <button type="button" data-day="1" class="day" aria-label="截至八月十三日">08.13</button>
+            <button type="button" data-day="2" class="day" aria-label="截至八月十四日">08.14</button>
+            <button type="button" data-day="3" class="day" aria-label="截至八月十五日">08.15</button>
+            <button type="button" data-day="4" class="day" aria-label="截至八月十六日">08.16</button>
+          </div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="redact" autocomplete="off">
+          <span>模拟撤回最初的底片说明</span>
+          <small class="small">对回看的每一天都生效</small>
+        </label>
+      </div>
+    </section>
+    <div class="strip" role="group" aria-label="沿记录查看每一处的变化">
+      <button type="button" class="slot" data-task="print">
+        <b><i>01</i>底片说明</b>
+        <span id="sourceState"></span>
+      </button>
+      <button type="button" class="slot" data-task="change">
+        <b><i>02</i>我的判断</b>
+        <span id="ideaState"></span>
+      </button>
+      <button type="button" class="slot" data-task="plan">
+        <b><i>03</i>我的决定</b>
+        <span id="planState"></span>
+      </button>
+    </div>
+    <div class="tools">
+      <div class="presets" role="group" aria-label="选择问题">
+        <button type="button" data-task="today">当天变化</button>
+        <button type="button" data-task="impact">后来影响</button>
+        <button type="button" data-task="voices">两种看法</button>
+        <button type="button" data-task="reply">谁在答哪句</button>
+        <button type="button" data-task="both">分开问</button>
+        <button type="button" data-task="mix">一起核</button>
+        <button type="button" data-task="frames">回忆与想象</button>
+        <button type="button" data-task="use">沿用旧决定</button>
+      </div>
+      <form id="search" role="search" autocomplete="off">
+        <select id="mode" aria-label="查找方式">
+          <option value="revisit">整句</option>
+          <option value="find">原词</option>
+          <option value="compare">分两问</option>
+          <option value="retell">复述</option>
+        </select>
+        <div class="fields">
+          <input id="words" type="search" autocomplete="off" required maxlength="1560" spellcheck="false"
+            placeholder="明信片后来叫什么？" aria-label="你的问题或原词">
+          <textarea id="story" hidden rows="2" spellcheck="false" autocomplete="off"
+            placeholder="用自己的话说一遍，至多 4096 字" aria-label="整段复述，至多 4096 字"></textarea>
+          <input id="second" type="search" autocomplete="off" hidden maxlength="768" spellcheck="false"
+            placeholder="第二问" aria-label="第二个问题">
+        </div>
+        <button type="submit" aria-label="查找故事里的原件">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+            <circle cx="10" cy="10" r="6.7"/><path d="M15 15l6 6"/>
+          </svg>
+        </button>
+      </form>
+    </div>
+    <p id="error" role="alert" hidden></p>
+    <p id="notice" class="warn-note" role="status" hidden></p>
+    <section class="readings" aria-labelledby="topic" id="readings">
+      <div>
+        <button id="back" type="button" class="back" hidden>← 上一页材料</button>
+        <p class="eyebrow" id="method"></p>
+        <h2 id="topic" tabindex="-1"></h2>
+        <p class="guide" id="guide"></p>
+        <label id="framePicker" hidden>这条记录和它的依据
+          <select id="frameFilter" autocomplete="off">
+            <option value="">全部来源</option>
+            <option value="recalled">只看回忆</option>
+            <option value="imagined">只看想象</option>
+            <option value="mixed">来源混合</option>
+            <option value="unknown">来源未明</option>
+          </select>
+        </label>
+        <div id="currentPicker" hidden>
+          <label class="switch">
+            <input type="checkbox" id="currentOnly" autocomplete="off" aria-describedby="currentHelp">
+            <span>只看末版，排除待核</span>
+          </label>
+          <p id="currentHelp" class="small">本条及每一层依据都须是末版，且没有待核标记。核对原文是否被改动，还要看页末的复核码。</p>
+        </div>
+        <p id="count" role="status" aria-live="polite" aria-atomic="true"></p>
+        <ul id="checks" class="inspect" hidden></ul>
+        <button type="button" id="tryFee" class="try">试问　印明信片多少钱？ →</button>
+      </div>
+      <div id="entries"></div>
+    </section>
+    <section class="ticket" aria-labelledby="ticket-heading">
+      <div>
+        <p class="eyebrow">八月十四日 &nbsp; / &nbsp; 留存</p>
+        <h2 id="ticket-heading">旧决定还能核对吗？</h2>
+        <p class="small">复核码记住当时那项决定和它的全部来路。切换日期、模拟撤回或改字，看看结果有何不同。</p>
+      </div>
+      <div class="ticket-art" id="ticket">
+        <div role="status" aria-live="polite" aria-atomic="true">
+          <b id="sealTitle">正在对照当时的记录</b>
+          <p id="sealText"></p>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="tamper" autocomplete="off">
+          <span>模拟把初版说明里的一个字直接改掉</span>
+        </label>
+      </div>
+    </section>
+    <details>
+      <summary>查看本次查询、记录编号和复核过程</summary>
+      <p>所有操作都只在这份虚构档案里运行。时间为东八区。检索按当时能知道什么来回看，权限按现在核验。相同的复核码不能证明事情属实，也不能用来获取权限。</p>
+      <pre id="audit"></pre>
+    </details>
+    <noscript>请在允许本地脚本运行的浏览器中打开这一页。</noscript>
+  </main>
+  <footer>
+    <span>五天的故事、人物与记录均为虚构，插图不参与检索。</span>
+    <span>仅搜索这卷故事 · 无网络请求 · 不保存输入</span>
+  </footer>
+  <script>
+((api) => {
+'use strict';
+const { recall, evidenceReceipt, checkEvidence } = api;
+// All sample statements are fictional. Search and every linked excerpt use the same cutoff.
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const days = [...document.querySelectorAll('[data-day]')];
+  const buttons = [...document.querySelectorAll('[data-task]')];
+  const scope = 'night-sky';
+  const time = (day, clock) => '2032-08-' + day + 'T' + clock + '+08:00';
+  const at = (day, minute) => time(day, minute + ':00');
+  const exposure = at(12, '21:42');
+  const statements = [
+    { id: 'a', kind: 'judgment', speaker: 'self', recordedAt: at(12, '21:49'),
+      occurredAt: exposure, text: '那道白线从塔尖上方划过去。我猜是一颗人造卫星。' },
+    { id: 'b', kind: 'judgment', speaker: 'other', recordedAt: at(12, '21:56'),
+      occurredAt: exposure, text: '我看见的白线中间像是断开的，会不会是飞机？' },
+    { id: 'c', kind: 'speech', speaker: 'other', recordedAt: at(13, '09:12'),
+      text: '把拍到塔尖的那一张做成明信片吗？' },
+    { id: 'd', kind: 'speech', speaker: 'other', recordedAt: at(13, '09:13'),
+      text: '还有，渔船那张要加个银框吗？' },
+    { id: 'e', kind: 'speech', speaker: 'self', recordedAt: at(13, '09:14'),
+      replyTo: 'c', text: '先等等，放大看过以后再决定。' },
+    { id: 'f', kind: 'report', speaker: 'other', occurredAt: exposure, recordedAt: at(14, '10:18'),
+      text: '第七格底片里，白线一侧有三枚等距的红点。', cues: ['海岬底片'] },
+    { id: 'g', kind: 'judgment', speaker: 'self', recordedAt: at(14, '10:27'),
+      revises: 'a', sources: ['f'], text: '我收回卫星那个猜测。只凭这三枚红点，仍然认不出它。' },
+    { id: 'h', kind: 'plan', speaker: 'self', recordedAt: at(14, '10:40'),
+      sources: ['g'], text: '明信片就叫《三点红》吧。我想先印一张试样。' },
+    { id: 'j', kind: 'speech', speaker: 'self', recordedAt: at(13, '09:16'),
+      quotes: ['c', 'd'], text: '两件事我都记下了，先别下单。' },
+    { id: 'k', kind: 'speech', speaker: 'other', recordedAt: at(13, '16:50'),
+      text: '回程的船票是十八元，我买好了。' },
+    { id: 'n1', kind: 'report', speaker: 'self', recordedAt: at(13, '20:01'), episode: 'pier', frame: 'recalled',
+      text: '港口的钟响了两下。铁栏上搭着件黄雨衣，袖口还在往外滴水。' },
+    { id: 'n2', kind: 'report', speaker: 'self', recordedAt: at(13, '20:06'), episode: 'pier', frame: 'imagined',
+      text: '钟响第二下，一个穿着黄雨衣的小女孩沿着防波堤往灯塔跑。' },
+    { id: 'n3', kind: 'reflection', speaker: 'self', recordedAt: at(13, '20:40'), episode: 'pier', frame: 'recalled',
+      sources: ['n1', 'n2'], text: '我好像还记得那件黄雨衣的主人，是个小姑娘。' },
+    { id: 'n4', kind: 'report', speaker: 'self', recordedAt: at(13, '20:44'), episode: 'pier',
+      text: '画着黄雨衣的那一页，夹在航海图里。' },
+    { id: 'f2', kind: 'report', speaker: 'other', occurredAt: exposure, recordedAt: at(15, '14:38'),
+      revises: 'f', text: '我换了玻璃重扫，三枚红点只在旧扫描件上，底片上没有。' },
+    { id: 'g2', kind: 'judgment', speaker: 'self', recordedAt: at(16, '08:52'),
+      revises: 'g', sources: ['f2'], text: '看过新的扫描件，知道红点是怎么回事了。那道白线我还是认不出。' },
+    { id: 'h2', kind: 'plan', speaker: 'self', recordedAt: at(16, '08:59'),
+      revises: 'h', sources: ['g2'], text: '我想给明信片换个题名，叫《待认领的光》。' },
+  ].map(r => ({ scope, episode: 'headland', occurredAt: r.recordedAt, ...r }));
+  const end = day => time(day, '23:59:59.999');
+  const questions = {
+    today: {
+      title: '这一天，什么变了？',
+      guide: '拨到 14 日，再往后走两天。先看谁更正了哪句话，再看我什么时候才换了题名。',
+      query: { mode: 'changes' },
+    },
+    impact: {
+      title: '这张底片后来牵动了什么？',
+      guide: '沿第一份说明往后走。每一步都有明确连线，可以是一次引用，也可以是一次修订。连线不能证明真实的心理因果。',
+      query: { mode: 'follow', id: 'f' },
+    },
+    print: {
+      title: '同伴如何描述那张底片？',
+      guide: '注意两个时间。照片是 12 日拍的，说明是几天后写下的。如果把日历拨回拍摄当晚，还能读到说明吗？',
+      query: { mode: 'trace', id: 'f' },
+    },
+    plan: {
+      title: '明信片的题名定下来了吗？',
+      guide: '翻看我自己写下的计划。即使同伴更正了说明，也要等我亲自改口，才能知道我想怎么做。',
+      query: { mode: 'trace', id: 'h' },
+    },
+    change: {
+      title: '我后来改主意了吗？',
+      guide: '从最初的猜测沿着修订往后读。试着撤回底片说明，看看依赖它的那次改口还能不能作为依据。',
+      query: { mode: 'trace', id: 'a' },
+    },
+    frames: {
+      title: '我见过那个女孩吗？',
+      guide: '翻回 13 日的四段手记。哪一段最像上方的复述？切到「只看回忆」，女孩还在吗？再看「来源混合」，查查那句「我好像还记得」从哪里来。',
+      query: { mode: 'retell', episode: 'pier', cues: ['我记得港口的钟响了两下，一个穿着黄雨衣的小女孩沿着防波堤往灯塔跑。'] },
+    },
+    use: {
+      title: '现在该给明信片用哪个题名？',
+      guide: '拨到 14、15、16 日。切换「只看末版，排除待核」，对照所有原话。更正出现后，旧计划还在，新的题名要等我自己决定。筛选只核记录，不能替我同意付印。',
+      query: { mode: 'find', kind: 'plan', cues: ['明信片'] },
+    },
+    voices: {
+      title: '我们怎样描述同一道白线？',
+      guide: '查写有「白线」的判断，附上可核的末版。两个人可以有不同的猜测，谁的记录更晚也不能决定谁说得对。',
+      query: { mode: 'find', cues: ['白线'], kind: 'judgment' },
+    },
+    reply: {
+      title: '「先等等」答的是哪一句？',
+      guide: '点「读附近」，看看紧挨着这句回答的上一问。再看明确的回复标记，指的是同一句吗？',
+      query: { mode: 'find', cues: ['明信片', '等等'], kind: 'speech', speaker: 'self' },
+    },
+    both: {
+      title: '明信片和银框各说过什么？',
+      guide: '两条线索分开找，各自保留出处。再试「一起核」，看看能否在同一段原话里把两件事连起来。',
+      query: { mode: 'compare', parts: [{ cues: ['明信片'] }, { cues: ['银框'] }] },
+    },
+    mix: {
+      title: '有人提议给明信片加银框吗？',
+      guide: '一起查「明信片」和「银框」，再把它们分开查。两个词即使都出现过，也要看有没有记录把它们连起来。',
+      query: { mode: 'find', cues: ['明信片', '银框'] },
+    },
+  };
+  const frames = { recalled: '回忆', imagined: '想象', mixed: '来源混合', unknown: '来源未明' };
+  const labels = { reflection: '反思', judgment: '判断', report: '说明', speech: '发言', plan: '计划' };
+  const by = { self: '我', other: '同伴' };
+  const via = {
+    text: '原句命中', cue: '含线索命中', reply: '沿明确回复命中', revision: '按修订回看',
+    anchor: '从这条记录出发', basis: '上游记录', follow: '后续记录', nearby: '相关上下文，未直接命中',
+    entry: '新记入', late: '后来补记', step: '写下新版本', recheck: '依据有变，暂未改口', clue: '含有相近字词',
+  };
+  const methods = {
+    context: '原句附近', trace: '修订经过', basis: '往前看', follow: '往后看', changes: '当日回顾',
+    find: '核对原词', revisit: '循线索回想', retell: '按复述寻找', compare: '两问分别找',
+  };
+  let selected, custom, epoch = 0;
+  const trail = [];
+
+  function element(tag, name, text) {
+    const part = document.createElement(tag);
+    if (name) part.className = name;
+    if (text !== undefined) part.textContent = text;
+    return part;
+  }
+
+  function clock(iso) {
+    const fixed = new Date(Date.parse(iso) + 8 * 3600 * 1000).toISOString();
+    return '8 月 ' + fixed.slice(8, 10) + ' 日 ' + fixed.slice(11, 16);
+  }
+
+  function markText(part, record, locations = []) {
+    const spans = locations.filter(l => l.field === 'text' && l.id === record.id).sort((a, b) => a.start - b.start);
+    let end = 0;
+    for (const hit of spans) {
+      if (hit.end <= end) continue;
+      if (hit.start > end) part.append(record.text.slice(end, hit.start));
+      part.append(element('mark', '', record.text.slice(Math.max(end, hit.start), hit.end)));
+      end = hit.end;
+    }
+    part.append(record.text.slice(end));
+  }
+
+  function heading(r, caption) {
+    const line = element('div', 'entry-top');
+    line.append(element('span', '', by[r.speaker] + ' · ' + caption));
+    if (r.episode === 'pier') {
+      const frame = r.basisFrame ?? 'unknown';
+      line.append(element('span', 'frame' + (frame === 'recalled' ? '' : ' caution'), frames[frame]));
+    }
+    const stamp = element('small', '', clock(r.recordedAt) + ' 记入');
+    line.append(stamp);
+    return line;
+  }
+
+  function linked(r, caption, locations) {
+    const box = element('div', 'aside');
+    box.append(heading(r, caption));
+    const line = element('p');
+    markText(line, r, locations);
+    box.append(line);
+    if (r.occurredAt && r.occurredAt !== r.recordedAt) {
+      box.append(element('p', 'small', '所指时刻为 ' + clock(r.occurredAt)));
+    }
+    return box;
+  }
+
+  function drill(mode, row) {
+    trail.push({
+      title: mode === 'context' ? '这句话前后还说了什么？' :
+        mode === 'basis' ? '这条记录从哪里来？' : '从这条记录往后呢？',
+      guide: mode === 'context' ?
+        '以 ' + clock(row.recordedAt) + ' 为中心，前后五分钟内各读至多四句。看谁在答谁，要认明确的回复标记。' :
+        '从 ' + clock(row.recordedAt) + ' 写下的记录出发。只走原件里标明的引用、答复和修订。' +
+          (row.episode === 'pier' ? '追溯时会显示其他来源。' : ''),
+      query: { mode, id: row.id },
+    });
+    render();
+    $('topic').focus();
+  }
+
+  function detail(row) {
+    if (row.relative === 0) return '正在回看的原句';
+    if (row.relative) return (row.relative < 0 ? '在它之前 ' : '在它之后 ') + Math.abs(row.relative) + ' 条';
+    if (row.hits) return row.hits.map(h =>
+      '第 ' + h.part + ' 问 · 第 ' + h.rank + ' 条 · ' + via[h.via]).join('　');
+    let note = via[row.via];
+    if (row.depth) note += ' · 相隔 ' + row.depth + ' 步';
+    if (row.sourceDepth) note += ' · 有连续的依据记录';
+    if (row.via === 'cue') note += ' · 线索标签「' + row.cues.join('、') + '」';
+    if (row.via === 'recheck') note += ' · 变动于 ' + clock(row.change.at);
+    return note;
+  }
+
+  function entry(row, matches, view, filter) {
+    const box = element('article', row.current ? 'entry' : 'entry old');
+    if (row.relative === 0) {
+      box.classList.add('center-line');
+      box.setAttribute('aria-current', 'true');
+    }
+    let label = labels[row.kind];
+    if (!row.current) label += ' · 早版';
+    else if (row.revises) label += ' · 截至所选日的末版';
+    box.append(heading(row, label));
+    const line = element('blockquote');
+    const locations = row.locations ?? row.hits?.flatMap(h => h.locations ?? []);
+    markText(line, row, locations);
+    box.append(line);
+    if (row.frame && row.frame !== row.basisFrame)
+      box.append(element('p', 'warning', '我把这一句记作「' + frames[row.frame] + '」。它的依据里也有想象。'));
+    let note = detail(row);
+    if (row.occurredAt && row.occurredAt !== row.recordedAt) note += ' · 所指时刻为 ' + clock(row.occurredAt);
+    const nearby = row.relative !== undefined;
+    if (nearby) {
+      const times = ids => ids.map(id => {
+        const r = matches.find(m => m.id === id);
+        return r ? clock(r.recordedAt).slice(-5) : '本页以外的原句';
+      }).join('、');
+      if (row.replyTo) note += ' · 明确回复 ' + times([row.replyTo]);
+      if (row.quotes) note += ' · 同时引用 ' + times(row.quotes);
+    }
+    box.append(element('p', 'small', note));
+    if (row.previous) box.append(linked(row.previous, '这次改动之前'));
+    const question = row.question ?? (!filter && !nearby && row.replyTo && view({ mode: 'trace', id: row.replyTo })
+      .matches.find(r => r.id === row.replyTo));
+    if (question && !nearby) box.append(linked(question, '这句话所答的问题', locations));
+    if (!row.current && !row.revision) {
+      box.append(element('p', 'warning', '只能核对早版。不能把早版当成仍在采信的说法。'));
+    } else if (row.current && row.basisChanged && row.via !== 'recheck') {
+      box.append(element('p', 'warning', '依据有变。需要重新核对这条记录，不能代写新的判断。'));
+    }
+    const present = id => matches.some(r => r.id === id);
+    if (row.revision && !present(row.revision.id)) box.append(linked(row.revision, '同一记录的可见末版'));
+    for (const id of [...row.sources, ...(row.quotes ?? [])]) {
+      if (present(id) || nearby || filter) continue;
+      const ref = view({ mode: 'trace', id }).matches.find(r => r.id === id);
+      const role = row.sources.includes(id) ? '当时的依据' : '同时引用的原话';
+      if (ref) box.append(linked(ref, role + (ref.current ? '' : ' · 早版')));
+    }
+    const bar = element('div', 'controls');
+    const actions = [['basis', '查来处'], ['follow', '查后来']];
+    if (row.kind === 'speech' && row.relative !== 0) actions.push(['context', '读附近']);
+    for (const [mode, text] of actions) {
+      const button = element('button', '', text);
+      button.type = 'button';
+      button.setAttribute('aria-label', text + ' · ' + clock(row.recordedAt) + ' 的' + labels[row.kind]);
+      button.addEventListener('click', () => drill(mode, row));
+      bar.append(button);
+    }
+    box.append(bar);
+    return box;
+  }
+
+  function updateSlots(view) {
+    for (const [name, id] of [['sourceState', 'f'], ['ideaState', 'a'], ['planState', 'h']]) {
+      const { matches } = view({ mode: 'trace', id });
+      const latest = matches.find(r => r.current);
+      const slot = $(name);
+      slot.parentNode.dataset.state = latest?.basisChanged || (!latest && matches.length) ? 'check' : '';
+      if (!latest) slot.textContent = matches.length ? '早版尚在 · 末版不可核' : '暂无可见记录';
+      else {
+        const caption = latest.basisChanged ? '依据有变' :
+          latest.revises ? '第 ' + matches.length + ' 版' : '初版';
+        const date = clock(latest.recordedAt).slice(4, 8).trim();
+        slot.replaceChildren(element('time', '', date), element('em', '', caption));
+      }
+    }
+  }
+
+  function inspect({ inspection, parts }) {
+    const list = $('checks');
+    const add = text => list.append(element('li', '', text));
+    function explain(summary, prefix) {
+      if (!summary) return;
+      const counts = summary.markers.map(m => {
+        const label = m.text || (m.month ? m.month + ' 月 ' + m.day + ' 日' : m.kind === 'cost' ? '价钱写法' : '钟点写法');
+        return label + ' × ' + m.count;
+      });
+      add(prefix + counts.join('，'));
+      if (summary.markers.length > 1 && !summary.together) {
+        add('没有一条正文同时写下这些信息。请勿把分散的细节拼成答案。');
+      } else {
+        add('符合以上标记的正文共 ' + summary.together + ' 条，其中末版 ' + summary.currentTogether + ' 条。');
+      }
+      add('核对范围为可见正文，即使标记同时出现也要再读原话。');
+    }
+    explain(inspection, '');
+    for (const p of parts ?? []) {
+      add('第 ' + p.part + ' 问 · 找到 ' + p.total + ' 条，取 ' + p.considered + ' 条对读。');
+      explain(p.inspection, '第 ' + p.part + ' 问 · ');
+    }
+    list.hidden = !list.childElementCount;
+  }
+
+  const saved = evidenceReceipt(statements, { scope, knownAt: end(14) }, ['h']).catch(() => null);
+  function seal(title, line, check = false) {
+    $('ticket').dataset.state = check ? 'check' : '';
+    $('sealTitle').textContent = title;
+    $('sealText').textContent = line;
+  }
+
+  async function verify(records, day, turn, audit) {
+    try {
+      const original = await saved;
+      if (epoch !== turn) return;
+      if (day < 14) {
+        seal('那份决定还没有写下。', '拨到 14 日，看看当天的决定。');
+        return;
+      }
+      if (!original?.receipt) throw new Error();
+      const [result, active] = await Promise.all([
+        checkEvidence(records, { scope, knownAt: end(day) }, original.receipt),
+        checkEvidence(records, { scope, knownAt: end(day), currentOnly: true }, original.receipt),
+      ]);
+      if (epoch !== turn) return;
+      const row = result.entries?.[0];
+      if (!row) seal('这份旧决定无法核实。', '原件、来路或当前可见范围可能有变。复核码无法补出缺失的内容。', true);
+      else if (!row.current) seal('旧版对得上，后来又有新决定。', '14 日的决定和当时引用的原件仍然相符。点击「我的决定」读后来的版本。');
+      else if (row.basisChanged) seal('原话对得上，依据有变化。', '当时确实这样写过。说明已更正，我还没有重新作决定。', true);
+      else seal('这份决定和来路都对得上。', '截至当天，没有更晚的决定。试着拨到 15 日，或模拟改掉初版中的一个字。');
+      $('audit').textContent = JSON.stringify({ ...audit, verification: result, currentVerification: active }, null, 2);
+    } catch {
+      if (epoch === turn) seal('此处未能计算复核码。', '请在支持本地 Web Crypto 的浏览器中重新打开。其他检索仍可单独使用。', true);
+    }
+  }
+
+  function render() {
+    const turn = ++epoch;
+    const i = Number($('cutoff').value);
+    const day = 12 + i, redact = $('redact').checked;
+    if (redact) $('tamper').checked = false;
+    $('tamper').disabled = redact;
+    const tamper = $('tamper').checked;
+    const knownAt = end(day);
+    const question = trail.at(-1) ?? (selected === 'custom' ? custom : questions[selected]);
+    const query = { scope, knownAt, limit: 24, ...question.query };
+    if (query.mode === 'changes') query.since = end(day - 1);
+    $('framePicker').hidden = query.mode !== 'retell';
+    if (query.mode === 'retell' && $('frameFilter').value) query.basisFrame = $('frameFilter').value;
+    $('currentPicker').hidden = !['find', 'revisit', 'retell', 'compare'].includes(query.mode);
+    if (!$('currentPicker').hidden && $('currentOnly').checked) query.currentOnly = true;
+    $('back').hidden = !trail.length;
+    $('tryFee').hidden = trail.length > 0 || selected !== 'today';
+    const until = '8 月 ' + day + ' 日结束';
+    $('cutoff').setAttribute('aria-valuetext', until);
+    $('date').textContent = until;
+    for (const button of days) button.setAttribute('aria-pressed', String(Number(button.dataset.day) === i));
+    for (const button of buttons) button.setAttribute('aria-pressed', String(!trail.length && button.dataset.task === selected));
+    if (!trail.length && selected === 'custom') $('search').setAttribute('aria-current', 'true');
+    else $('search').removeAttribute('aria-current');
+    $('topic').textContent = question.title;
+    $('guide').textContent = question.guide + (trail.length && $('currentOnly').checked ? ' 追溯页包含历史原件。' : '');
+    $('method').textContent = methods[query.mode] + '  /  ' + (redact ? '模拟撤回' : tamper ? '模拟改字' : '原始记录');
+    $('error').textContent = '';
+    $('error').hidden = true;
+    $('entries').replaceChildren();
+    $('audit').textContent = '';
+    $('checks').replaceChildren();
+    $('checks').hidden = true;
+    $('notice').hidden = !redact && !tamper;
+    $('notice').textContent = redact ? '已模拟撤回。连同依据这份说明写下的后续记录也不可见。' :
+      tamper ? '已模拟直接改字。下方按被改过的记录检索。请看页末，核对 14 日保存的决定。' : '';
+    seal('正在核对…', '');
+    const records = statements.map(r => {
+      if (r.id !== 'f') return r;
+      if (redact) return { ...r, state: 'withdrawn', text: '', cues: [] };
+      return tamper ? { ...r, text: r.text.replace('三枚', '两枚') } : r;
+    });
+    const view = options => recall(records, { scope, knownAt, limit: 24, ...options });
+    try {
+      updateSlots(view);
+      const result = view(query);
+      const { matches, mode, total, parts, inspection } = result;
+      const summary = mode === 'trace' ? total + ' 个可见版本' : mode === 'changes' ? total + ' 项变动或待核' :
+        mode === 'find' ? total + ' 条直接命中' : total + ' 条材料';
+      const missing = matches.some(r => !r.current && !r.revision);
+      $('count').textContent = '截至 8 月 ' + day + ' 日 · ' + summary + (missing ? ' · 末版不可核' : '');
+      inspect(result);
+      const contents = matches.map(r => entry(r, matches, view, query.basisFrame || query.currentOnly));
+      if (!matches.length) {
+        const empty = element('div', 'blank');
+        if (selected === 'use' && !trail.length && query.currentOnly && !redact && !tamper && day === 15 &&
+            view({ ...query, currentOnly: false }).matches.some(r => r.current && r.basisChanged)) {
+          empty.append(element('b', '', '这一天，先让题名空着。'));
+          empty.append('昨天，我照着底片说明起了题名。今天同伴更正了说明，我还没写下新的计划。取消勾选，可以看见旧题名。');
+        } else {
+          empty.append(element('b', '', '这一页暂时留白。'));
+          empty.append('在所选日期和当前权限下，找不到符合条件的材料。仅凭这一点，无法断定事情没有发生。');
+        }
+        contents.push(empty);
+      }
+      $('entries').replaceChildren(...contents);
+      const audit = {
+        query, parts, inspection, total,
+        matches: matches.map(r => ({ id: r.id, via: r.via, current: r.current, basisChanged: r.basisChanged,
+          basisReview: r.basisReview, review: r.review, frame: r.frame, basisFrame: r.basisFrame, relative: r.relative, question: r.question?.id ?? r.replyTo, quotes: r.quotes, sources: r.sources, revision: r.revision?.id,
+          links: r.links, change: r.change, hits: r.hits, neighbors: r.neighbors, observed: r.observed })),
+      };
+      $('audit').textContent = JSON.stringify(audit, null, 2);
+      verify(records, day, turn, audit);
+    } catch {
+      $('count').textContent = '此次检索未完成';
+      $('error').textContent = '读取失败，不能把它当成查无记录。请重置页面后重试。';
+      $('error').hidden = false;
+      seal('未能完成本次复核。', '请先查看页面上方的提示。', true);
+    }
+  }
+
+  function baseView() {
+    trail.length = 0;
+    render();
+  }
+
+  function fields() {
+    const mode = $('mode').value;
+    $('story').hidden = mode !== 'retell';
+    $('story').required = mode === 'retell';
+    $('words').hidden = mode === 'retell';
+    $('words').required = mode !== 'retell';
+    $('second').required = mode === 'compare';
+    $('second').hidden = mode !== 'compare';
+    $('words').placeholder = mode === 'find' ? '用空格分开原词' :
+      mode === 'compare' ? '第一问' : '印明信片多少钱？';
+    $('error').hidden = true;
+  }
+
+  function choose(task) {
+    selected = task;
+    if (task !== 'custom') $('currentOnly').checked = task === 'use';
+    if (task !== 'custom') {
+      $('words').value = $('second').value = $('story').value = $('frameFilter').value = '';
+      if (task === 'frames') {
+        $('mode').value = 'retell';
+        $('story').value = questions.frames.query.cues[0];
+        fields();
+      } else if ($('mode').value === 'retell') {
+        $('mode').value = 'revisit';
+        fields();
+      }
+      custom = undefined;
+    }
+    baseView();
+  }
+
+  function reset() {
+    $('cutoff').value = '3';
+    $('redact').checked = $('tamper').checked = false;
+    $('mode').value = 'revisit';
+    fields();
+    document.querySelector('details').open = false;
+    choose('today');
+  }
+
+  for (const button of buttons) button.addEventListener('click', () => choose(button.dataset.task));
+  for (const button of days) button.addEventListener('click', () => {
+    $('cutoff').value = button.dataset.day;
+    baseView();
+  });
+  $('reset').addEventListener('click', reset);
+  $('tryFee').addEventListener('click', () => {
+    $('mode').value = 'revisit';
+    $('frameFilter').value = '';
+    fields();
+    $('words').value = '印明信片多少钱？';
+    $('search').requestSubmit();
+    $('topic').focus();
+  });
+  $('back').addEventListener('click', () => { trail.pop(); render(); $('topic').focus(); });
+  $('cutoff').addEventListener('input', baseView);
+  $('redact').addEventListener('change', baseView);
+  $('tamper').addEventListener('change', baseView);
+  $('mode').addEventListener('change', fields);
+  $('frameFilter').addEventListener('change', baseView);
+  $('currentOnly').addEventListener('change', baseView);
+  $('search').addEventListener('submit', event => {
+    event.preventDefault();
+    const mode = $('mode').value;
+    if (mode === 'retell') {
+      const text = $('story').value;
+      const query = { mode, cues: [text] };
+      try {
+        recall([], { scope, ...query });
+      } catch {
+        $('error').textContent = '复述请用 2 至 4096 字，可换行。请检查字数和特殊控制字符。下方保留上一次的结果。';
+        $('error').hidden = false;
+        $('story').focus();
+        return;
+      }
+      custom = {
+        title: '这段复述让我想起什么？',
+        guide: '用输入框的整段文字在这卷故事里查找。来源筛选只认已写下的标记。写明是回忆，也可能记错。',
+        query,
+      };
+      choose('custom');
+      return;
+    }
+    const q = $('words').value.trim();
+    const items = mode === 'find' ? [...new Set(q.split(/\s+/u))] :
+      mode === 'compare' ? [q, $('second').value.trim()] : [q];
+    const invalid = items.findIndex(t => !t.isWellFormed() || /[\p{Cc}\p{Zl}\p{Zp}\u202a-\u202e\u2066-\u2069]/u.test(t));
+    if (invalid >= 0) {
+      $('error').textContent = '请先移除特殊控制字符。下方保留上一次的结果。';
+      $('error').hidden = false;
+      $(mode === 'compare' && invalid === 1 ? 'second' : 'words').focus();
+      return;
+    }
+    const bad = items.findIndex(t => [...t].length < 2 || [...t].length > (mode === 'find' ? 96 : 384));
+    if (items.length > 8 || bad >= 0) {
+      $('error').textContent = (mode === 'find' ? '请用空格分开 1 至 8 个不同原词，每个词 2 至 96 字。' :
+        '请为每一问写下 2 至 384 字。') + '下方保留上一次的结果。';
+      $('error').hidden = false;
+      $(mode === 'compare' && bad === 1 ? 'second' : 'words').focus();
+      return;
+    }
+    const full = text => ({ mode: 'revisit', cues: [text], ...(text.includes('明信片') && { checks: ['明信片'] }) });
+    custom = mode === 'find' ? {
+      title: '原词一起出现在哪里？',
+      guide: '同查「' + items.join('」「') + '」。高亮处是原句里能定位的字，记录里的标签另列。',
+      query: { mode, cues: items },
+    } : {
+      title: mode === 'compare' ? '把两组材料放在一起看' : '哪些记录值得再读？',
+      guide: items.join('　／　') + '　线索会带出相关上下文，请读原话后再判断。' +
+        (items.some(t => t.includes('明信片')) ? '本例同时核对「明信片」三个字。' : ''),
+      query: mode === 'compare' ? { mode, parts: items.map(full) } : full(q),
+    };
+    choose('custom');
+  });
+  reset();
+})();
+
+})((() => {
+'use strict';
+const { proofView, fields, projectTable, instant, KINDS, SPEAKERS, FRAMES, pending, within } = (() => {
+// Pure, offline projection over a complete, single-scope snapshot.
+// Problem: picking the newest *visible* row can revive an old decision. Mark
+// revisions at the requested knowledge time, then apply today's permissions
+// through every dependency. Tests include hidden tips and late evidence.
+
+const KINDS = Object.freeze(['speech', 'event', 'judgment', 'plan', 'report', 'reflection', 'hearsay', 'inference']);
+const SPEAKERS = Object.freeze(['self', 'other', 'unknown', 'system']);
+// Explicit claims about the account, never predictions from its wording.
+const FRAMES = Object.freeze(['recalled', 'imagined', 'hypothetical', 'dreamed', 'reported', 'mixed', 'unknown']);
+const STATES = new Set(['visible', 'hidden', 'withdrawn']);
+const FIELDS = new Set(['id', 'scope', 'kind', 'speaker', 'text', 'recordedAt',
+  'occurredAt', 'episode', 'sources', 'cues', 'state', 'revises', 'replyTo', 'quotes', 'review', 'frame', 'link']);
+const OPTIONS = new Set(['scope', 'knownAt']);
+
+function requireValid(ok, code) {
+  if (!ok) throw Object.assign(new Error(code), { code });
+}
+
+// Refuse unknown keys, including misspelled permissions. Only read own data
+// properties and rebuild plain output rows so no opaque metadata gets copied.
+function fields(value, allowed) {
+  requireValid(value && typeof value === 'object' &&
+    [null, Object.prototype].includes(Object.getPrototypeOf(value)), 'LEDGER_OBJECT');
+  const result = Object.create(null);
+  for (const key of Reflect.ownKeys(value)) {
+    const prop = Object.getOwnPropertyDescriptor(value, key);
+    requireValid(allowed.has(key) && prop?.enumerable && Object.hasOwn(prop, 'value'), 'LEDGER_FIELD');
+    result[key] = prop.value;
+  }
+  return result;
+}
+
+const LINK = new Set(['from','relation','to']);
+// A host-provided retrieval key, never a substitute for text, dependency
+// provenance or an authorization boundary. Keep field order canonical.
+function association(value) {
+  const link = fields(value, LINK);
+  for (const k of LINK) requireValid(identifier(link[k]).length <= 512, 'LEDGER_LINK');
+  return { from:link.from, relation:link.relation, to:link.to };
+}
+
+function identifier(value) {
+  requireValid(typeof value === 'string' && value.length && value.isWellFormed() && value.trim() === value &&
+    !/[\u0000-\u001f\u007f-\u009f\u2028-\u202e\u2066-\u2069]/u.test(value), 'LEDGER_ID');
+  return value;
+}
+
+function arrayItem(array, index) {
+  const prop = Object.getOwnPropertyDescriptor(array, index);
+  requireValid(prop?.enumerable && Object.hasOwn(prop, 'value'), 'LEDGER_ARRAY');
+  return prop.value;
+}
+
+function tokens(array) {
+  requireValid(Array.isArray(array) && Object.getPrototypeOf(array) === Array.prototype &&
+    Reflect.ownKeys(array).length === array.length + 1, 'LEDGER_ARRAY');
+  const items = new Set();
+  for (let i = 0; i < array.length; i++) items.add(identifier(arrayItem(array, i)));
+  requireValid(items.size === array.length, 'LEDGER_DUPLICATE_TOKEN');
+  return [...items];
+}
+
+// Fixed four-digit calendar year and explicit offset. Normalize once so that
+// string order on UTC output is instant order, even across offset changes.
+const ISO = /^(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d)(?:\.\d{1,3})?(Z|[+-](?:0\d|1[0-3]):[0-5]\d|[+-]14:00)$/;
+function instant(value) {
+  const match = typeof value === 'string' && ISO.exec(value);
+  requireValid(match && match[2] !== '-00:00', 'LEDGER_TIME');
+  const local = Date.parse(match[1] + 'Z');
+  requireValid(Number.isFinite(local) &&
+    new Date(local).toISOString().slice(0, 19) === match[1], 'LEDGER_TIME');
+  const millis = Date.parse(value);
+  requireValid(Number.isFinite(millis), 'LEDGER_TIME');
+  const canonical = new Date(millis).toISOString();
+  requireValid(canonical.length === 24, 'LEDGER_TIME');
+  return millis;
+}
+
+function utc(value) {
+  // Most archive rows are already in the exact UTC representation. Round-trip
+  // them once (including calendar validation) instead of parsing local time too.
+  if (typeof value === 'string' && value.length === 24 && value.endsWith('Z')) {
+    const stamp = Date.parse(value);
+    requireValid(Number.isFinite(stamp) && new Date(stamp).toISOString() === value, 'LEDGER_TIME');
+    return value;
+  }
+  return new Date(instant(value)).toISOString();
+}
+
+function normalize(record, scope) {
+  const row = fields(record, FIELDS);
+  requireValid(row.scope === scope, 'LEDGER_SCOPE');
+  identifier(row.id);
+  if ('link' in row) row.link = association(row.link);
+  requireValid(KINDS.includes(row.kind) && SPEAKERS.includes(row.speaker), 'LEDGER_ROLE');
+  if ('frame' in row) {
+    requireValid(FRAMES.includes(row.frame), 'LEDGER_FRAME');
+    row.basisFrame = row.frame;
+  }
+  if ('review' in row) requireValid(['tentative', 'inherited'].includes(row.review), 'LEDGER_REVIEW');
+  if (!('state' in row)) row.state = 'visible';
+  requireValid(STATES.has(row.state), 'LEDGER_STATE');
+  // Hidden tombstones may carry an empty body. Their links must survive.
+  requireValid(typeof row.text === 'string' && row.text.isWellFormed() && (row.state !== 'visible' || row.text.trim()), 'LEDGER_TEXT');
+  for (const key of ['episode', 'revises', 'replyTo']) {
+    if (key in row) identifier(row[key]);
+  }
+  row.recordedAt = utc(row.recordedAt);
+  row.occurredAt = !('occurredAt' in row) || row.occurredAt === null ? null : utc(row.occurredAt);
+  requireValid(!row.occurredAt || row.occurredAt <= row.recordedAt, 'LEDGER_CAUSALITY');
+  row.sources = 'sources' in row ? tokens(row.sources) : [];
+  if ('quotes' in row) {
+    row.quotes = tokens(row.quotes);
+    requireValid(row.kind === 'speech' && !row.replyTo && row.quotes.length >= 2, 'LEDGER_REPLY');
+  }
+  row.cues = 'cues' in row ? tokens(row.cues) : [];
+  row.current = true;
+  // Compact after validating the null-prototype copy. Return this independent
+  // data record directly; do not keep a second copy while projecting the DAG.
+  return { ...row };
+}
+
+/**
+ * Project a trusted complete snapshot. The host must authorize the scope,
+ * identify authors, and declare every source (including for cues). Keep a
+ * withdrawn revision's header to prevent silent reactivation of its ancestor.
+ * "current" means no known successor, never that a claim has been verified.
+ * Integrity errors reject the entire snapshot without echoing any content.
+ * Returns independent rows in input order. O(records + links + input size).
+ */
+function project(records, options = {}) {
+  return [...projectTable(records, options).values()];
+}
+
+// The declaration of a derived account is not enough to characterize the
+// evidence behind it. Union the bits of itself and all declared sources.
+// Carry missing separately: no annotations anywhere must keep the old shape.
+// Do not collapse a partly unknown branch too soon: a later source may
+// conflict with a definite label inside that branch, independent of order.
+const bit = frame => 1 << FRAMES.indexOf(frame);
+const missing = 1 << FRAMES.length;
+const uncertain = missing | bit('unknown');
+function basisFrame(bits) {
+  const definite = bits & ~uncertain;
+  if ((definite & (definite - 1)) || (bits & bit('mixed'))) return 'mixed';
+  return bits & uncertain ? 'unknown' : FRAMES[Math.log2(definite)];
+}
+
+// currentOnly combines two tests: no known successor and no pending review.
+// Reply and quote relationships still control visibility, not assent.
+const pending = r => r.review || r.basisChanged || r.basisReview;
+function within(r, { basisFrame, currentOnly }) {
+  if (currentOnly && (!r.current || pending(r))) return false;
+  return basisFrame === undefined || (r.basisFrame ?? 'unknown') === basisFrame;
+}
+
+// Validate every requested root against the complete authorized projection.
+// Never discard a former version, quotation or reply target before hashing:
+// it still belongs to the exact historical chain that must be re-checked.
+const PROOF = new Set([...OPTIONS, 'currentOnly', 'basisFrame']);
+function proofView(records, options) {
+  const rule = fields(options, PROOF);
+  const { scope, knownAt, currentOnly, basisFrame } = rule;
+  requireValid(currentOnly === undefined || typeof currentOnly === 'boolean', 'LEDGER_FIELD');
+  requireValid(basisFrame === undefined || FRAMES.includes(basisFrame), 'LEDGER_FIELD');
+  const byId = projectTable(records, { scope, knownAt });
+  return { byId, accepts: row => !!row && within(row, rule) };
+}
+
+// Internal. Share a single index between projection and selection. Delete
+// every unavailable row before returning it, even when a source is missing.
+function projectTable(records, options = {}) {
+  const { scope, knownAt } = fields(options, OPTIONS);
+  identifier(scope);
+  const cutoff = knownAt === undefined ? null : utc(knownAt);
+  requireValid(Array.isArray(records), 'LEDGER_ARRAY');
+  const table = new Map(), nodes = new Map(), revised = new Set();
+  let tagged = false;
+  for (let i = 0; i < records.length; i++) {
+    const row = normalize(arrayItem(records, i), scope);
+    requireValid(!table.has(row.id), 'LEDGER_DUPLICATE_ID');
+    if (Object.hasOwn(row, 'frame')) tagged = true;
+    table.set(row.id, row);
+  }
+  const inTime = row => !cutoff || row.recordedAt <= cutoff;
+  const allowed = row => inTime(row) && row.state === 'visible';
+  function linked(row) {
+    if (!nodes.has(row)) {
+      const node = { row, visible: allowed(row), waiting: 0, children: null };
+      if (tagged) node.bits = Object.hasOwn(row, 'frame') ? bit(row.frame) : missing;
+      nodes.set(row, node);
+    }
+    return nodes.get(row);
+  }
+  for (const row of table.values()) {
+    if (!row.sources.length && !row.replyTo && !row.quotes && !row.revises) continue;
+    const node = linked(row);
+    // Allocate only for actual links. Preserve the source flag even for
+    // an id that is also a reply target or a previous version.
+    const parents = new Map();
+    const quoted = row.quotes && new Set(row.quotes);
+    if (row.replyTo) parents.set(row.replyTo, false);
+    if (quoted) for (const id of quoted) parents.set(id, false);
+    for (const id of row.sources) parents.set(id, true);
+    if (row.revises) {
+      requireValid(!revised.has(row.revises), 'LEDGER_BRANCH');
+      revised.add(row.revises);
+      if (!parents.has(row.revises)) parents.set(row.revises, false);
+    }
+    for (const [id, premise] of parents) {
+      const original = table.get(id);
+      if (!original) {
+        node.visible = false;
+        continue;
+      }
+      const parent = linked(original);
+      requireValid(original.recordedAt <= row.recordedAt, 'LEDGER_CAUSALITY');
+      if (row.replyTo === id || quoted?.has(id)) requireValid(original.kind === 'speech', 'LEDGER_REPLY');
+      if (row.revises === id) {
+        requireValid(row.kind === original.kind && row.speaker === original.speaker &&
+          row.speaker !== 'unknown', 'LEDGER_REVISION');
+        if (inTime(row)) original.current = false;
+      }
+      node.waiting++;
+      (parent.children ??= []).push({ child: node, premise });
+    }
+  }
+  const ready = [];
+  for (const node of nodes.values()) if (!node.waiting) ready.push(node);
+
+  // Traverse the dependency graph once, including hidden and future nodes.
+  // Skipping those nodes would let cycles hide and dependencies leak.
+  for (let i = 0; i < ready.length; i++) {
+    const parent = ready[i];
+    if (tagged && parent.bits !== missing) parent.row.basisFrame = basisFrame(parent.bits);
+    if (!parent.children) continue;
+    for (const { child, premise } of parent.children) {
+      if (!parent.visible) child.visible = false;
+      if (tagged && premise) child.bits |= parent.bits;
+      // Replacing a source prompts re-examination even several levels downstream.
+      // Replacing an entry is itself expected to retire the old version and does
+      // not on its own taint the new one. Reply context is not a truth premise.
+      if (premise) {
+        if (!parent.row.current || parent.row.basisChanged) child.row.basisChanged = true;
+        // Preserve the author's own review flag. A pending source does not
+        // mean the author declared the derived entry tentative.
+        if (parent.row.review || parent.row.basisReview) child.row.basisReview = true;
+      }
+      if (--child.waiting === 0) ready.push(child);
+    }
+  }
+  requireValid(ready.length === nodes.size, 'LEDGER_CYCLE');
+  for (const row of table.values()) {
+    const node = nodes.get(row);
+    if (!(node ? node.visible : allowed(row))) table.delete(row.id);
+  }
+  return table;
+}
+
+return { proofView, fields, projectTable, instant, KINDS, SPEAKERS, FRAMES, pending, within };
+})();
+const { revisit, prepareQuestions, speechScanner, neighborWindowMs, entryChecks } = (() => {
+// A way back into a conversation. No matches here create new evidence links.
+// The caller has projected visibility at the requested time AND applied filters.
+// Only the vocabulary of this question survives the pass over the records.
+const framing = new Set(('a an the am is are be been did doing does do done had has have how it its she he him her his hers we i me you they them there ' +
+  'in on for to at was were what when where which who whom whose why can could would will may might from about that this and by of with as into if so during').split(' '));
+const characters = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}\p{Script=Hangul}]+|(?:(?![\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}\p{Script=Hangul}])[\p{L}\p{M}])+|[\p{N}]+/gu;
+const continuous = /^[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}\p{Script=Hangul}]/u;
+
+// A relative pointer or a grammatical particle can help rank a close match,
+// but does not suffice on its own to retrieve a conversation.
+const weakChar = /^[的了呢呀吗吧么在何时谁那这你他她它们我有什么是个啊怎为到也都和于会与又过几些很得着次想还就最上一下后前天]$/u;
+const weakPair = /^(?:当时|时候|后来|之前|之后|现在|哪天|上次|下次|当初|怎么|什么|就是|事情|那个|这次|一直|记得|一起|已经|可以|没有|还有|知道|最后|开始|那次|有人|还是|当年)$/u;
+function substantive(token) {
+  // Possessives can agree in wording. They neither identify the writer
+  // nor justify a result in the absence of a content clue.
+  if (/^w(?:our|my|your|their)$/.test(token)) return false;
+  if (token[0] === 'w' || token[0] === 'd') return true;
+  const content = token.slice(1);
+  return !(token[0] === 'c' && weakPair.test(content)) && [...content].some(ch => !weakChar.test(ch));
+}
+
+// A month and day mentioned in the words is a lexical cue. It does not set
+// occurredAt or imply a year. Do not guess a locale for e.g. 03/04.
+const monthDay = /(?<![0-9〇零一二三四五六七八九十])([0-9]{1,2}|[一二三四五六七八九]|十[一二]?)月([0-9]{1,2}|[一二三四五六七八九]|[二三]?十[一二三四五六七八九]?)[日号]/gu;
+function number(s) {
+  if (/^\d+$/.test(s)) return Number(s);
+  const digit = c => '零一二三四五六七八九'.indexOf(c);
+  if (!s.includes('十')) return digit(s);
+  const [tens, rest] = s.split('十');
+  return (tens ? digit(tens) : 1) * 10 + (rest ? digit(rest) : 0);
+}
+function dates(text, add) {
+  for (const [phrase, m, d] of text.matchAll(monthDay)) {
+    const month = number(m), day = number(d);
+    if (month >= 1 && month <= 12 && day >= 1 && day <= [0,31,29,31,30,31,30,31,31,30,31,30,31][month])
+      add('d' + month + '/' + day, phrase);
+  }
+}
+
+// The statement reader uses the same spelling normalization as the
+// month/day checks on a whole entry. These are not event timestamps.
+function writtenDays(text) {
+  const values = new Set();
+  dates(text.normalize('NFKC'), t => values.add(t));
+  return values;
+}
+
+// A rough English spelling key (e.g. 'rowing' and 'row'), never a quotation.
+function key(word) {
+  if (word.length < 4 || !/^[a-z]+$/.test(word)) return word;
+  let w = word;
+  if (/ies$/.test(w) && w.length > 4) w = w.slice(0, -3) + 'y';
+  else if (/(?:ch|x|ss|sh|z)es$/.test(w)) w = w.slice(0, -2);
+  else if (w.endsWith('s') && !/(ss|us|is)$/.test(w)) w = w.slice(0, -1);
+  const v = w.replace(/(?:ing|ed|ly)$/, '');
+  if (v !== w && v.length >= 3) w = v.replace(/([^aeiou])\1$/, '$1');
+  return w.length >= 4 && /[^aeiou]e$/.test(w) ? w.slice(0, -1) : w;
+}
+
+function scan(text, add, calendar = false, alphabet) {
+  let size = 0;
+  let normalized = text.normalize('NFKC').toLowerCase();
+  if (calendar) {
+    dates(normalized, add);
+    // Do not count the spelling of a date a second time. E.g. 号 vs 日
+    // should not change which appointment comes first.
+    normalized = normalized.replace(monthDay, ' ');
+  }
+  for (const [segment] of normalized.matchAll(characters)) {
+    if (continuous.test(segment)) {
+      if (alphabet) { size += alphabet(segment); continue; }
+      let last = '';
+      for (const ch of segment) {
+        add('u' + ch, ch, size);
+        if (last) add('c' + last + ch, last + ch, size);
+        last = ch;
+        size++;
+      }
+    } else if (!framing.has(segment) && (segment.length >= 2 || /^\p{N}$/u.test(segment))) {
+      add('w' + key(segment), segment, size);
+      size++;
+    }
+  }
+  return size;
+}
+
+const cmp = (a, b) => a < b ? -1 : a > b ? 1 : 0;
+function chronology(a, b) {
+  return cmp(a.r.recordedAt, b.r.recordedAt) || cmp(a.r.id, b.r.id);
+}
+
+// Keep the order, not a copy of every overlapping window. Equal
+// timestamps form barriers. A direct reply has precedence over proximity.
+function sameFrame(a, b) {
+  // Two uncertain trees can conceal opposite declarations. Only a common
+  // specific frame (or two wholly unannotated legacy rows) can lend weight.
+  const frame = a.r.basisFrame;
+  return frame === b.r.basisFrame && frame !== 'unknown' && frame !== 'mixed';
+}
+function neighborhoods(groups, items, needReplies) {
+  if (needReplies) {
+    const byId = new Map();
+    for (const item of items) byId.set(item.r.id, item);
+    for (const item of items) {
+      if (item.r.kind !== 'speech' || !item.r.replyTo) continue;
+      const prior = byId.get(item.r.replyTo);
+      if (!prior || !sameFrame(item, prior)) continue;
+      item.parent = prior;
+      if (item.raw) (prior.replies ??= []).push(item);
+    }
+    // Fix summation order even when the caller reorders input files.
+    for (const item of items) if (item.replies?.length > 1) item.replies.sort(chronology);
+  }
+  for (const group of groups.values()) {
+    if (group.length < 2) continue;
+    group.sort(chronology);
+    for (let i = 0; i < group.length; i++) {
+      const item = group[i], t = item.r.recordedAt;
+      if (group[i - 1]?.r.recordedAt === t || group[i + 1]?.r.recordedAt === t) continue;
+      item.index = i;
+      item.at = Date.parse(t);
+    }
+  }
+}
+
+// Host preselection and rank equivalence use this same window.
+const neighborWindowMs = 300_000;
+function around(item, groups, material, visit) {
+  if (item.index !== undefined) {
+    const group = groups.get(item.r.episode);
+    for (const step of [-1, 1]) {
+      for (let distance = 1; distance <= 2; distance++) {
+        const ref = group[item.index + step * distance];
+        if (ref?.index === undefined || Math.abs(ref.at - item.at) > neighborWindowMs) break;
+        if (!sameFrame(item, ref)) break;
+        if (ref === item.parent || ref.parent === item) continue;
+        const match = material(ref);
+        if (!match) continue;
+        const weight = (step < 0 ? 1 : 0.75) * (distance === 1 ? 1 : 0.55);
+        visit(ref, match, step < 0 ? 'before' : 'after', weight, distance);
+      }
+    }
+  }
+  if (item.parent) {
+    const match = material(item.parent);
+    if (match) visit(item.parent, match, 'replyTo', 1);
+  }
+  if (item.replies) for (const reply of item.replies) {
+    const match = material(reply);
+    if (match) visit(reply, match, 'repliedBy', 0.75);
+  }
+}
+
+// Only explain a line which has no term of its own. A matching neighbor is
+// not a reply and need not have won a term's maximum weight. Describe the
+// eligible view used for this question, never other speakers filtered out.
+function proximityOf(item, groups, near, neighbors) {
+  if (!near.length) return;
+  const speaker = item.r.speaker;
+  const known = speaker === 'self' || speaker === 'other';
+  let earlier = 0, same = 0, opposite = 0;
+  for (const ref of near) {
+    if (ref.index < item.index) earlier++;
+    const side = ref.r.speaker;
+    if (!known || (side !== 'self' && side !== 'other')) continue;
+    if (side === speaker) same++;
+    else opposite++;
+  }
+  // An earlier hit is one or two places back. Its retained neighborhood
+  // includes both preceding places even in a compact host scan. With no
+  // such hit, don't inspect a potentially incomplete window.
+  let earlierQuestions = null;
+  if (known && earlier) {
+    earlierQuestions = 0;
+    const group = groups.get(item.r.episode);
+    for (let d = 1; d <= 2; d++) {
+      const ref = group[item.index - d];
+      if (ref?.index === undefined || item.at - ref.at > neighborWindowMs || !sameFrame(item, ref)) break;
+      if (ref.r.speaker === (speaker === 'self' ? 'other' : 'self') && /[?？]/u.test(ref.r.text)) earlierQuestions++;
+    }
+  }
+  return { earlier, later: near.length - earlier, same, opposite, earlierQuestions,
+    otherReference: !!item.r.replyTo && !neighbors.some(n => n.relation === 'replyTo') };
+}
+
+// Presence checks look at bodies only, before pagination. No words from
+// cues, adjacent rows or a different version can complete a check. These
+// are shapes in the writing, not answers, dates of events or amounts owed.
+const asksClock = /几点|几点钟|几时|what time|at what hour/iu;
+const asksCost = /多少钱|价格|价钱|费用|花了多少|多贵|\b(?:cost|price|how much (?:money|did))\b/iu;
+const clockShape = /(?:^|[^\d])(?:[01]?\d|2[0-3]):[0-5]\d(?!\d)|(?:\d{1,2}|[零一二两三四五六七八九十]{1,3})[点时]|(?:\d{1,2})\s?[ap]\.?m\b/iu;
+const costShape = /[$€¥£]\s*\d|(?:\d|[零一二两三四五六七八九十百千万])\s?(?:元|块|角钱|分钱|美金|美元|英镑|欧元|人民币|dollars?\b|euros?\b|yuan\b)/iu;
+
+function inspect(cue, checks) {
+  const markers = [];
+  for (const text of checks || []) markers.push({ kind: 'literal', text });
+  const normalized = cue.normalize('NFKC');
+  const calendar = new Set();
+  dates(normalized, t => calendar.add(t));
+  for (const token of calendar) {
+    const [month, day] = token.slice(1).split('/').map(Number);
+    markers.push({ kind: 'monthDay', month, day });
+  }
+  if (asksClock.test(normalized)) markers.push({ kind: 'clock' });
+  if (asksCost.test(normalized)) markers.push({ kind: 'cost' });
+  if (!markers.length) return null;
+  for (const marker of markers) marker.count = 0;
+  const summary = { markers, together: 0, currentTogether: 0 };
+  const extra = markers.some(m => m.kind !== 'literal');
+  return { summary, calendar: calendar.size > 0, observe(r, count = true) {
+    const hits = [];
+    const value = extra && r.text.normalize('NFKC');
+    let mentions;
+    if (calendar.size) {
+      mentions = new Set();
+      dates(value, t => mentions.add(t));
+    }
+    for (const [i, marker] of markers.entries()) {
+      let found;
+      switch (marker.kind) {
+        case 'literal': found = r.text.includes(marker.text); break;
+        case 'monthDay': found = mentions.has('d' + marker.month + '/' + marker.day); break;
+        case 'clock': found = clockShape.test(value); break;
+        case 'cost': found = costShape.test(value); break;
+      }
+      if (!found) continue;
+      hits.push(i);
+      if (count) marker.count++;
+    }
+    if (count && hits.length === markers.length) {
+      summary.together++;
+      if (r.current) summary.currentTogether++;
+    }
+    return hits;
+  } };
+}
+
+// A separate body-only lookup must use exactly the same tests as the
+// per-question counts. Never build a result from two sides of a reply.
+function entryChecks(cue, checks) {
+  const look = inspect(cue, checks);
+  const markers = look.summary.markers.map(({ count, ...test }) => test);
+  return {
+    markers,
+    matches(row) {
+      if (!checks.every(word => row.text.includes(word))) return false;
+      return markers.length === checks.length || look.observe(row, false).length === markers.length;
+    },
+  };
+}
+
+// Credit a compact passage once. A long letter can contain a precise match,
+// while the same words may also occur hundreds of words apart in a digest.
+// The window counts indexed words or script characters, never UTF-16 units.
+// Only the latest position of each query term is needed. No text is sliced.
+const question = text => /[?？]\s*$/u.test(text) && !/[。！!]|\.\s/u.test(text);
+const width = 36;
+function passage(item, terms, query, calendar) {
+  let total = 0;
+  for (const t of terms.keys()) total += query.get(t).weight;
+  if (terms.size === 1 || (item.size <= width && !item.r.cues.length)) return total;
+  const latest = new Map();
+  let best = 0, live = 0;
+  const collect = (token, _, at) => {
+    if (!terms.has(token)) return;
+    const w = query.get(token).weight;
+    if (!latest.delete(token)) live += w;
+    latest.set(token, at);
+    for (const [old, pos] of latest) {
+      if (at - pos < width) break;
+      latest.delete(old);
+      live -= query.get(old).weight;
+    }
+    best = Math.max(best, live);
+  };
+  scan(item.r.text, collect, calendar);
+  // A title, a reason and a condition are separate from one another
+  // and from the body, however short their combined wording.
+  for (const cue of item.r.cues) {
+    latest.clear();
+    live = 0;
+    scan(cue, collect, calendar);
+  }
+  return Math.min(total, best);
+}
+
+// Budgets count terms, not bytes or documents. They only choose a
+// representation. Frequencies, term order and the candidate pool stay fixed.
+const firstPassTerms = 131_072;
+const activeTerms = 65_536;
+
+// A batch of questions sees one authorized projection. Scan each eligible
+// record once per tokenization (with or without date matching). Save only
+// numeric query-term ids, capped counts, lengths and membership for this
+// call. Filtering, document frequency and neighborhood rules remain separate.
+function sharedScan(rows, tasks, calendar, cap) {
+  const words = [], vocabulary = new Map();
+  for (const task of tasks) scan(task.cues[0], token => {
+    if (!vocabulary.has(token)) {
+      vocabulary.set(token, words.length);
+      words.push(token);
+    }
+  }, true);
+  if (!words.length || words.length > 16384) return null;
+  const last = new Uint32Array(words.length);
+  const size = new Uint32Array(rows.length);
+  const start = new Uint32Array(rows.length + 1);
+  const membership = new Uint8Array(rows.length);
+  const pages = [];
+  let count = 0, begin = 0, full = false;
+  // 14 bits of vocabulary, 2 bits for a frequency of 1, 2 or 3.
+  function add(token) {
+    const id = vocabulary.get(token);
+    if (id === undefined || full) return;
+    if (last[id] > begin) {
+      const pos = last[id] - 1, chunk = pages[pos >>> 12];
+      if ((chunk[pos & 4095] & 3) < 3) chunk[pos & 4095]++;
+      return;
+    }
+    if (count >= cap) { full = true; return; }
+    if (!(count & 4095)) pages.push(new Uint16Array(4096));
+    pages[count >>> 12][count & 4095] = (id << 2) | 1;
+    last[id] = ++count;
+  }
+  for (let i = 0; i < rows.length; i++) {
+    const r = rows[i];
+    for (let j = 0; j < tasks.length; j++) if (tasks[j].eligible(r)) membership[i] |= 1 << j;
+    if (membership[i]) {
+      begin = count;
+      let length = scan(r.text, add, calendar);
+      for (const cue of r.cues) length += scan(cue, add, calendar);
+      if (full || length > 0xffffffff) return null;
+      size[i] = length;
+    }
+    start[i + 1] = count;
+  }
+  function load(i, receive) {
+    for (let k = start[i]; k < start[i + 1]; k++) {
+      const value = pages[k >>> 12][k & 4095];
+      receive(words[value >>> 2], undefined, undefined, value & 3);
+    }
+    return size[i];
+  }
+  return tasks.map((t, j) => [t, { load, large: count > firstPassTerms, includes: i => (membership[i] & (1 << j)) !== 0 }]);
+}
+
+// Internal to the adapter, never a source of evidence. For a speech-only
+// body record (1) its length, (2) whether it could possibly score or
+// satisfy a presence check and (3) which query tokens it contains. Keep
+// distinct tokens once per row; repeated words do not increase df.
+// No aggregate includes an unverified or discarded row.
+function speechScanner(parts, features) {
+  const explore = parts[0].mode === 'explore';
+  const groups = [new Map(), new Map()], checks = [], terms = [];
+  let plain = 0, calendar = 0, required = 0;
+  function add(group, token, bit) {
+    let t = group.get(token);
+    if (!t) {
+      t = { index: terms.length, token, bits: 0, last: 0, core: !explore && substantive(token) };
+      terms.push(t);
+      group.set(token, t);
+    }
+    t.bits |= bit;
+  }
+  if (explore) {
+    required = (1 << parts[0].cues.length) - 1;
+    parts[0].cues.forEach((cue, i) => features(cue, token => add(groups[0], token, 1 << i)));
+  } else parts.forEach((part, i) => {
+    if (part.mode !== 'revisit') return;
+    const look = inspect(part.cues[0], part.checks);
+    const bit = 1 << i, group = groups[look?.calendar ? 1 : 0];
+    if (look?.calendar) calendar |= bit;
+    else plain |= bit;
+    if (look) checks.push({ bit, look });
+    scan(part.cues[0], token => add(group, token, bit), true);
+  });
+
+  // Like sharedScan, bound temporary postings independent of archive
+  // length. Once full, keep possibly needed originals instead of guessing.
+  const seen = [], pages = [];
+  let count = 0, index = 0, first, strong;
+  function accept(t) {
+    if (!t) return;
+    if (t.last === index) { t.tf++; return; }
+    t.tf = 1;
+    t.last = index;
+    seen.push(t);
+    if (explore) first |= t.bits;
+    else if (t.core) {
+      // A word, date, or substantive bigram, or at least two distinct
+      // substantive characters. Later df weighting can only remove terms.
+      if (t.token[0] === 'u') {
+        strong |= first & t.bits;
+        first |= t.bits;
+      } else strong |= t.bits;
+    }
+  }
+  // Look up continuous-script characters directly. Keep adjacency
+  // within a single segment. Exploration uses adjacent pairs only;
+  // in revisit mode every wanted pair has both component unigrams.
+  function alphabet(group) {
+    const chars = new Map();
+    for (const [token, term] of group) {
+      if (!explore && token[0] === 'u') chars.set(token.codePointAt(1), term);
+      if (explore ? token[0] !== ':' : token[0] === 'c') {
+        const [a, b] = explore ? token : token.slice(1);
+        const start = a.codePointAt(0);
+        if (!chars.has(start)) chars.set(start, explore ? {} : group.get('u' + a));
+        (chars.get(start).next ??= new Map()).set(b.codePointAt(0), term);
+      }
+    }
+    return text => {
+      let last, length = 0;
+      for (let i = 0; i < text.length; i++, length++) {
+        const point = text.codePointAt(i);
+        if (point > 65535) i++;
+        const current = chars.get(point);
+        if (!explore && current) accept(current);
+        if (last?.next) accept(last.next.get(point));
+        last = current;
+      }
+      return explore ? length - 1 : length;
+    };
+  }
+  const ordinaryChars = alphabet(groups[0]), datedChars = alphabet(groups[1]);
+  const needWords = explore && terms.some(t => t.token[0] === ':');
+  const match = token => accept(groups[0].get(token));
+  const day = token => accept(groups[1].get(token));
+  // A sufficient scoring signature for repeated short speech. Equal
+  // signatures have identical local contributions for EVERY authorized
+  // population. Require a definite result regardless of df, and keep
+  // term insertion order for the exact floating-point accumulation order.
+  const shapes = new Map();
+  let shaped = 0;
+  const single = parts.length === 1 && !checks.length;
+  function signature(row, item) {
+    if (!single || item.size > 65535 || seen.length > 32 || terms.length > 65536) return;
+    if (explore) {
+      if (!parts[0].cues.every(word => row.text.includes(word))) return;
+    } else if (item.size > width || !seen.some(t => t.core && t.token[0] !== 'u')) return;
+    const flags = explore ? 0 : (row.isSelf ? 1 : 0) + (question(row.text) ? 2 : 0);
+    let key = String.fromCharCode(item.size, flags);
+    for (const t of seen) {
+      if (t.tf > 65535) return;
+      key += String.fromCharCode(t.index, explore ? t.tf : Math.min(3, t.tf));
+    }
+    let shape = shapes.get(key);
+    if (!shape && shapes.size < 8192) {
+      shape = { id: shapes.size + 1, tokens: seen.map(t => t.token) };
+      shapes.set(key, shape);
+    }
+    if (shape) { item.shape = shape; shaped++; }
+  }
+
+  function measure(row, item) {
+    index++;
+    seen.length = 0;
+    first = strong = 0;
+    const eligible = item.mask;
+    if (explore) {
+      item.size = features(row.text, match, ordinaryChars, needWords);
+      if (first === required) strong = 1;
+    } else {
+      item.size = (eligible & plain) ? scan(row.text, match, false, ordinaryChars) : 0;
+      item.daySize = (eligible & calendar) ? scan(row.text, day, true, datedChars) : 0;
+      for (const { bit, look } of checks) {
+        if ((eligible & bit) && !(strong & bit) && look.observe(row, false).length) strong |= bit;
+      }
+    }
+    item.hits = strong & eligible;
+    if (item.hits) signature(row, item);
+    if (item.selected || item.hits || !seen.length) return;
+    if (count + seen.length > 8_388_608 || terms.length > 65536) { item.selected = true; return; }
+    item.begin = count;
+    for (const t of seen) {
+      if (!(count & 4095)) pages.push(new Uint16Array(4096));
+      pages[count >>> 12][count & 4095] = t.index;
+      count++;
+    }
+    item.end = count;
+  }
+  function summarize(rows) {
+    const totals = parts.map(() => ({ size: 0, count: 0, df: new Map() }));
+    for (const node of rows) if (!node.selected && node.mask) {
+      if (node.hits && !node.shape) throw new Error('Missing search material');
+      for (let i = 0; i < parts.length; i++) {
+        const bit = 1 << i;
+        if (!(node.mask & bit)) continue;
+        const stats = totals[i];
+        stats.count++;
+        stats.size += (calendar & bit) ? node.daySize : node.size;
+        if (node.shape) {
+          for (const token of node.shape.tokens) stats.df.set(token, (stats.df.get(token) || 0) + 1);
+          continue;
+        }
+        if (node.begin === undefined) continue;
+        for (let k = node.begin; k < node.end; k++) {
+          const t = terms[pages[k >>> 12][k & 4095]];
+          if (explore || (t.bits & bit)) stats.df.set(t.token, (stats.df.get(t.token) || 0) + 1);
+        }
+      }
+    }
+    return totals;
+  }
+  return { measure, summarize, canRepeat: take => shaped > take };
+}
+
+function prepareQuestions(rows, parts) {
+  const results = new Map();
+  if (!parts || rows.length > 1_000_000) return results;
+  const groups = [[], []];
+  for (const part of parts) if (part.mode === 'revisit') {
+    const day = inspect(part.cues[0], part.opts.checks)?.calendar;
+    groups[day ? 1 : 0].push(part);
+  }
+  // At most 16 MiB for postings across representations. Falling back to
+  // individual scans is safe even when a single record exhausted the limit.
+  const cap = groups.every(g => g.length > 0) ? 4_194_304 : 8_388_608;
+  for (const [i, group] of groups.entries()) {
+    if (!group.length) continue;
+    if (group.length === 1 && rows.length <= 8192 &&
+        (group[0].opts.mode !== 'retell' || group[0].cues[0].length * rows.length < activeTerms)) continue;
+    const table = sharedScan(rows, group, !!i, cap);
+    if (table) for (const [task, entry] of table) results.set(task, entry);
+  }
+  return results;
+}
+
+// Alternate reading for a question that may need more than one conversation.
+// The ordinary matches, their direct evidence and their first two positions
+// are fixed. A window affects the order only. It never supplies a quote.
+const acrossPool = 128;
+// The single-stream host can supply ordered tie times for witnesses
+// outside its compact read. Other callers already have the full timeline.
+function lastTie(ties, stamp) {
+  let lo = 0, hi = ties.length;
+  while (lo < hi) {
+    const m = (lo + hi) >>> 1;
+    if (ties[m] <= stamp) lo = m + 1;
+    else hi = m;
+  }
+  return ties[lo - 1];
+}
+
+function acrossOrder(leads, groups, ties) {
+  const pool = leads.slice(0, acrossPool);
+  const label = (status, windows = 0, moved = 0) => ({ status, examined: pool.length, windows, moved });
+  if (pool.length < 3) return label('unchanged');
+  const chosen = new Map(pool.map((item, index) => [item, { item, index }]));
+  const windows = [];
+  for (const group of groups.values()) {
+    let last = null, section = null;
+    for (const item of group) {
+      const r = item.r;
+      // Witnesses outside the pool can still block an ordering inference.
+      if ((group.length > 1 && item.index === undefined) ||
+          r.basisFrame === 'unknown' || r.basisFrame === 'mixed') {
+        last = null;
+        section = null;
+        continue;
+      }
+      if (last && !sameFrame(item, last)) section = null;
+      last = item;
+      const row = chosen.get(item);
+      if (!row || (r.speaker !== 'self' && r.speaker !== 'other')) continue;
+      const stamp = Date.parse(r.recordedAt);
+      if (ties) {
+        const tie = lastTie(ties, stamp);
+        if (tie === stamp) { section = null; continue; }
+        if (section && tie > section.at) section = null;
+      }
+      if (!section || stamp - section.at > 1_800_000) {
+        section = { rows: [], at: stamp };
+        windows.push(section);
+      }
+      section.at = stamp;
+      row.section = section;
+      section.rows.push(row);
+    }
+  }
+  if (windows.length < 2) return label('unchanged', windows.length);
+  const eligible = [...chosen.values()].filter(x => x.section);
+  // No clipping a long quotation. If the additional pass is too large
+  // preserve the original search verbatim and disclose the fallback.
+  if (eligible.reduce((n, x) => n + x.item.r.text.length, 0) > 524288)
+    return label('budget', windows.length);
+  let budget = 65536;
+  for (const section of windows) {
+    const rows = section.rows;
+    const df = new Map(), people = new Map();
+    for (const row of rows) {
+      const { r } = row.item;
+      row.keys = new Set();
+      scan(r.text, token => {
+        if (budget < 0 || token[0] === 'u' || !substantive(token) || row.keys.has(token)) return;
+        budget--;
+        row.keys.add(token);
+        df.set(token, (df.get(token) || 0) + 1);
+      }, true);
+      if (budget < 0) return label('budget', windows.length);
+      if (!people.has(r.speaker)) people.set(r.speaker, { total: 0, count: 0 });
+      row.voice = people.get(r.speaker);
+    }
+    for (const row of rows) {
+      let shared = 0;
+      for (const word of row.keys) if (df.get(word) > 1) shared++;
+      // Count a shared detail once however many times it was echoed.
+      // This bounded quantity is relative to this speaker in this window.
+      row.details = Math.min(20, (2 * row.keys.size + 3 * shared) / 5);
+      row.voice.total += row.details;
+      row.voice.count++;
+    }
+    const top = rows.map(row => row.item.score).sort((a, b) => b - a).slice(0, 4);
+    const local = (top[0] + top.reduce((x, v, i) => x + v / (i + 1), 0)) / 2;
+    for (const row of rows) {
+      const ratio = (5 + row.details) / (5 + row.voice.total / row.voice.count);
+      row.value = (0.75 * row.item.score + 0.25 * local) * ratio;
+    }
+  }
+  // A second voice in the same window may still be vital, so a quota
+  // reduces repetition pressure without excluding the next item.
+  const alternate = eligible.slice().sort((a, b) => b.value - a.value);
+  const seen = new Map();
+  for (const row of alternate) {
+    const n = seen.get(row.section) || 0;
+    row.value /= 1 + n / 4;
+    seen.set(row.section, n + 1);
+  }
+  alternate.sort((a, b) => b.value - a.value);
+  for (let j = 0; j < Math.min(64, alternate.length); j++) alternate[j].bonus = 0.5 / (j + 1);
+  const flexible = eligible.filter(row => row.index >= 2);
+  for (const row of flexible) {
+    row.fused = (row.index < 64 ? 1 / (row.index + 1) : 0) + (row.bonus || 0);
+  }
+  const top = flexible.filter(row => row.fused > 0).sort((a, b) => b.fused - a.fused).slice(0, 30);
+  const picked = new Set(top);
+  const order = top.concat(flexible.filter(row => !picked.has(row)));
+  let moved = 0;
+  for (let j = 0; j < flexible.length; j++) {
+    const slot = flexible[j].index;
+    const next = order[j];
+    if (next.index === slot) continue;
+    moved++;
+    next.item.usualRank = next.index + 1;
+    leads[slot] = next.item;
+  }
+  return label(moved ? 'reordered' : 'unchanged', windows.length, moved);
+}
+
+function revisit(candidates, cue, favor, checks, offset, limit, shared, omitted, across = false) {
+  const look = inspect(cue, checks);
+  const query = new Map();
+  scan(cue, (token, spelling) => query.set(token, { token, spelling, df: omitted?.df.get(token) || 0 }), true);
+  const calendar = look?.calendar === true;
+  if (!look && !query.size) return { ranked: [], total: 0,
+    ...(across && { across: acrossOrder([], new Map()) }) };
+
+  const docs = [], groups = new Map();
+  // Row count alone cannot bound memory: a retelling may match thousands
+  // of distinct terms in each short-list item. Keep a limited first pass.
+  // If it fills, keep the true document frequencies and matched-row flags,
+  // then replay the same rows on demand. Never drop or truncate a term.
+  let deferred = candidates.length > 8192 || shared?.large === true;
+  let kept = 0;
+  const load = (i, add) => {
+    if (shared) return shared.load(i, add);
+    const r = candidates[i];
+    let size = scan(r.text, add, calendar);
+    for (const word of r.cues) size += scan(word, add, calendar);
+    return size;
+  };
+  let total = 0, needReplies = false;
+  for (let i = 0; i < candidates.length; i++) {
+    if (shared && !shared.includes(i)) continue;
+    const r = candidates[i];
+    let raw;
+    const size = load(i, (token, _spelling, _at, count = 1) => {
+      const feature = query.get(token);
+      if (!feature) return;
+      if (feature.last !== i) {
+        feature.df++;
+        feature.last = i;
+        if (!deferred && ++kept > firstPassTerms) {
+          deferred = true;
+          for (const item of docs) item.raw = !!item.raw;
+        }
+      }
+      if (deferred) raw = true;
+      else {
+        raw ??= new Map();
+        raw.set(feature.token, Math.min(3, (raw.get(feature.token) || 0) + count));
+      }
+    });
+    total += size;
+    // "I did X. What do you think?" can be the original account of X.
+    // Apply the question hint only in the absence of a preceding sentence.
+    const asks = question(r.text);
+    const item = { r, size, raw, asks, pos: i, index: undefined, at: 0, score: 0, ready: undefined, direct: false };
+    if (look) look.observe(r);
+    if (r.replyTo) needReplies = true;
+    docs.push(item);
+    if (r.kind === 'speech' && r.episode) {
+      if (!groups.has(r.episode)) groups.set(r.episode, []);
+      groups.get(r.episode).push(item);
+    }
+  }
+
+  const n = docs.length + (omitted?.count || 0);
+  const mean = Math.max(1, (total + (omitted?.size || 0)) / n);
+  for (const [token, feature] of query) {
+    const idf = Math.log((n + 1) / (feature.df + 0.5));
+    feature.weight = token[0] === 'd' ? 4 * Math.max(1, idf) :
+      token[0] !== 'u' ? idf : feature.df > Math.max(1, n / 8) ? 0 : 0.75 * idf;
+    feature.core = substantive(token);
+    if (!feature.core && token[0] !== 'w') feature.weight *= 0.25;
+  }
+  function weightTerms(item, terms) {
+    const penalty = 1.2 * (0.5 + 0.5 * item.size / mean);
+    let strong = false, pieces = 0, dates;
+    for (const [token, tf] of terms) {
+      const { weight, core } = query.get(token);
+      if (!weight) { terms.delete(token); continue; }
+      if (token[0] === 'd') (dates ??= []).push(token);
+      if (core && token[0] !== 'u') strong = true;
+      if (core) pieces++;
+      // A floor keeps presence in a long record meaningful. A named day
+      // always counts exactly once and does not enter the passage window.
+      const tfWeight = 0.35 + 0.65 * 2.2 * tf / (tf + penalty);
+      terms.set(token, token[0] === 'd' ? weight : weight * tfWeight);
+    }
+    if (!strong && pieces < 2) return null;
+    if (!dates) {
+      let local = 0;
+      for (const v of terms.values()) local += v;
+      // Blend evidence of a passage with evidence of the entire record.
+      const fold = 0.35 + 0.65 * passage(item, terms, query, calendar) / local;
+      for (const [token, value] of terms) terms.set(token, value * fold);
+    }
+    return { terms, dates };
+  }
+
+  // A bounded ring, local to this question. Lookup order, evictions, and
+  // physical file order have no effect on the score or on authorization.
+  const ring = [];
+  const slots = Math.max(4, Math.min(1024, Math.floor(activeTerms / Math.max(1, query.size))));
+  let cursor = 0;
+  function material(item) {
+    if (!item.raw) return null;
+    if (item.ready !== undefined) return item.ready;
+    let terms = item.raw;
+    if (deferred) {
+      terms = new Map();
+      load(item.pos, (token, _spelling, _at, count = 1) => {
+        const feature = query.get(token);
+        if (feature?.weight)
+          terms.set(feature.token, Math.min(3, (terms.get(feature.token) || 0) + count));
+      });
+    }
+    const match = weightTerms(item, terms);
+    if (!match) item.raw = undefined;
+    else if (deferred) {
+      if (ring[cursor]) ring[cursor].ready = undefined;
+      ring[cursor] = item;
+      cursor = (cursor + 1) % slots;
+    }
+    item.ready = match;
+    return match;
+  }
+
+  neighborhoods(groups, docs, needReplies);
+  const leads = [];
+  const combined = new Map();
+  for (const item of docs) {
+    const { r } = item;
+    const body = material(item);
+    const terms = body?.terms;
+    item.direct = !!terms;
+    combined.clear();
+    let local = 0;
+    if (terms) for (const [t, value] of terms) {
+      local += value;
+      combined.set(t, value);
+    }
+    around(item, groups, material, (ref, match, relation, weight, distance) => {
+      const before = relation === 'before' || relation === 'replyTo';
+      const close = distance === undefined || distance === 1;
+      // A follow-up to a question deserves a look. Long records otherwise
+      // borrow slightly less from their surroundings. Neither creates a link.
+      if (before && close && ref.asks && !item.asks) weight *= 1.25;
+      else if (item.size > 48) weight *= (48 / item.size) ** 0.15;
+      // Two essays may cover many topics between them. Preserve a short
+      // response to a long message, and keep explicit replies independent.
+      if (distance && item.size > width * 2 && ref.size > width * 2)
+        weight *= (width * 2) / Math.min(ref.size, item.size);
+      // Downweight proximity across unmatched or different day mentions
+      // in either direction. A day named nearby is not local to this line.
+      const crossesDay = body?.dates?.some(d => !match.terms.has(d)) || match.dates?.some(d => !terms?.has(d));
+      const proximity = crossesDay ? weight * 0.25 : weight;
+      for (const [t, value] of match.terms) {
+        let nearby = value * proximity;
+        // Retain the earlier mention if someone echoes it immediately.
+        if (!before && close && !item.asks && !crossesDay && terms?.has(t))
+          nearby = Math.max(nearby, terms.get(t) * 1.2);
+        combined.set(t, Math.max(combined.get(t) || 0, nearby));
+      }
+    });
+    if (!combined.size) continue;
+    // Count each term at most once across the local context. A direct match
+    // also has its own weight. Repetition nearby is not corroboration.
+    let score = 0.5 * local;
+    for (const value of combined.values()) score += value;
+    if (favor && favor === r.speaker) score *= 2;
+    if (item.asks) score *= 0.75;
+    // Rounding is for a deterministic tie-break, never a confidence scale.
+    item.score = Math.round(score * 1e8);
+    leads.push(item);
+  }
+  leads.sort((a, b) => b.score - a.score || Number(b.direct) - Number(a.direct) ||
+    cmp(b.r.recordedAt, a.r.recordedAt) || cmp(a.r.id, b.r.id));
+  const alternate = across && acrossOrder(leads, groups, omitted?.ties);
+  const ranked = leads.slice(offset, offset + limit).map((item, index) => {
+    const { r } = item, neighbors = [], near = [];
+    const terms = material(item)?.terms;
+    around(item, groups, material, (ref, _match, relation, weight, distance) => {
+      neighbors.push({ id: ref.r.id, relation, ...(distance && { distance }) });
+      if (!terms && distance) near.push(ref);
+    });
+    const proximity = proximityOf(item, groups, near, neighbors);
+    return { r, ...(proximity && { proximity }), ...(across && { usualRank: item.usualRank ?? offset + index + 1 }), ...(look && { observed: look.observe(r, false) }), via: terms ? 'clue' : 'nearby',
+      terms: terms ? [...terms.keys()].map(t => query.get(t).spelling).sort() : [],
+      neighbors: neighbors.sort((a, b) => cmp(a.id, b.id)) };
+  });
+  return { ranked, inspection: look?.summary, total: leads.length, ...(across && { across: alternate }) };
+}
+
+return { revisit, prepareQuestions, speechScanner, neighborWindowMs, entryChecks };
+})();
+const { evidenceReceipt, checkEvidence } = (() => {
+// A compact comparison receipt over a complete set of origins. The caller
+// supplies a fresh, authorized, single-scope snapshot on every read. The hash
+// is NOT a signature, a secret, an access capability, or proof of truth.
+
+
+const unresolved = () => ({ status: 'unresolved' });
+
+function rootsOf(ids) {
+  if (!Array.isArray(ids) || ids.length < 1 || ids.length > 100 ||
+      Object.getPrototypeOf(ids) !== Array.prototype || Reflect.ownKeys(ids).length !== ids.length + 1) return null;
+  const roots = new Set();
+  for (let i = 0; i < ids.length; i++) {
+    const prop = Object.getOwnPropertyDescriptor(ids, i);
+    if (!prop?.enumerable || !Object.hasOwn(prop, 'value') || typeof prop.value !== 'string' ||
+        !prop.value.length || roots.has(prop.value)) return null;
+    roots.add(prop.value);
+  }
+  return [...roots].sort();
+}
+
+// Keep verification and dependency counting on exactly the same walk.
+// A quotation is needed to verify context, even when it is not a premise.
+function extendOrigins(ids, r) {
+  if (r.revises) ids.add(r.revises);
+  if (r.replyTo) ids.add(r.replyTo);
+  if (r.quotes) for (const q of r.quotes) ids.add(q);
+  for (const source of r.sources) ids.add(source);
+  return ids.size <= 1024;
+}
+
+// Internal, for trusted adapters only. The map must be the result of project().
+// Canonical v1 is a UTF-8 JSON sequence. Root order and file order are
+// irrelevant, but the order and type of each recorded link are preserved.
+// Do not bind ranks, adjacent messages, or derived "current" and "basisChanged":
+// those are re-evaluated at use time. Extra host facts have a separate domain.
+// Append only explicit frame labels, once per origin. This preserves every
+// unlabelled v1 input while binding all sources even if their union is unchanged.
+// A declared association adds a tagged tuple, distinct from a frame string.
+function receiptInput(byId, roots, supplement) {
+  const ids = new Set(roots);
+  const budget = 4 * 1024 * 1024;
+  let size = 0;
+  const lines = [];
+  // A Set iterator also visits parents added during the walk. No recursion.
+  for (const id of ids) {
+    const r = byId.get(id);
+    if (!r || r.text.length > budget || r.sources.length > 1024 || (r.quotes?.length ?? 0) > 1024) return null;
+    if (!extendOrigins(ids, r)) return null;
+    const value = JSON.stringify([r.id, r.scope, r.kind, r.speaker, r.text, r.recordedAt, r.occurredAt,
+      r.review ?? null, r.revises ?? null, r.replyTo ?? null, r.quotes ?? [], r.sources, r.cues,
+      supplement ? supplement(r) : r.episode ?? null, ...(Object.hasOwn(r, 'frame') ? [r.frame] : []),
+      ...(r.link ? [['link', r.link.from, r.link.relation, r.link.to]] : [])]);
+    size += value.length + 1;
+    if (size > budget) return null;
+    lines.push(value);
+  }
+  return [supplement ? 'host-origins-v1' : 'autobiography-origins-v1', JSON.stringify(roots), ...lines.sort()].join('\n');
+}
+
+async function tag(input) {
+  const bytes = new TextEncoder().encode(input);
+  const digest = await globalThis.crypto.subtle.digest('SHA-256', bytes);
+  return 'v1.' + Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('');
+}
+
+function currentMap(records, options, roots) {
+  const { byId, accepts } = proofView(records, options);
+  return roots.every(id => accepts(byId.get(id))) ? byId : null;
+}
+
+// Save the receipt separately from the underlying material, if at all.
+// A receipt can still identify a record. Treat it as private metadata.
+async function evidenceReceipt(records, options, ids) {
+  const roots = rootsOf(ids);
+  if (!roots) return unresolved();
+  const map = currentMap(records, options, roots);
+  if (!map) return unresolved();
+  const input = receiptInput(map, roots);
+  if (input === null) return unresolved();
+  return { status: 'ready', receipt: { ids: roots, tag: await tag(input) } };
+}
+
+async function checkEvidence(records, options, receipt) {
+  if (!receipt || typeof receipt !== 'object' ||
+      ![Object.prototype, null].includes(Object.getPrototypeOf(receipt)) ||
+      Reflect.ownKeys(receipt).length !== 2) return unresolved();
+  const ids = Object.getOwnPropertyDescriptor(receipt, 'ids');
+  const seal = Object.getOwnPropertyDescriptor(receipt, 'tag');
+  if (!ids?.enumerable || !seal?.enumerable || !Object.hasOwn(ids, 'value') ||
+      !Object.hasOwn(seal, 'value') || typeof seal.value !== 'string' || !/^v1\.[a-f0-9]{64}$/.test(seal.value))
+    return unresolved();
+  const roots = rootsOf(ids.value);
+  if (!roots) return unresolved();
+  const map = currentMap(records, options, roots);
+  if (!map) return unresolved();
+  const input = receiptInput(map, roots);
+  if (input === null) return unresolved();
+  const entries = roots.map(id => {
+    const r = map.get(id);
+    return { id, current: r.current, ...(r.basisChanged && { basisChanged: true }),
+      ...(r.basisReview && { basisReview: true }), ...(r.review && { review: r.review }),
+      ...(Object.hasOwn(r, 'frame') && { frame: r.frame }),
+      ...(Object.hasOwn(r, 'basisFrame') && { basisFrame: r.basisFrame }) };
+  });
+  if (await tag(input) !== seal.value) return unresolved();
+  return { status: 'matched', entries };
+}
+
+return { evidenceReceipt, checkEvidence };
+})();
+const compareWording = (() => {
+// Compare a short phrase in a retelling with EACH returned body in place.
+// No fresh retrieval, source attribution, agreement test or change to rank.
+// Offsets refer to the two *unfolded* UTF-16 strings. Do not quote the cue.
+const pairs = new Map([['“', '”'], ['‘', '’'], ['「', '」'], ['『', '』'], ['"', '"']]);
+const closing = new Set(pairs.values());
+
+function fragments(cue) {
+  const result = [];
+  let from = -1, order = 0, endMark;
+  for (let i = 0; i < cue.length; i++) {
+    const c = cue[i];
+    if (!closing.has(c) && !pairs.has(c)) continue;
+    if (cue[i - 1] === '\\') return [];
+    if (from < 0) {
+      if (!pairs.has(c)) return [];
+      from = i + 1;
+      endMark = pairs.get(c);
+      continue;
+    }
+    // Skip the whole suggestion on nested or mismatched punctuation.
+    if (c !== endMark) return [];
+    order++;
+    const text = cue.slice(from, i);
+    const letters = text.match(/[\p{L}\p{N}]/gu)?.length ?? 0;
+    if (letters >= 4 && [...text].length <= 128 && text.trim() === text &&
+        !/[\p{Cc}\p{Zl}\p{Zp}]/u.test(text)) {
+      result.push({ start: from, end: i, order, text, similar: letters >= 6 });
+      if (result.length > 3) return [];
+    }
+    from = -1;
+  }
+  return from < 0 ? result : [];
+}
+
+function exact(body, phrase) {
+  const start = body.indexOf(phrase);
+  if (start < 0) return;
+  const end = start + phrase.length;
+  let count = 1;
+  for (let at = start; (at = body.indexOf(phrase, at + 1)) >= 0;) count++;
+  return { start, end, count, whole: phrase.length === body.length,
+    paired: start > 0 && end < body.length && pairs.get(body[start - 1]) === body[end] };
+}
+
+// Prefix match length at each code-point boundary, in linear time even
+// for repetitive strings. A non-character sentinel bounds each match.
+function runs(pattern, body) {
+  const s = [...pattern, null, ...body], z = new Uint16Array(s.length);
+  let left = 0, right = 0;
+  for (let i = 1; i < s.length; i++) {
+    let n = i < right ? Math.min(right - i, z[i - left]) : 0;
+    while (i + n < s.length && s[n] === s[i + n]) n++;
+    z[i] = n;
+    if (i + n > right) { left = i; right = i + n; }
+  }
+  return z.subarray(pattern.length + 1);
+}
+
+function offsets(chars, base = 0) {
+  const table = [base];
+  for (const c of chars) table.push(base += c.length);
+  return table;
+}
+
+// A single internal insertion, deletion or substitution. Both ends
+// must still match. Never count a shorter slice of an exact occurrence.
+// If either the window or the position is ambiguous, do not pick an edit.
+function different(body, part) {
+  const a = [...part.text], b = [...body], n = a.length, m = b.length;
+  if (m < n - 1) return;
+  const head = runs(a, b), tail = runs(a.toReversed(), b.toReversed());
+  let next = 0, count = 0, window;
+  for (let i = 0; i + n - 1 <= m; i++) {
+    if (!head[i]) continue;
+    while (next < m && (head[next] !== n || next + n <= i)) next++;
+    for (let size = n - 1; size <= n + 1 && i + size <= next; size++) {
+      const suffix = tail[m - i - size];
+      if (!suffix) continue;
+      const common = Math.min(size, n) - Number(size === n);
+      const lo = Math.max(1, common - suffix);
+      const hi = Math.min(head[i], common - 1);
+      if (lo > hi) continue;
+      count++;
+      if (count === 1) window = { i, size, lo, hi };
+    }
+  }
+  if (!count) return;
+  if (count > 1) return { count };
+  const { i, size, lo, hi } = window;
+  const p = offsets(b), q = offsets(a, part.start);
+  const one = { count, start: p[i], end: p[i + size] };
+  if (lo !== hi) return one;
+  one.cue = { start: q[lo], end: q[lo + Number(size <= n)] };
+  one.body = { start: p[i + lo], end: p[i + lo + Number(size >= n)] };
+  return one;
+}
+
+function compareWording(cue, matches) {
+  return fragments(cue).map(part => {
+    const { start, end, order } = part;
+    const comparisons = matches.map(({ text }) => {
+      const same = exact(text, part.text);
+      const near = part.similar && text.length <= 8192 && !same?.whole && different(text, part);
+      return { ...(same && { exact: same }), ...(near && { near }) };
+    });
+    return { start, end, order, comparisons };
+  });
+}
+
+return compareWording;
+})();
+const sentenceSelections = (() => {
+// Offset pairs in the original, unnormalized body. A period between word
+// characters can be part of an identifier, not the end of a statement.
+function* sentences(text) {
+  let at = 0;
+  const marks = /[。！？?!；;\r\n\u2028\u2029]+|\.(?![\p{L}\p{N}])/gu;
+  for (const m of text.matchAll(marks)) {
+    const end = m.index + m[0].length;
+    yield { start: at, end, raw: text.slice(at, end) };
+    at = end;
+  }
+  if (at < text.length) yield { start: at, end: text.length, raw: text.slice(at) };
+}
+
+function termOffset(raw, term, from = 0) {
+  // Preserve exact verbatim checks. Keep 12 out of 312, and v1.2 out
+  // of v1.20 and v1.2.1, even if the version only appears in checks.
+  const coded = /[0-9]/u.test(term);
+  let at = raw.indexOf(term, from);
+  while (at !== -1) {
+    if (!coded) return at;
+    const end = at + term.length;
+    const left = /^[a-z0-9]/iu.test(term) && (/[a-z0-9_]/iu.test(raw.charAt(at - 1)) ||
+      raw[at - 1] === '.' && /\d/u.test(raw.charAt(at - 2)));
+    const right = /[a-z0-9]$/iu.test(term) && (/[a-z0-9_]/iu.test(raw.charAt(end)) ||
+      raw[end] === '.' && /\d/u.test(raw.charAt(end + 1)));
+    if (!left && !right) return at;
+    at = raw.indexOf(term, at + 1);
+  }
+  return -1;
+}
+
+// Exact offsets within one punctuation-delimited segment, in caller order.
+// For a fixed subset of terms, the earliest possible end dominates every
+// later end. Keeping only that path still allows any order, including a
+// later occurrence of a short word whose first match overlaps a longer one.
+function together(id, sentence, terms) {
+  const { raw, start } = sentence;
+  if (!terms.every(t => raw.includes(t))) return;
+  const n = 1 << terms.length;
+  const paths = new Array(n);
+  paths[0] = { end: 0 };
+  for (let mask = 0; mask < n - 1; mask++) {
+    if (!paths[mask]) continue;
+    for (let i = 0; i < terms.length; i++) {
+      const bit = 1 << i;
+      if (mask & bit) continue;
+      const next = mask | bit;
+      const at = termOffset(raw, terms[i], paths[mask].end);
+      if (at < 0) continue;
+      const end = at + terms[i].length;
+      if (!paths[next] || paths[next].end > end)
+        paths[next] = { end, at, i, prev: paths[mask] };
+    }
+  }
+  if (!paths[n - 1]) return;
+  const result = new Array(terms.length);
+  for (let p = paths[n - 1]; p.prev; p = p.prev)
+    result[p.i] = { id, field: 'text', start: start + p.at, end: start + p.end };
+  return result;
+}
+
+// A page for each part. Admission has already been decided for the entire
+// ledger. No joining of sentences, reasons, reply endpoints or versions.
+// Surface different wordings first while keeping counts of all occurrences.
+function sentenceSelections(parts, rows, order) {
+  const pools = parts.map(() => ({
+    seen: new Set(), first: [], later: [], total: 0,
+    alignment: { bodyOnly: 0, multiple: 0, questionMarks: 0, copies: 0 },
+  }));
+  let units = 0;
+  const active = rows.filter(r => parts.some(p => p.eligible(r)));
+  if (active.length > 32768) throw new RangeError('SENTENCE_LIMIT');
+  for (const r of active.sort(order)) {
+    if ((units += r.text.length) > 2_000_000) throw new RangeError('SENTENCE_LIMIT');
+    const possible = parts.map(p => p.eligible(r) && p.cues.every(w => r.text.includes(w)));
+    let remaining = possible.filter(Boolean).length;
+    if (!remaining) continue;
+    const taken = new Set();
+    const questionMark = /[?？]/u.test(r.text);
+    const quotationMark = /[“”「」『』"«»]/u.test(r.text);
+    let key;
+    for (const s of sentences(r.text)) {
+      const matches = [];
+      for (let i = 0; i < parts.length; i++) {
+        if (!possible[i]) continue;
+        const locations = together(r.id, s, parts[i].cues);
+        if (locations) matches.push({ i, locations });
+      }
+      for (const { i, locations } of matches) {
+        if (taken.has(i)) continue;
+        taken.add(i);
+        remaining--;
+        const pool = pools[i];
+        const also = matches.filter(m => m.i !== i).map(m => m.i + 1);
+        const sentence = { start: s.start, end: s.end, also, questionMark, quotationMark };
+        if (also.length) pool.alignment.multiple++;
+        if (questionMark) pool.alignment.questionMarks++;
+        pool.total++;
+        key ??= JSON.stringify([r.speaker, r.kind, r.text, r.basisFrame, r.replyTo, r.quotes, r.sources, r.revises]);
+        const copy = pool.seen.has(key);
+        if (copy) pool.alignment.copies++;
+        else pool.seen.add(key);
+        const list = copy ? pool.later : pool.first;
+        if (list.length < 8) list.push({ r, via: 'sentence', locations, sentence: { ...sentence, copy } });
+      }
+      if (!remaining) break;
+    }
+    for (let i = 0; i < parts.length; i++)
+      if (possible[i] && !taken.has(i)) pools[i].alignment.bodyOnly++;
+  }
+  return pools.map(({ first, later, total, alignment }) =>
+    ({ results: first.concat(later).slice(0, 8), total, alignment }));
+}
+
+return sentenceSelections;
+})();
+// Read-only evidence selection. A retrieval rank never changes the account or its authority.
+
+
+
+
+
+const requestKeys = new Set(['scope', 'knownAt', 'from', 'to', 'speaker', 'kind', 'mode', 'cues',
+  'episode', 'id', 'limit', 'offset', 'clock', 'favor', 'checks', 'since', 'parts', 'unit', 'offsetMinutes', 'basisFrame', 'currentOnly', 'across', 'sameEntry', 'direction', 'sameSentence', 'verbatim']);
+const common = new Set(['mode', 'scope', 'knownAt', 'limit', 'offset', 'parts', 'currentOnly', 'sameSentence']);
+function check(ok) {
+  if (!ok) throw Object.assign(new TypeError('Invalid recall request.'), { code: 'QUERY' });
+}
+const clean = (s, min = 1, max = 160) => typeof s === 'string' && s.length <= 2 * max &&
+  s.trim() === s && s.isWellFormed() && [...s].length >= min && [...s].length <= max &&
+  !/[\p{Cc}\p{Zl}\p{Zp}\u202a-\u202e\u2066-\u2069]/u.test(s);
+const cmp = (a, b) => a < b ? -1 : a > b ? 1 : 0;
+const order = (a, b) => cmp(b.recordedAt, a.recordedAt) || cmp(a.id, b.id);
+
+// Copy only JSON data properties. Query arrays are small and must be dense.
+// A getter or a custom iterator must not change the question mid-read.
+function list(value) {
+  check(Array.isArray(value) && value.length <= 8 && Object.getPrototypeOf(value) === Array.prototype &&
+    Reflect.ownKeys(value).length === value.length + 1);
+  const copy = [];
+  for (let i = 0; i < value.length; i++) {
+    const part = Object.getOwnPropertyDescriptor(value, i);
+    check(part?.enumerable && Object.hasOwn(part, 'value'));
+    copy.push(part.value);
+  }
+  return copy;
+}
+
+// Only an explicit long-form lookup may fold whitespace. Never shorten a
+// retelling silently, change a stored body, or spend this budget per part.
+function retelling(text, verbatim) {
+  check(typeof text === 'string' && text.length <= 8192 && text.isWellFormed() && [...text].length <= 4096 &&
+    !/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]/u.test(text));
+  if (verbatim) {
+    check(text.trim());
+    return text;
+  }
+  const cue = text.trim().replace(/\s+/gu, ' ');
+  check(clean(cue, 2, 4096));
+  return cue;
+}
+
+function request(input, part = false, currentOnly) {
+  check(input && typeof input === 'object' && [null, Object.prototype].includes(Object.getPrototypeOf(input)));
+  const opts = Object.create(null);
+  for (const k of Reflect.ownKeys(input)) {
+    const field = Object.getOwnPropertyDescriptor(input, k);
+    check(requestKeys.has(k) && field?.enumerable && Object.hasOwn(field, 'value'));
+    const value = field.value;
+    opts[k] = (k === 'cues' || k === 'checks') && value !== undefined ? list(value) : value;
+  }
+  if (Object.hasOwn(opts, 'verbatim')) {
+    check(!part && opts.mode === 'retell' && opts.verbatim === true &&
+      (opts.kind === undefined || opts.kind === 'speech') &&
+      (opts.currentOnly === undefined || opts.currentOnly === true) &&
+      !['checks', 'favor', 'across', 'sameEntry'].some(k => Object.hasOwn(opts, k)));
+    opts.kind = 'speech';
+    opts.currentOnly = true;
+  }
+  const { speaker, kind, id, episode, offset = 0, cues, basisFrame } = opts;
+  const retell = opts.mode === 'retell';
+  const rawRetelling = retell && !opts.checks ? cues?.[0] : null;
+  const mode = retell ? 'revisit' : opts.mode === undefined ? 'find' : opts.mode;
+  const centered = mode === 'timeline' && id !== undefined;
+  const { limit = mode === 'context' || centered ? contextRadius * 2 + 1 : part || mode === 'compare' ? 8 : 6 } = opts;
+  check(['find', 'explore', 'revisit', 'trace', 'basis', 'follow', 'changes', 'review', 'timeline', 'compare', 'calendar', 'context', 'standing'].includes(mode) && Number.isSafeInteger(limit) && limit >= 1 && limit <= 100 &&
+    Number.isSafeInteger(offset) && offset >= 0 && offset < 1e9);
+  if (Object.hasOwn(opts, 'direction')) check(centered && (opts.direction === 'before' || opts.direction === 'after'));
+  if (centered) {
+    check(!part && clean(id, 1, 512) && opts.clock === 'recorded' &&
+      Object.keys(opts).every(k => ['scope', 'mode', 'knownAt', 'id', 'clock', 'offset', 'limit', 'direction'].includes(k)));
+    return { opts, mode, offset, limit, id, centered };
+  }
+  if (mode === 'standing') {
+    check(!part && Object.keys(opts).every(k => ['scope', 'mode', 'knownAt', 'cues', 'offset', 'limit'].includes(k)));
+    check(cues?.length >= 1 && cues.length <= 4 && new Set(cues).size === cues.length &&
+      cues.every(word => clean(word, 2, 96)));
+    return { opts, mode, offset, limit, cues };
+  }
+  if (part) check(!retell && ['find', 'revisit'].includes(mode) &&
+    Object.keys(opts).every(k => k === 'mode' || !common.has(k)));
+  if (part) opts.currentOnly = currentOnly;
+  if (opts.currentOnly !== undefined) check(typeof opts.currentOnly === 'boolean' &&
+    ['find', 'explore', 'revisit', 'timeline', 'calendar', 'compare'].includes(mode));
+  if (Object.hasOwn(opts, 'across')) check(!part && mode === 'revisit' && typeof opts.across === 'boolean' &&
+    episode === undefined && (kind === undefined || kind === 'speech'));
+  if (Object.hasOwn(opts, 'sameSentence')) check(!part && mode === 'compare' && opts.sameSentence === true);
+  if (mode === 'compare') {
+    check(Object.keys(opts).every(k => common.has(k)));
+    const parts = list(opts.parts);
+    check(parts.length >= 2 && parts.length <= 4);
+    const questions = parts.map(value => request(value, true, opts.currentOnly));
+    if (opts.sameSentence) check(questions.every(p => p.mode === 'find' && p.cues.length >= 2 && p.cues.length <= 4));
+    return { opts, mode, offset, limit, parts: questions };
+  }
+  check(!Object.hasOwn(opts, 'parts'));
+  if (basisFrame !== undefined) check(FRAMES.includes(basisFrame) &&
+    ['find', 'explore', 'revisit', 'review', 'timeline', 'calendar'].includes(mode));
+  check((speaker === undefined || SPEAKERS.includes(speaker)) && (kind === undefined || KINDS.includes(kind)) &&
+    (episode === undefined || clean(episode)));
+  if (mode !== 'changes') check(opts.since === undefined);
+  if (opts.checks !== undefined) {
+    check(mode === 'revisit' && Array.isArray(opts.checks) && opts.checks.length >= 1 && opts.checks.length <= 4);
+    for (const text of opts.checks) check(clean(text, 1, 48));
+    check(new Set(opts.checks).size === opts.checks.length);
+  }
+  if (Object.hasOwn(opts, 'sameEntry')) check(!part && mode === 'revisit' && opts.checks &&
+    typeof opts.sameEntry === 'boolean' && (!opts.sameEntry || (opts.favor === undefined && !Object.hasOwn(opts, 'across'))));
+  if (opts.favor !== undefined) check(mode === 'revisit' && !speaker &&
+    ['self', 'other'].includes(opts.favor));
+  if (opts.clock !== undefined) check(['recorded', 'occurred'].includes(opts.clock) &&
+    (opts.from !== undefined || opts.to !== undefined || mode === 'timeline' || mode === 'calendar'));
+  if (mode === 'calendar') {
+    check(opts.clock !== undefined && Number.isSafeInteger(opts.offsetMinutes) && Math.abs(opts.offsetMinutes) <= 840 &&
+      ['year', 'month', 'day', 'hour', 'entry'].includes(opts.unit));
+  } else check(opts.unit === undefined && opts.offsetMinutes === undefined);
+  if (mode === 'changes') {
+    check(opts.since !== undefined && cues === undefined && opts.from === undefined && opts.to === undefined &&
+      episode === undefined && (id === undefined || (clean(id, 1, 512) && speaker === undefined && kind === undefined)));
+    check(opts.knownAt === undefined || instant(opts.since) <= instant(opts.knownAt));
+  } else if (mode === 'calendar') {
+    check(id === undefined);
+    if (cues !== undefined) check(cues.length && new Set(cues).size === cues.length &&
+      cues.every(word => clean(word, 2, 96)));
+  } else if (mode === 'timeline' && cues !== undefined) {
+    check(id === undefined && opts.clock === 'recorded' && cues.length >= 2 && cues.length <= 4 &&
+      new Set(cues).size === cues.length && cues.every(word => clean(word, 2, 96)) &&
+      Object.keys(opts).every(k => ['scope', 'mode', 'knownAt', 'cues', 'clock', 'from', 'to',
+        'speaker', 'limit', 'offset', 'basisFrame'].includes(k)));
+  } else if (mode === 'timeline') {
+    check(cues === undefined && id === undefined &&
+      (episode !== undefined || (opts.from !== undefined && opts.to !== undefined && opts.clock !== undefined)));
+  } else if (mode === 'review') {
+    check(id === undefined && cues === undefined);
+  } else if (mode === 'trace' || mode === 'basis' || mode === 'follow' || mode === 'context') {
+    check(clean(id, 1, 512) && cues === undefined && speaker === undefined && kind === undefined &&
+      episode === undefined && opts.from === undefined && opts.to === undefined);
+  } else if (mode === 'revisit') {
+    check(id === undefined && Array.isArray(cues) && cues.length === 1);
+    if (retell) cues[0] = retelling(cues[0], opts.verbatim);
+    else check(clean(cues[0], 2, 384));
+  } else {
+    check(id === undefined && Array.isArray(cues) && cues.length && cues.length <= 8);
+    for (const word of cues) check(clean(word, 2, 96));
+    check(new Set(cues).size === cues.length);
+  }
+  const lo = opts.from === undefined ? -Infinity : instant(opts.from);
+  const hi = opts.to === undefined ? Infinity : instant(opts.to);
+  check(lo <= hi);
+  if (mode === 'calendar' && ['hour', 'entry'].includes(opts.unit)) check(Number.isFinite(lo) && Number.isFinite(hi) &&
+    dayAt(lo, opts.offsetMinutes) === dayAt(hi, opts.offsetMinutes));
+  const clock = opts.clock === 'recorded' || (mode === 'timeline' && !opts.clock) ? 'recordedAt' : 'occurredAt';
+  return { opts, mode, id, limit, offset, cues, rawRetelling, clock, eligible(r) {
+    if (!within(r, opts)) return false;
+    if (speaker !== undefined && speaker !== r.speaker || kind !== undefined && kind !== r.kind ||
+        episode !== undefined && episode !== r.episode) return false;
+    if (mode === 'calendar' && r[clock] === null) return false;
+    if (lo === -Infinity && hi === Infinity && mode !== 'timeline') return true;
+    const t = r[clock] === null ? null : Date.parse(r[clock]);
+    return t !== null && t >= lo && t <= hi;
+  } };
+}
+
+// Each cue has a location. Crossing a turn is allowed only along one explicit reply.
+// Even within the same episode, two unrelated lines must not be joined.
+function locate(row, word) {
+  const index = row.text.indexOf(word);
+  if (index !== -1) return { id: row.id, field: 'text', start: index, end: index + word.length };
+  const cue = row.cues.findIndex(c => c.includes(word));
+  if (cue === -1) return null;
+  const start = row.cues[cue].indexOf(word);
+  return { id: row.id, field: 'cues', cue, start, end: start + word.length };
+}
+
+function exact(r, cues, byId, opts) {
+  const locations = cues.map(c => locate(r, c));
+  if (locations.every(Boolean)) return { via: locations.every(l => l.field === 'text') ? 'text' : 'cue', locations };
+  if (!r.replyTo || !locations.some(Boolean)) return null;
+  const prior = byId.get(r.replyTo);
+  if (!prior || !within(prior, opts) || cues.every(c => locate(prior, c))) return null;
+  const paired = locations.map((l, i) => l || locate(prior, cues[i]));
+  return paired.every(Boolean) ? { via: 'reply', locations: paired } : null;
+}
+
+// Suggestions never add evidence edges. For continuous text use adjacent
+// characters. Also keep whole alphabetic words so "light" does not rank behind
+// a paragraph with "flight" and several unrelated fragments. All statistics
+// come from this request's already-authorized candidates only.
+// High-frequency question framing is a weak retrieval signal. Keep negations
+// and number words. This applies to exploration only, never to exact lookup.
+const framing = new Set(('a an the am are did do does had has have how is it she he their they them ' +
+  'him her his in on with of for as and by to at was were what when where which who whom whose why ' +
+  'can could would will may might from about that this').split(' '));
+function features(text, add, pairs, words = true) {
+  const input = text.normalize('NFKC').toLowerCase();
+  let n = 0;
+  for (const match of input.matchAll(/[\p{L}\p{N}]+/gu)) {
+    if (framing.has(match[0])) continue;
+    if (pairs) n += pairs(match[0]);
+    else {
+      let last = '';
+      for (const char of match[0]) {
+        if (last) { add(last + char); n++; }
+        last = char;
+      }
+    }
+    if (!words) continue;
+    for (const [word] of match[0].matchAll(/[\p{Script=Latin}\p{Script=Cyrillic}\p{Script=Greek}\p{N}]{2,}/gu)) {
+      add(':' + word);
+    }
+  }
+  return n;
+}
+
+// Internal adapter. Omitted speech can affect count, length and term
+// frequencies. No notes or links may be synthesized by this plan.
+const speechPlan = parts => speechScanner(parts, features);
+
+function suggestions(candidates, cues, omitted) {
+  const sets = cues.map(cue => {
+    const set = new Set();
+    features(cue, g => set.add(g));
+    return set;
+  });
+  if (sets.some(s => !s.size)) return [];
+  const vocabulary = new Set(sets.flatMap(s => [...s]));
+  const grams = [...vocabulary].filter(t => !t.startsWith(':')).length;
+  const freq = new Map(omitted?.df), matches = [];
+  let length = 0;
+  for (const r of candidates) {
+    const terms = new Map();
+    const add = t => {
+      if (vocabulary.has(t)) terms.set(t, (terms.get(t) || 0) + 1);
+    };
+    let size = features(r.text, add);
+    for (const cue of r.cues) size += features(cue, add);
+    length += size;
+    if (!terms.size) continue;
+    for (const term of terms.keys()) freq.set(term, (freq.get(term) || 0) + 1);
+    if (sets.every(set => [...set].some(g => terms.has(g)))) matches.push({ r, terms, size });
+  }
+  const count = candidates.length + (omitted?.count || 0);
+  const mean = Math.max(1, (length + (omitted?.size || 0)) / count);
+  const ranked = [];
+  const oneCue = sets.length === 1;
+  const rareHan = /^\p{Script=Han}{2}$/u;
+  for (const { r, terms, size } of matches) {
+    const full = cues.every(c => locate(r, c));
+    let overlap = 0, shared = 0, anchor = false;
+    // BM25 length correction and saturating term frequency, with a separate
+    // weight for entire words. Overlap is only a rank within this view.
+    const norm = 1.2 * (0.3 + 0.7 * size / mean);
+    const parts = new Set();
+    for (const [t, tf] of terms) {
+      const word = t.startsWith(':');
+      // One distinctive two-character Chinese term can be the only link
+      // between a question and a short reply. Do not relax an AND query.
+      if (word && t.length >= 4 || oneCue && count >= 10 && rareHan.test(t) &&
+          freq.get(t) <= Math.max(1, count * 0.05)) anchor = true;
+      if (!word) shared++;
+      const idf = Math.log((count + 1) / ((freq.get(t) || 0) + 0.5));
+      overlap += idf * tf * 2.2 / (tf + norm) * (word ? 8 : 1);
+      parts.add(word ? t.slice(1) : t);
+    }
+    if (!full && !anchor && (shared < Math.min(2, grams) || shared < grams * 0.25)) continue;
+    ranked.push({ r, via: 'suggestion', terms: [...parts].sort(), rank: Number(full), overlap });
+  }
+  return ranked.sort((a, b) => b.rank - a.rank || b.overlap - a.overlap || order(a.r, b.r));
+}
+
+function lineage(id, byId, next) {
+  let r = byId.get(id);
+  if (!r) return [];
+  while (r.revises) r = byId.get(r.revises);
+  const history = [];
+  for (; r; r = next.get(r.id)) history.push({ r, via: 'revision' });
+  return history;
+}
+
+// Revisit only the stated basis of an entry. A shared topic, similar time or a
+// later reply does not join the path. Each source appears once, even in a diamond.
+// Anchor first, then parents breadth-first. Link fields preserve edge direction.
+function basis(id, byId) {
+  if (!byId.has(id)) return [];
+  const seen = new Set([id]);
+  const trail = [{ r: byId.get(id), via: 'anchor', depth: 0 }];
+  for (let i = 0; i < trail.length; i++) {
+    const { r, depth } = trail[i];
+    for (const ref of [r.replyTo, ...(r.quotes ?? []), r.revises, ...r.sources]) {
+      if (!ref || seen.has(ref)) continue;
+      seen.add(ref);
+      trail.push({ r: byId.get(ref), via: 'basis', depth: depth + 1 });
+    }
+  }
+  return trail;
+}
+
+// The graph points from records to earlier material. A follow-up search
+// reverses the approved links for this call only. Two separate walks make
+// "was referred to" distinguishable from "declared as a basis at every step".
+function follow(id, rows, byId) {
+  if (!byId.has(id)) return [];
+  const children = new Map();
+  function link(r, parent, relation) {
+    if (!children.has(parent)) children.set(parent, []);
+    children.get(parent).push({ r, relation });
+  }
+  for (const r of rows) {
+    if (r.replyTo) link(r, r.replyTo, 'reply');
+    if (r.quotes) for (const parent of r.quotes) link(r, parent, 'quote');
+    if (r.revises) link(r, r.revises, 'revision');
+    for (const parent of r.sources) link(r, parent, 'source');
+  }
+  function distances(basisOnly) {
+    const depth = new Map([[id, 0]]);
+    for (const [parent, d] of depth) {
+      const next = children.get(parent);
+      if (!next) continue;
+      for (const { r, relation } of next) {
+        if (basisOnly && relation !== 'source' || depth.has(r.id)) continue;
+        depth.set(r.id, d + 1);
+      }
+    }
+    return depth;
+  }
+  const any = distances(false), bySource = distances(true), out = [];
+  for (const [key, depth] of any) {
+    const r = byId.get(key);
+    if (!depth) { out.push({ r, via: 'anchor', depth }); continue; }
+    // Keep all reachable parent links, including converging paths of
+    // different lengths. A reply, quote or revision cannot confer sourceDepth.
+    const links = [];
+    function from(parent, relation) {
+      if (any.has(parent)) links.push({ id: parent, relation });
+    }
+    if (r.replyTo) from(r.replyTo, 'reply');
+    if (r.quotes) for (const ref of r.quotes) from(ref, 'quote');
+    if (r.revises) from(r.revises, 'revision');
+    for (const ref of r.sources) from(ref, 'source');
+    out.push({ r, via: 'follow', depth, links, sourceDepth: bySource.get(key) ?? null });
+  }
+  return out.sort((a, b) => a.depth - b.depth || cmp(a.r.recordedAt, b.r.recordedAt) || cmp(a.r.id, b.r.id));
+}
+
+// A revision is an event, including when it returns to an older wording.
+// A source revision can trigger a review without altering any later wording.
+// This walks the already visible graph; no query revives a hidden successor.
+function changes(since, focus, rows, byId, next, eligible) {
+  if (focus !== undefined && !byId.has(focus)) return [];
+  const wanted = focus && new Set(lineage(focus, byId, next).map(x => x.r.id));
+  const include = r => wanted ? wanted.has(r.id) : eligible(r);
+  const events = [], users = new Map(), updates = [];
+  for (const r of rows) {
+    for (const id of r.sources) {
+      if (!users.has(id)) users.set(id, []);
+      users.get(id).push(r);
+    }
+    if (r.revises) continue;
+    let previous, number = 0, changed;
+    for (let v = r; v; v = next.get(v.id)) {
+      number++;
+      if (v.recordedAt > since) {
+        if (include(v)) {
+          const change = { number, at: v.recordedAt, root: r.id };
+          if (previous) {
+            change.fields = ['text', 'occurredAt', 'episode', 'review', 'replyTo', 'quotes', 'cues', 'sources', 'frame', 'link']
+              .filter(k => JSON.stringify(previous[k]) !== JSON.stringify(v[k]));
+          }
+          events.push({ r: v, via: previous ? 'step' : v.occurredAt && v.occurredAt <= since ? 'late' : 'entry',
+            change, previous });
+        }
+        if (previous) changed = v;
+      }
+      previous = v;
+    }
+    // A current record written before the start can still rely on any
+    // earlier version of this source. Show one verifiable route back.
+    if (changed) updates.push({ root: r, changed });
+  }
+  if (users.size && updates.length) {
+    updates.sort((a, b) => order(a.changed, b.changed));
+    const queue = [], seen = new Set();
+    for (const { root, changed } of updates) {
+      for (let v = root; v && v.recordedAt <= since; v = next.get(v.id)) {
+        if (users.has(v.id)) queue.push({ r: v, corrected: changed, source: v.id, depth: 0 });
+      }
+    }
+    // Propagate only along declared premises, never through reply, version,
+    // quotation or proximity. A closer example takes precedence.
+    for (let i = 0; i < queue.length; i++) {
+      const { r, corrected, source, depth } = queue[i];
+      for (const user of users.get(r.id) ?? []) {
+        if (user.recordedAt > since || seen.has(user.id)) continue;
+        seen.add(user.id);
+        if (user.current && include(user)) events.push({ r: user, via: 'recheck', depth: depth + 1,
+          change: { at: corrected.recordedAt, source, corrected: corrected.id } });
+        if (users.has(user.id)) queue.push({ r: user, corrected, source, depth: depth + 1 });
+      }
+    }
+  }
+  return events.sort(({ change: a, r: x }, { change: b, r: y }) => cmp(a.at, b.at) ||
+    Number(!a.number) - Number(!b.number) || cmp(a.root, b.root) ||
+    (a.number ?? 0) - (b.number ?? 0) || cmp(x.id, y.id));
+}
+
+// Interleave separate questions in one authorized snapshot. This is a
+// bounded view, never an assertion that two events are related. A rank,
+// neighbor or literal from one question must not satisfy another.
+function compareParts({ parts, mode, limit, offset }, select, byId) {
+  const pages = parts.map(select);
+  const summary = pages.map((p, i) => ({
+    part: i + 1, mode: p.mode, total: p.total, considered: p.matches.length,
+    ...(p.inspection && { inspection: p.inspection }), ...(p.alignment && { alignment: p.alignment }),
+  }));
+  const distinct = new Map();
+  for (let i = 0; i < 8; i++) {
+    for (const [index, page] of pages.entries()) {
+      const hit = page.matches[i];
+      if (!hit) continue;
+      const { id, via, question, revision, locations, terms, observed, neighbors, proximity, sentence } = hit;
+      if (!distinct.has(id)) distinct.set(id, { ...byId.get(id), via: 'comparison',
+        ...(question && { question }), ...(revision !== undefined && { revision }), hits: [] });
+      distinct.get(id).hits.push({ part: index + 1, rank: i + 1, via,
+        ...(locations && { locations }), ...(terms && { terms }),
+        ...(observed && { observed }), ...(neighbors && { neighbors }), ...(proximity && { proximity }), ...(sentence && { sentence }) });
+    }
+  }
+  const total = distinct.size;
+  check(!offset || offset < total);
+  const matches = [...distinct.values()].slice(offset, offset + limit);
+  const nextOffset = offset + matches.length < total ? offset + matches.length : null;
+  const partial = offset > 0 || nextOffset !== null || pages.some(p => p.status !== 'ok');
+  return { mode, parts: summary, total, offset, nextOffset, matches,
+    status: !total ? 'none' : partial ? 'partial' : 'ok' };
+}
+
+// An entry can have two dates and the recording can also be revised. Count
+// entries (including each revision), never "lives", experiences, or messages
+// that might have existed. The unexpanded periods contain no text or row ids.
+// The host supplies a fixed offset, not the viewer's mutable local time zone.
+const dayAt = (ms, offset) => Math.floor((ms + offset * 60_000) / 86_400_000);
+const hourAt = (ms, offset) => Math.floor((ms + offset * 60_000) / 3_600_000);
+
+// Convert a verified instant, never words in a passage, to an inclusive
+// interval on the selected local day. No system time zone or DST rules.
+function calendarBounds(when, offsetMinutes, hour) {
+  check(Number.isSafeInteger(offsetMinutes) && Math.abs(offsetMinutes) <= 840 &&
+    (hour === undefined || (Number.isSafeInteger(hour) && hour >= 0 && hour < 24)));
+  const day = dayAt(instant(when), offsetMinutes) * 86_400_000;
+  const lo = day - offsetMinutes * 60_000 + (hour ?? 0) * 3_600_000;
+  const span = hour === undefined ? 86_400_000 : 3_600_000;
+  const from = new Date(lo).toISOString(), to = new Date(lo + span - 1).toISOString();
+  check(new Date(day).toISOString().length === 24 && from.length === 24 && to.length === 24);
+  return { from, to };
+}
+
+function calendar(query, rows, speechDates) {
+  const { opts, eligible, clock, offset, limit } = query;
+  const { unit, offsetMinutes } = opts;
+  const hourly = unit === 'hour';
+  const buckets = new Map(), periods = new Map(), detail = [];
+  const base = { mode: 'calendar', clock: opts.clock, unit, offsetMinutes };
+  let entries = 0;
+  function include(r) {
+    if (!eligible(r)) return;
+    if (unit === 'entry') {
+      detail.push(r);
+      return;
+    }
+    const time = r[clock], ms = Date.parse(time), day = dayAt(ms, offsetMinutes);
+    const bucket = hourly ? hourAt(ms, offsetMinutes) : day;
+    let group = buckets.get(bucket);
+    if (!group) {
+      const stamp = new Date(bucket * (hourly ? 3_600_000 : 86_400_000)).toISOString();
+      check(stamp.length === 24);
+      const period = stamp.slice(0, hourly ? 13 : unit === 'year' ? 4 : unit === 'month' ? 7 : 10);
+      group = periods.get(period);
+      if (!group) {
+        // Inclusive limits refer only to the first and last matching items.
+        group = { period, from: time, to: time, entries: 0, activeDays: 0,
+          noOccurrence: 0, otherDay: 0, historical: 0, review: 0 };
+        periods.set(period, group);
+      }
+      if (hourly) group.otherHour = 0;
+      buckets.set(bucket, group);
+      group.activeDays++;
+    }
+    entries++;
+    group.entries++;
+    if (time < group.from) group.from = time;
+    if (time > group.to) group.to = time;
+    if (!r.current) group.historical++;
+    else if (pending(r)) group.review++;
+    if (r.occurredAt === null) group.noOccurrence++;
+    else if (r.recordedAt !== r.occurredAt) {
+      const other = Date.parse(clock === 'recordedAt' ? r.occurredAt : r.recordedAt);
+      if (dayAt(other, offsetMinutes) !== day) group.otherDay++;
+      if (hourly && hourAt(other, offsetMinutes) !== bucket) group.otherHour++;
+    }
+  }
+  for (const r of rows) if (!opts.cues || opts.cues.every(c => r.text.includes(c))) include(r);
+  if (speechDates) {
+    const cutoff = opts.knownAt === undefined ? null : new Date(instant(opts.knownAt)).toISOString();
+    // The host checked the literal cues before discarding the speech texts.
+    // Do not trust the host for kind, revision or review information here.
+    for (const { speaker, recordedAt, occurredAt } of speechDates) {
+      check(recordedAt.length === 24 && (speaker === 'self' || speaker === 'other'));
+      if (!cutoff || recordedAt <= cutoff)
+        include({ speaker, recordedAt, occurredAt, kind: 'speech', current: true });
+    }
+  }
+  const total = unit === 'entry' ? detail.length : periods.size;
+  check(!offset || offset < total);
+  const nextOffset = offset + limit < total ? offset + limit : null;
+  const status = !total ? 'none' : nextOffset !== null || offset ? 'partial' : 'ok';
+  const res = { ...base, total, offset, nextOffset, status };
+  if (unit === 'entry') {
+    // Context outside the chosen day may still be an explicit premise. Do
+    // not bring its body into this view. Inspect it separately through basis.
+    detail.sort((a, b) => cmp(a[clock], b[clock]) || cmp(a.id, b.id));
+    return { ...res, matches: detail.slice(offset, offset + limit).map(r => ({ ...r, via: clock })) };
+  }
+  const sorted = [...periods.values()].sort((a, b) => cmp(a.period, b.period));
+  // An hourly query must be bounded to one local day, even when paginated.
+  const activeDays = hourly ? Number(entries > 0) : buckets.size;
+  return { ...res, entries, activeDays, periods: sorted.slice(offset, offset + limit) };
+}
+
+// Internal adapter for coarse counts only. The caller has already resolved
+// identities, all dependencies and visibility for standalone speech. It
+// cannot link to or replace ledger entries. Recheck the knowledge horizon.
+// A count must never be used as a source for a quotation or receipt.
+function calendarSummary(records, input, speech) {
+  const query = request(input);
+  const { scope, knownAt, unit } = query.opts;
+  check(query.mode === 'calendar' && unit !== 'entry' && query.opts.episode === undefined);
+  const byId = projectTable(records, knownAt === undefined ? { scope } : { scope, knownAt });
+  check(Array.isArray(speech));
+  return calendar(query, byId.values(), speech);
+}
+
+// Look up an old expression without treating an old version as a current
+// position. A missing field cannot be borrowed from a different version.
+const places = ['text', 'cue', 'split', 'history'];
+// Enumerate the actual lines counted by inspection.together, including
+// lines with no lexical score. Never attach an unchecked parent's body
+// or a different version as though it, too, contained all the markers.
+function checkedPage({ opts, eligible, offset, limit }, byId) {
+  const test = opts.verbatim ? { matches: r => r.text === opts.cues[0] } : entryChecks(opts.cues[0], opts.checks);
+  const rows = [];
+  let current = 0;
+  for (const row of byId.values()) {
+    if (!eligible(row) || !test.matches(row)) continue;
+    rows.push(row);
+    if (row.current) current++;
+  }
+  rows.sort(order);
+  const total = rows.length;
+  check(!offset || offset < total);
+  const matches = rows.slice(offset, offset + limit).map(r => opts.verbatim ? { ...r, via: 'verbatim' } : {
+    ...r, via: 'sameEntry', locations: opts.checks.map(word => locate(r, word)),
+  });
+  const nextOffset = offset + matches.length < total ? offset + matches.length : null;
+  return { status: !matches.length ? 'none' : nextOffset !== null || offset ? 'partial' : 'ok',
+    mode: opts.mode, ...(opts.verbatim ? { verbatim: true } : { sameEntry: { current, markers: test.markers } }),
+    total, offset, nextOffset, matches };
+}
+
+function concentration(row, cues) {
+  if (cues.every(w => row.text.includes(w))) return 0;
+  if (row.cues.some(s => cues.every(w => s.includes(w)))) return 1;
+  if (cues.every(w => row.text.includes(w) || row.cues.some(s => s.includes(w)))) return 2;
+  return 3;
+}
+
+function positionsFor(row, cues, place) {
+  if (place !== 1) return cues.map(word => locate(row, word));
+  // One word may be present in the body too. Point to the single cue that
+  // actually contains the whole set instead of mixing fields in the result.
+  const cue = row.cues.findIndex(s => cues.every(word => s.includes(word)));
+  return cues.map(word => {
+    const start = row.cues[cue].indexOf(word);
+    return { id: row.id, field: 'cues', cue, start, end: start + word.length };
+  });
+}
+
+function standingHit(tip, cues, byId) {
+  let versions = 0, matching = 0, body = 0, runs = 0, inRun = false;
+  let first, best, anchor;
+  for (let row = tip; row; row = row.revises && byId.get(row.revises)) {
+    const place = concentration(row, cues);
+    if (row === tip) first = best = place;
+    else if (place < best) { best = place; anchor = row; }
+    versions++;
+    if (place !== 3) matching++;
+    if (place === 0) {
+      body++;
+      if (!inRun) runs++;
+    }
+    inRun = place === 0;
+  }
+  const standing = { where: places[first], versions, matching, body, returns: Math.max(0, runs - 1) };
+  return { ...tip, via: 'standing', standing,
+    ...(first !== 3 && { locations: positionsFor(tip, cues, first) }),
+    ...(anchor && { witness: { ...anchor, via: places[best], locations: positionsFor(anchor, cues, best) } }) };
+}
+
+function standingPage(query, byId) {
+  const { cues, limit, offset } = query;
+  const buckets = places.map(() => []);
+  // Start only at a visible tip. The projection has already checked every
+  // source and ancestor, even if a later row conceals the end of the line.
+  // Off-page entries need only a group and a sort key, no location arrays.
+  for (const tip of byId.values()) {
+    if (!tip.current || tip.kind !== 'judgment') continue;
+    const place = concentration(tip, cues);
+    if (place === 3) {
+      let prior = tip.revises && byId.get(tip.revises);
+      while (prior && concentration(prior, cues) === 3) prior = prior.revises && byId.get(prior.revises);
+      if (!prior) continue;
+    }
+    buckets[place].push(tip);
+  }
+  const coverage = Object.fromEntries(places.map((p, i) => [p, buckets[i].length]));
+  const total = buckets.reduce((n, rows) => n + rows.length, 0);
+  check(!offset || offset < total);
+  const matches = [], standingIds = [];
+  for (const rows of buckets) {
+    const start = standingIds.length;
+    // A group not intersecting the page contributes only to the totals.
+    if (start < offset + limit && start + rows.length > offset) {
+      const page = rows.sort(order).slice(Math.max(0, offset - start), offset + limit - start);
+      for (const tip of page) matches.push(standingHit(tip, cues, byId));
+    }
+    for (const r of rows) standingIds.push(r.id);
+  }
+  const nextOffset = offset + matches.length < total ? offset + matches.length : null;
+  return { byId, standingIds, result: {
+    status: !total ? 'none' : nextOffset !== null || offset ? 'partial' : 'ok',
+    mode: 'standing', coverage, total, offset, nextOffset, matches } };
+}
+
+function recall(records, opts) {
+  return readWithIndex(records, opts).result;
+}
+
+// Internal adapter hook. A host can issue references from the identical
+// projection used for selection. The public result never contains the index.
+// A trusted reader may close additional chronology boundaries. This can
+// only suppress neighbours, never grant access to a record.
+function readWithIndex(records, input, background, timeStops, boundary) {
+  const query = input && Object.hasOwn(input, 'fromRecord') ? selectedRetelling(records, input) : request(input);
+  // An adapter may already have verified the receipts against its complete
+  // snapshot. A skinny index need not contain the endpoints themselves.
+  if (boundary) {
+    check(!query.start && query.opts.mode === 'retell' && query.opts.kind === 'speech' && query.opts.currentOnly === true);
+    narrowRetelling(query, boundary);
+  }
+  if (query.centered) query.timeStops = timeStops;
+  const { scope, knownAt } = query.opts;
+  const byId = projectTable(records, knownAt === undefined ? { scope } : { scope, knownAt });
+  if (query.mode === 'timeline' && query.cues)
+    return { result: wordWindows(query, byId, timeStops), byId };
+  if (query.mode === 'calendar') return { result: calendar(query, byId.values()), byId };
+  if (query.mode === 'standing') return standingPage(query, byId);
+  if (query.opts.sameEntry || query.opts.verbatim) {
+    const result = checkedPage(query, byId);
+    if (query.start) result.start = query.start;
+    return { result, byId };
+  }
+  const rows = [...byId.values()];
+  const next = new Map();
+  for (const r of rows) if (r.revises) next.set(r.revises, r);
+  const heads = new Map();
+  function latest(row) {
+    let r = row;
+    const path = [];
+    while (next.has(r.id) && !heads.has(r.id)) { path.push(r); r = next.get(r.id); }
+    const head = heads.has(r.id) ? heads.get(r.id) : r.current ? r : null;
+    for (const item of path) heads.set(item.id, head);
+    return head;
+  }
+  const precompute = query.mode === 'revisit' && (rows.length > 8192 || query.opts.mode === 'retell');
+  const tasks = query.parts ?? (precompute ? [query] : null);
+  const shared = tasks && prepareQuestions(rows, tasks);
+  const narrowed = query.opts.sameSentence && sentenceSelections(query.parts, rows, order);
+  const select = (part, i = 0) => choose(part, rows, byId, next, latest, shared?.get(part), background?.[i], narrowed?.[i]);
+  const result = query.mode === 'compare' ? compareParts(query, select, byId) : select(query);
+  if (query.start) result.start = query.start;
+  if (query.rawRetelling && result.matches.length) {
+    const wording = compareWording(query.rawRetelling, result.matches);
+    for (const part of wording) {
+      // One positive hint at the start of a search. No negative claim:
+      // a compressed index may not have retained all otherwise eligible
+      // bodies. The exact lookup must satisfy *every* marker on one row.
+      if (query.offset || part.comparisons.some(c => c.exact)) continue;
+      const word = query.rawRetelling.slice(part.start, part.end);
+      if (!clean(word, 1, 48)) continue;
+      const test = entryChecks(query.cues[0], [word]);
+      if (rows.some(row => query.eligible(row) && test.matches(row))) part.elsewhere = true;
+    }
+    if (wording.length) result.wording = wording;
+  }
+  return { result, byId };
+}
+
+// Look for short stretches of the recorded chronology containing each
+// requested literal. This never creates an event, a reply, or a quotation.
+// Work on the complete authorized speech sequence before speaker filtering.
+function wordWindows({ cues, eligible, offset, limit }, byId, stops) {
+  const rows = [...byId.values()].filter(r => r.kind === 'speech')
+    .sort((a, b) => cmp(a.recordedAt, b.recordedAt) || cmp(a.id, b.id));
+  const masks = new Uint8Array(rows.length);
+  const count = new Uint32Array(rows.length + 1);
+  const spans = [];
+  let total = 0;
+  function barrier(r, i) {
+    if (stops?.has(r.id) || !r.current || pending(r)) return true;
+    if (r.basisFrame === 'mixed' || r.basisFrame === 'unknown') return true;
+    return rows[i - 1]?.recordedAt === r.recordedAt || rows[i + 1]?.recordedAt === r.recordedAt;
+  }
+  const latest = cues.map(() => -1), voices = [-1, -1];
+  let previous = -1, priorBoth = -1;
+  for (let i = 0; i < rows.length; i++) {
+    const row = rows[i], left = rows[i - 1];
+    if (i && (barrier(row, i) || barrier(left, i - 1) ||
+        row.episode !== left.episode || row.basisFrame !== left.basisFrame)) {
+      latest.fill(-1);
+      voices.fill(-1);
+      previous = priorBoth = -1;
+    }
+    count[i + 1] = count[i];
+    if (!row.current || pending(row) || !eligible(row)) continue;
+    for (let c = 0; c < cues.length; c++) {
+      if (!row.text.includes(cues[c])) continue;
+      masks[i] |= 1 << c;
+      latest[c] = i;
+    }
+    if (!masks[i]) continue;
+    count[i + 1]++;
+    if (row.speaker === 'self') voices[0] = i;
+    if (row.speaker === 'other') voices[1] = i;
+    // The least recent required occurrence is the beginning of the
+    // shortest suffix. An unchanged beginning means a redundant endpoint.
+    // Repeat with the two named sides as additional requirements. This
+    // keeps both originals in reach even if one side repeats both terms.
+    const first = Math.min(...latest);
+    const both = Math.min(first, ...voices);
+    const add = (j, twoSides) => {
+      const ms = Date.parse(row.recordedAt) - Date.parse(rows[j].recordedAt);
+      if (ms > neighborWindowMs) return;
+      const hits = count[i + 1] - count[j];
+      spans.push({ j, i, ms, hits, twoSides });
+      total += hits;
+    };
+    if (first > previous) add(first, first === both);
+    if (both > priorBoth && (both !== first || first === previous)) add(both, true);
+    previous = first;
+    priorBoth = both;
+  }
+  spans.sort((a, b) => a.ms - b.ms || cmp(rows[b.i].recordedAt, rows[a.i].recordedAt) ||
+    cmp(rows[a.i].id, rows[b.i].id));
+  if (spans.length && !spans[0].twoSides) {
+    const both = spans.findIndex(span => span.twoSides);
+    if (both > 1) spans.splice(1, 0, spans.splice(both, 1)[0]);
+  }
+  check(!offset || offset < total);
+  const matches = [];
+  let pos = 0;
+  for (let n = 0; n < spans.length && matches.length < limit; n++) {
+    const { i, j, ms, hits, twoSides } = spans[n];
+    if (pos + hits <= offset) { pos += hits; continue; }
+    let item = 0;
+    for (let k = j; k <= i && matches.length < limit; k++) {
+      if (!masks[k]) continue;
+      item++;
+      if (pos++ < offset) continue;
+      const r = rows[k], locations = [];
+      for (let c = 0; c < cues.length; c++) if (masks[k] & (1 << c)) {
+        const start = r.text.indexOf(cues[c]);
+        locations.push({ cue: c, start, end: start + cues[c].length });
+      }
+      matches.push({ ...r, via: 'timeWords', locations,
+        window: { number: n + 1, item, hits, ms, twoSides, start: rows[j].recordedAt, end: rows[i].recordedAt } });
+    }
+  }
+  const nextOffset = offset + matches.length < total ? offset + matches.length : null;
+  return { mode: 'timeline', clock: 'recorded', windows: spans.length, total, offset, nextOffset, matches,
+    status: !total ? 'none' : nextOffset !== null || offset ? 'partial' : 'ok' };
+}
+
+// Context requires a named episode. A deliberate recorded-time lookup
+// may also read unsegmented speech. It must STOP at a label change, not
+// skip it. Count only visible speech, never unseen conversation turns.
+const contextRadius = 4;
+function surroundings(id, rows, byId, centered, stops, direction) {
+  const anchor = byId.get(id);
+  if (anchor?.kind !== 'speech') return [];
+  const center = { r: anchor, via: 'anchor', relative: 0 };
+  const result = [center];
+  if (centered ? stops?.has(id) : !anchor.episode) return result;
+  const t = Date.parse(anchor.recordedAt);
+  const nearby = rows.filter(r => r.kind === 'speech' && (centered || r.episode === anchor.episode) &&
+    Math.abs(Date.parse(r.recordedAt) - t) <= neighborWindowMs)
+    .sort((a, b) => cmp(a.recordedAt, b.recordedAt));
+  const at = nearby.indexOf(anchor);
+  const tied = i => nearby[i - 1]?.recordedAt === nearby[i].recordedAt ||
+    nearby[i + 1]?.recordedAt === nearby[i].recordedAt;
+  if (tied(at)) return result;
+  // One fixed origin even on later pages. Directed reads start at the
+  // receipt and work outwards. Nothing on the other side can fill a page.
+  const steps = direction ? [direction === 'before' ? -1 : 1] : [-1, 1];
+  for (const step of steps) {
+    for (let n = 1; n <= (direction ? nearby.length : contextRadius); n++) {
+      const i = at + step * n;
+      if (!nearby[i] || tied(i)) break;
+      if (centered && (nearby[i].episode !== anchor.episode || stops?.has(nearby[i].id))) break;
+      const item = { r: nearby[i], via: centered ? 'recordedAt' : 'context', relative: step * n };
+      if (step < 0 && !direction) result.unshift(item);
+      else result.push(item);
+    }
+  }
+  return result;
+}
+
+function choose(query, rows, byId, next, latest, shared, omitted, narrow) {
+  const { opts, mode, id, limit, offset, cues, clock, eligible } = query;
+  let results, inspection, total, across;
+  if (narrow) ({ results, total } = narrow);
+  else if (mode === 'context' || query.centered) results = surroundings(id, rows, byId, query.centered, query.timeStops, opts.direction);
+  else if (mode === 'trace') results = lineage(id, byId, next);
+  else if (mode === 'basis') results = basis(id, byId);
+  else if (mode === 'follow') results = follow(id, rows, byId);
+  else if (mode === 'changes') {
+    const since = new Date(instant(opts.since)).toISOString();
+    results = changes(since, id, rows, byId, next, eligible);
+  }
+  else if (mode === 'timeline') results = rows.filter(eligible)
+    .sort((a, b) => cmp(a[clock], b[clock]) || cmp(a.id, b.id))
+    .map(r => ({ r, via: clock }));
+  else if (mode === 'review') results = rows.filter(r => eligible(r) && r.current && pending(r))
+    .sort(order).map(r => ({ r, via: 'review' }));
+  else if (mode === 'revisit') {
+    ({ ranked: results, inspection, total, across } = revisit(shared ? rows : rows.filter(eligible),
+      cues[0], opts.favor, opts.checks, offset, limit, shared, omitted, opts.across));
+  }
+  else if (mode === 'explore') results = suggestions(rows.filter(eligible), cues, omitted);
+  else {
+    const priority = { text: 0, cue: 1, reply: 2 };
+    results = [];
+    for (const r of rows) if (eligible(r)) {
+      const hit = exact(r, cues, byId, opts);
+      if (hit) results.push({ r, ...hit });
+    }
+    results.sort((a, b) => priority[a.via] - priority[b.via] || order(a.r, b.r));
+  }
+  if (total === undefined) {
+    total = results.length;
+    results = results.slice(offset, offset + limit);
+  }
+  check(!offset || offset < total);
+  const matches = results.map(({ r, via, locations, terms, sentence, depth, neighbors, proximity, observed, links, sourceDepth, previous, change, relative, usualRank }) => {
+    if (mode === 'context' || query.centered) return { ...r, via, relative };
+    const current = latest(r);
+    const prior = r.replyTo && byId.get(r.replyTo);
+    return { ...r, via, ...(usualRank && { usualRank }), ...(change && { change }), ...(previous && { previous }),
+      ...(observed && { observed }), ...(neighbors && { neighbors }), ...(proximity && { proximity }), ...(sentence && { sentence }),
+      ...(locations && { locations }), ...(terms && { terms }),
+      ...(depth !== undefined && { depth }), ...(links && { links, sourceDepth }),
+      ...(mode !== 'basis' && mode !== 'follow' && mode !== 'changes' &&
+        prior && (query.start ? eligible(prior) : within(prior, opts)) && { question: prior }),
+      ...(!r.current && { revision: current && within(current, opts) ? current : null }) };
+  });
+  const nextOffset = offset + matches.length < total ? offset + matches.length : null;
+  return { status: !matches.length ? 'none' : nextOffset !== null || offset ? 'partial' : 'ok',
+    mode: opts.mode === 'retell' ? 'retell' : mode, ...(inspection && { inspection }),
+    ...(query.centered && { centered: true }), ...(opts.direction && { direction: opts.direction }),
+    ...(across && { across }), ...(narrow && { alignment: narrow.alignment }), total, offset, nextOffset, matches };
+}
+
+// Resolve a single explicit starting point under the requested knowledge
+// horizon. No material or identifier from a second field reaches the reader.
+// Resolve before narrowing time: an invisible start cannot open a window.
+const startKeys = new Set(['id', 'fromCue', 'direction', 'asBoundary', 'beforeId']);
+function selectedQuestion(records, opts) {
+  check(!Object.hasOwn(opts, 'recordedAfter'));
+  let choice;
+  try { choice = fields(opts.fromRecord, startKeys); } catch { check(false); }
+  const slot = Object.hasOwn(choice, 'fromCue');
+  const later = choice.direction === 'after';
+  const boundary = Object.hasOwn(choice, 'asBoundary');
+  const closed = Object.hasOwn(choice, 'beforeId');
+  check(boundary ? choice.asBoundary === true && !slot && Object.hasOwn(opts, 'cues') :
+    !Object.hasOwn(opts, 'cues'));
+  check(!closed || (boundary && later && clean(choice.beforeId, 1, 512)));
+  check(clean(choice.id, 1, 512) && (!Object.hasOwn(choice, 'direction') || choice.direction === 'before' || later) &&
+    (!slot || (Number.isSafeInteger(choice.fromCue) && choice.fromCue >= 0)));
+  const { scope, knownAt } = opts;
+  const byId = projectTable(records, { scope, knownAt });
+  const row = byId.get(choice.id), end = closed && byId.get(choice.beforeId);
+  if (boundary) {
+    check(row?.kind === 'speech' && row.current);
+    check(!closed || (end?.kind === 'speech' && end.current && end.recordedAt > row.recordedAt));
+  } else {
+    check(row && ['speech', 'judgment', 'reflection'].includes(row.kind));
+    const cue = slot ? row.cues[choice.fromCue] : row.text;
+    check(typeof cue === 'string');
+    opts.cues = [cue];
+  }
+  const { id, recordedAt, current, review, basisChanged, basisReview } = row;
+  const start = { id, recordedAt, current, direction: later ? 'after' : 'before',
+    ...(slot && { fromCue: choice.fromCue }), ...(review && { review }),
+    ...(boundary && { asBoundary: true }), ...(end && { beforeId: end.id, before: end.recordedAt }),
+    ...(basisChanged && { basisChanged }), ...(basisReview && { basisReview }) };
+  delete opts.fromRecord;
+  if (later) opts.recordedAfter = recordedAt;
+  if (!later || end) {
+    // Re-project the original complete ledger at this boundary. Filtering
+    // today's visible rows would lose the status of an earlier revision.
+    const until = end ? end.recordedAt : recordedAt;
+    const previous = new Date(instant(until) - 1).toISOString();
+    opts.knownAt = previous.length === 24 ? previous : until;
+  }
+  return start;
+}
+
+// The two ways of searching from a page share the exact edition, column
+// and clock. The lexical path has no model, vector budget or fallback.
+// Keep the full projection for graph integrity. Only strictly in-range
+// speech can contribute to relevance, checks, and displayed reply context.
+const anchoredKeys = new Set(['mode', 'scope', 'knownAt', 'fromRecord', 'cues', 'from', 'to', 'clock',
+  'speaker', 'episode', 'basisFrame', 'offset', 'limit', 'checks', 'sameEntry', 'favor', 'across', 'kind', 'verbatim']);
+function selectedRetelling(records, input) {
+  let opts;
+  try { opts = fields(input, anchoredKeys); } catch { check(false); }
+  check(opts.mode === 'retell' && (opts.kind === undefined || opts.kind === 'speech'));
+  const start = selectedQuestion(records, opts);
+  check(!opts.verbatim || start.asBoundary);
+  delete opts.recordedAfter;
+  const query = request({ ...opts, kind: 'speech', currentOnly: true });
+  narrowRetelling(query, start);
+  return query;
+}
+
+function narrowRetelling(query, start) {
+  const eligible = query.eligible;
+  query.eligible = row => eligible(row) && (start.direction === 'after' ?
+    row.recordedAt > start.recordedAt && (!start.before || row.recordedAt < start.before) :
+    row.recordedAt < start.recordedAt);
+  query.start = start;
+}
+
+// Project the complete ledger before passing any speech to a local encoder.
+// Applying dates or speaker selection earlier could bring back superseded text.
+function meaningScope(records, input) {
+  check(input && typeof input === 'object' && [null, Object.prototype].includes(Object.getPrototypeOf(input)));
+  const opts = Object.create(null);
+  for (const name of Reflect.ownKeys(input)) {
+    const p = Object.getOwnPropertyDescriptor(input, name);
+    check(['mode', 'scope', 'knownAt', 'from', 'to', 'clock', 'speaker', 'basisFrame',
+      'episode', 'cues', 'offset', 'limit', 'checks', 'recordedAfter', 'changeWords', 'fromRecord'].includes(name) && p?.enumerable && Object.hasOwn(p, 'value'));
+    opts[name] = p.value;
+  }
+  check(opts.mode === undefined || opts.mode === 'meaning');
+  const start = Object.hasOwn(opts, 'fromRecord') ? selectedQuestion(records, opts) : null;
+  let checks;
+  if (Object.hasOwn(opts, 'checks')) {
+    checks = list(opts.checks);
+    check(checks.length >= 1 && checks.length <= 4 && new Set(checks).size === checks.length &&
+      checks.every(t => clean(t, 1, 48)));
+    delete opts.checks;
+  }
+  // Strictly later *recording* is independent of the user's optional
+  // occurred-at range. Keep the whole projection for dependency checks.
+  let after = -Infinity;
+  if (Object.hasOwn(opts, 'recordedAfter')) {
+    try { after = instant(opts.recordedAfter); } catch { check(false); }
+    delete opts.recordedAfter;
+  }
+  const changeWords = opts.changeWords;
+  if (Object.hasOwn(opts, 'changeWords')) {
+    check(after !== -Infinity && (changeWords === true || changeWords === 'shared'));
+    delete opts.changeWords;
+  }
+  const q = request({ ...opts, mode: 'retell', kind: 'speech', currentOnly: true });
+  check(/[\p{L}\p{N}]/u.test(q.cues[0]));
+  const { scope, knownAt } = q.opts;
+  const byId = projectTable(records, knownAt === undefined ? { scope } : { scope, knownAt });
+  const rows = [...byId.values()].filter(r => q.eligible(r) &&
+    (start?.direction !== 'before' || r.recordedAt < start.recordedAt) &&
+    (after === -Infinity || instant(r.recordedAt) > after)).sort(order);
+  return { byId, rows, question: q.cues[0], checks, changeWords, limit: q.limit, offset: q.offset, start };
+}
+
+// A material request over statements uses the same validation, time filters
+// and permission projection as browse. Only the author of the response may
+// be selected by speaker. Its explicitly cited question can have another.
+function statementScope(records, input, mode = 'statements') {
+  check(input && typeof input === 'object' && [null, Object.prototype].includes(Object.getPrototypeOf(input)));
+  const opts = Object.create(null);
+  for (const name of Reflect.ownKeys(input)) {
+    const p = Object.getOwnPropertyDescriptor(input, name);
+    check(['mode', 'scope', 'knownAt', 'from', 'to', 'clock', 'speaker', 'kind', 'basisFrame',
+      'episode', 'cues', 'checks', 'offset', 'limit', 'withStatements'].includes(name) &&
+      p?.enumerable && Object.hasOwn(p, 'value'));
+    opts[name] = p.value;
+  }
+  const withStatements = Object.hasOwn(opts, 'withStatements');
+  check(!withStatements || mode === 'weigh' && opts.withStatements === true);
+  delete opts.withStatements;
+  check((opts.mode === undefined || opts.mode === mode) && (mode === 'statements' || !Object.hasOwn(opts, 'checks')) &&
+    (opts.kind === undefined || ['speech', 'judgment'].includes(opts.kind)));
+  const q = request({ ...opts, mode: 'revisit' });
+  check(/[\p{L}\p{N}]/u.test(q.cues[0]));
+  const { scope, knownAt } = q.opts;
+  const byId = projectTable(records, knownAt === undefined ? { scope } : { scope, knownAt });
+  const rows = [...byId.values()].filter(r => (r.kind === 'speech' || r.kind === 'judgment') && q.eligible(r));
+  const prior = request({ ...q.opts, speaker: undefined, kind: 'speech' });
+  return { byId, rows, withStatements, acceptsQuestion: prior.eligible, question: q.cues[0], checks: q.opts.checks ?? [],
+    offset: q.offset, limit: q.limit };
+}
+
+return { recall, evidenceReceipt, checkEvidence };
+})());
+</script>
+</body>
+</html>

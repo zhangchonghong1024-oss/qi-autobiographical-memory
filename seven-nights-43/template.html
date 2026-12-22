@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-@HASH@'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>灯下电台 · 没播完的那一晚</title>
+<style>@STYLE@</style></head>
+<body>
+<div id="shell">
+<nav><div><i class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></i>灯下电台</div><div>回忆暗房　/　0.43</div></nav>
+<header>
+<div id="cover">@ART@</div>
+<div class="headline"><span class="kicker">七页虚构手记　·　一张唱片</span>
+<h1>没播完的那一晚</h1>
+<p>那晚为什么少了一首歌？<br>后来，我想到了好几个理由。</p></div>
+</header>
+<main>
+<div class="console">
+<div class="tuner"><strong id="counter">第六天</strong><div class="track">
+<input id="date" type="range" min="1" max="7" value="6" step="1" aria-label="查看第几天已经写下的内容">
+<div id="ticks" aria-label="直达另一天"></div>
+</div><button type="button" id="reset">重新开始</button></div>
+<div class="switch"><span id="direction" role="group" aria-label="翻页方向"><button id="forth" type="button" aria-pressed="true">从第一天往后</button><button id="back" type="button" aria-pressed="false">从第六天往回</button></span>
+<label><input type="checkbox" id="closed"><span>收起第二页的封套记录</span></label>
+</div>
+<div class="record" aria-live="polite" aria-atomic="true"><div id="thisDay"></div><blockquote id="line"></blockquote></div>
+</div>
+<section id="sheet">
+<div class="label"><h2>沿着自己选过的页</h2><span><span id="reading">向右读</span> · 点页看原文</span></div>
+<div class="graph">
+<svg viewBox="0 0 720 316" preserveAspectRatio="none" aria-hidden="true" id="edges"></svg>
+<div id="nodes"></div>
+</div>
+<div class="legend"><span class="l1">本次走的路</span><span class="l2">也能走</span><span class="l3">其他书签</span></div>
+<div id="inspect" aria-live="polite" aria-atomic="true"><b id="which"></b><p id="quote"></p></div>
+</section>
+<section id="readout" aria-live="polite" aria-atomic="true">
+<h2 id="finding"></h2><p id="route"></p><p id="caution"></p>
+</section>
+<section class="notes">
+<h2>她在什么时候想到了潮声？</h2>
+<p>把刻度拨回第一天。那一页只有一个动作，没留下原因。到第六天，那句话才第一次出现。即使你觉得它最动人，也请把它留在第六天。</p>
+<p>试着收起第二页。第三天写下想法时，一起选了两页。少一页，这一组选择就不能用。另一条路还在。再翻到第七天，书签仍会带你经过一份后来改过的想法。</p>
+<p>如果从第六天往回查，会读到第一天没有直接通向的第二页。一起被选过的两页彼此没有指向，沿书签不能半路掉头。</p>
+<details id="details"><summary>查看内核返回的路径和记录时间</summary>
+<p>结果由本页所带的 <code>project</code> 和 <code>bookmarkTrail</code> 在浏览器中计算。<code>steps</code> 是最少几步，<code>via</code> 是靠近起点那一侧的相邻页，<code>multiple</code> 表示还存在其他路线。<code>oldBetween</code> 只统计所列路线上有可见后续修订的中间页。下方显示内核返回的原始字段。字母是这本虚构手记内的页号。</p>
+<p id="key"></p><pre id="raw"></pre>
+<p>第七页修订了第四页，没有另选书签，所以不画成书签的一步。灰线代表未参与本次路线的书签。图上的书签来自本例明确给出的选择，不从正文猜测。收起操作只改变这个虚构样本的可见性。</p>
+</details>
+<details><summary>这次能说明什么？</summary>
+<p>同一段经历可以引发不止一次回想。多条路回到同一页，仍然只有一页原件。作者读过旧页，可能认同、犹豫、反对，甚至只是想再看一看。没有写下的原因，程序不能补上。</p>
+<p>“收起”只在本地演示中改变可见范围，文件内容保持原样。虚构数据全部包含在网页里。实际使用时，宿主负责身份、可见性、持久化与原件验证。页面没有任何真实手记，不联网，也不保存操作。</p></details>
+</section>
+</main><footer><span>灯下电台　·　虚构档案</span><span>离线运行　/　0.43.0-rc.1</span></footer></div>
+<noscript>这个本地页面需要启用脚本才能计算来路。</noscript>
+<script>@CODE@</script></body></html>

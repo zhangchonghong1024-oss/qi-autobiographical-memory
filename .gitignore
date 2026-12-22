@@ -1,0 +1,14 @@
+node_modules/
+.env
+.env.*
+.local/
+config.json
+state/
+*.log
+*.pem
+*.key
+*.sqlite*
+*.jsonl
+__pycache__/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,3 @@
+# Keep the reviewed source bytes and mixed line endings intact.
+* -text
+*.png binary

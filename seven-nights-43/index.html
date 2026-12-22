@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-+0OY2Vn/Jtwwxe8qxsiwMwSG6lTPwM79QUGxvw6Ziow='; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>灯下电台 · 没播完的那一晚</title>
+<style>*{box-sizing:border-box}
+:root{--bg:#101e29;--paper:#fcf6e8;--ink:#142a3b;--mute:#525d61;--gold:#ffcf84;--teal:#11665d;--line:#ddcfb7;--brick:#aa4829;--book:"Songti SC",SimSun,serif;color-scheme:light}
+body{margin:0;background:radial-gradient(ellipse at 48% 4%,#244455,transparent 800px),var(--bg);font:16px/1.7 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;color:var(--ink)}
+#shell{max-width:1020px;width:93%;margin:auto}
+p,h1,h2,h3,blockquote{margin:0}
+button,summary,label,input{cursor:pointer;font:inherit;color:inherit}
+button{border:none;padding:0;background:none}
+button:focus-visible,summary:focus-visible,input:focus-visible,label:focus-within{outline:3px solid #ed8b42;outline-offset:4px}
+nav,footer{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#e4dcc9;letter-spacing:.1em;padding:20px 0}
+footer{opacity:.83;font-size:12px}
+nav>div:first-child{display:flex;align-items:center;gap:14px;font-size:19px;font-family:var(--book);font-weight:700}
+.signal{display:inline-flex;align-items:center;gap:3px;height:21px}
+.signal i{display:block;background:var(--gold);width:3px;height:35%;border-radius:2px}.signal i:nth-child(2){height:78%}.signal i:nth-child(3){height:56%}.signal i:nth-child(4){height:100%}
+header{position:relative;border:1px solid #455865;border-bottom:none;min-height:284px;border-radius:17px 17px 0 0;overflow:hidden;background:#0e2736}
+#cover{position:absolute;width:64%;height:100%;inset:0 0 0 auto}
+#cover svg{width:100%;height:100%;display:block}
+.headline{min-height:inherit;position:relative;background:linear-gradient(90deg,#0e2736 9%,#0e2736 36%,#0e2736c7 42%,transparent 57%);color:#fff3d8;padding:5% 6% 4%}
+.kicker{display:inline-block;color:var(--gold);font-weight:bold;font-size:13px;letter-spacing:.12em}
+h1{font:700 clamp(38px,4.55vw,54px)/1.4 var(--book);letter-spacing:.02em;margin:11px 0 18px}
+.headline p{font-size:17px;line-height:1.85;color:#f7e7d1}
+main{background:var(--paper);border-radius:0 0 17px 17px;overflow:hidden}
+.console,#sheet,.notes{padding:26px 6% 0}
+.tuner{display:grid;align-items:start;grid-template-columns:97px auto 78px;gap:20px}
+#counter{font:700 24px/1.65 var(--book);letter-spacing:.075em}
+#reset{font-size:13px;border:1px solid #c3b79e;border-radius:4px;padding:5px 7px;margin-top:2px}
+#date{appearance:none;display:block;margin:0;width:100%;background:transparent;height:33px;accent-color:var(--brick)}
+#date::-webkit-slider-runnable-track{height:5px;background:#cbbda2;border-radius:8px}
+#date::-webkit-slider-thumb{appearance:none;height:21px;width:21px;background:var(--brick);border:3px solid #fff4df;box-shadow:0 0 0 1.6px var(--brick);border-radius:50%;margin-top:-8px}
+#date::-moz-range-track{height:5px;background:#cbbda2;border-radius:8px}
+#date::-moz-range-thumb{height:17px;width:17px;border:3px solid var(--paper);background:var(--brick);box-shadow:0 0 0 1.5px var(--brick);border-radius:50%}
+#ticks{display:flex;justify-content:space-between}
+#ticks button{font:600 14px/1.5 Georgia,serif;width:23px;text-align:center;color:var(--mute)}
+#ticks button[aria-pressed=true]{color:var(--brick);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.switch,.label,.legend{display:flex;align-items:center;gap:15px;justify-content:space-between;flex-wrap:wrap}
+.switch{margin:22px 0}
+#direction{display:flex;border:1px solid #d4c6ab;border-radius:7px;background:#f5ecd9;padding:3px;gap:2px}
+#direction button{padding:7px 14px;font-size:14px;border-radius:4px}
+#direction button[aria-pressed=true]{background:var(--ink);color:var(--paper);box-shadow:0 2px 4px #502a221e}
+label{display:flex;align-items:center;gap:8px;font-size:14px}
+#closed{width:19px;height:19px;margin:0;accent-color:var(--teal)}
+.record{border-block:1px solid var(--line);padding:19px 0;display:flex;align-items:baseline;gap:19px}
+#thisDay{color:var(--brick);letter-spacing:.05em;font-weight:bold;white-space:nowrap;font-size:15px}
+blockquote{font:700 20px/1.8 var(--book);letter-spacing:.015em}
+h2{font:700 26px/1.5 var(--book);letter-spacing:.02em}
+.label span{font-size:13px;color:var(--mute)}
+.graph{position:relative;margin:13px 0 0;background:radial-gradient(#c1ae8d63 .8px,transparent .9px) 1px 1px/17px 17px;border:1px solid var(--line);border-radius:12px;height:clamp(280px,32vw,360px)}
+.graph>svg,#nodes{position:absolute;top:0;left:0;width:100%;height:100%}
+.path{fill:none;stroke:#c8bda8;stroke-width:1.7;vector-effect:non-scaling-stroke;stroke-dasharray:5 5}
+.path.used{stroke:var(--teal);stroke-width:3;stroke-dasharray:none}.path.other{stroke:var(--brick);stroke-width:2.5;stroke-dasharray:7 3}
+.point{position:absolute;transform:translate(-50%,-50%);width:18%;max-width:133px;min-height:73px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:#fffaee;border:1px solid #bfaf91;border-radius:8px;color:#4e595a;line-height:1.6}
+.point small{font-size:12px}.point b{letter-spacing:.08em;font-size:17px}
+.point.used{color:#084d47;border:2px solid var(--teal);background:#e1f0e4}.point.other{color:#8f3e25;background:#ffebd2;border-color:#c16539}
+.point.root{color:white;background:var(--teal)}
+.point[aria-pressed=true]{box-shadow:0 0 0 2px var(--paper),0 0 0 4px #c96d38}
+.point:disabled{color:#877e74;border:1px dashed #baae98;background:#f6eedc;cursor:default}
+.point:hover:enabled,#reset:hover{box-shadow:0 2px 0 1px #ba744a}
+.legend{font-size:13px;color:var(--mute);justify-content:center;gap:24px;margin:12px 0 16px}
+.legend span:before{content:'';display:inline-block;width:19px;vertical-align:.3em;border-top:3px solid var(--teal);margin-right:7px}
+.legend .l2:before{border-top:2px dashed var(--brick)}
+.legend .l3:before{border-top:2px dashed #9e927e}
+#inspect{padding:14px 19px;border:1px solid #d6c4a5;border-radius:7px;background:#f6ecd7;font-size:15px}
+#inspect b{color:#854024}
+#readout{padding:22px 28px;margin:22px 6% 0;border-radius:9px;color:#fbf5e8;background:#153647}
+#readout h2{color:#ffd093;font-size:24px}
+#route,#caution{margin-top:6px;line-height:1.9}
+#caution{font-size:15px;color:#e1eced}
+.notes{max-width:845px;margin:10px auto 0;padding:28px 6% 39px}
+.notes p{margin:14px 0;line-height:1.93}
+details{margin-top:16px;border-top:1px solid var(--line);padding-top:13px;font-size:15px}
+summary{font-weight:bold;color:var(--teal)}
+pre{padding:16px;overflow:auto;max-height:360px;border-radius:8px;background:#142b39;color:#d8eee6;font:14px/1.6 Consolas,monospace}
+code{overflow-wrap:anywhere}
+@media(max-width:820px){.headline{padding-top:47px;background:linear-gradient(90deg,#0e2736 36%,#0e2736cc 44%,transparent 65%)}.headline p{font-size:15px}#cover{width:72%;right:-8%}h1{font-size:38px}#direction button{padding:7px 10px}.switch{gap:10px}.point b{font-size:15px}.point small{font-size:11px}.label h2{font-size:23px}}
+@media(max-width:660px){
+#shell{width:95%}nav{font-size:11px;padding:13px 2px}nav>div:first-child{font-size:17px}header{min-height:360px}#cover{height:224px;inset:auto 0 0 auto;width:100%}
+.headline{padding:22px 6% 0;background:linear-gradient(#0e2736 24%,#0e2736e8 36%,transparent 54%)}h1{font-size:clamp(28px,8vw,38px);margin:5px 0 8px}.kicker{font-size:12px}.headline p{font-size:14px;line-height:1.5}
+.console,#sheet,.notes{padding:18px 4.5% 0}.tuner{gap:8px;grid-template-columns:60px auto 60px}#counter{font-size:17px;letter-spacing:0;padding-top:3px}#reset{font-size:12px;padding:4px 3px}#ticks button{font-size:12px;width:18px}.switch{margin:18px 0;gap:13px}#direction{width:100%}#direction button{flex:1;padding:7px 1px;font-size:13px}.record{display:block;padding:14px 0}#thisDay{font-size:14px;margin-bottom:5px}blockquote{font-size:17px;line-height:1.7}
+.graph{height:253px;margin-top:10px}.label{gap:4px}.label h2{font-size:19px}.label span{font-size:12px}
+.point{width:18%;min-height:53px;padding:3px 1px}.point b{font-size:13px;letter-spacing:0}.point small{font-size:11px}.point.used{border-width:1.5px}
+.legend{font-size:11px;gap:10px}.legend span:before{width:12px;margin-right:5px}#inspect{font-size:14px;padding:12px}
+#readout{padding:16px;margin:16px 4.5% 0}#readout h2{font-size:19px}#route,#caution{font-size:14px}.notes{padding-bottom:26px;font-size:15px}.notes h2{font-size:21px}footer{font-size:11px;letter-spacing:0}
+}
+@media(max-width:370px){.point b{font-size:12px}.point small{font-size:10px}.tuner{gap:4px;grid-template-columns:53px auto 57px}#counter{font-size:16px}.graph{height:242px}#cover{right:-4%;width:110%}}
+@media print{body{background:white}.switch,#reset{display:none}#shell{width:100%}#sheet,header,#readout{break-inside:avoid}*{print-color-adjust:exact}}
+</style></head>
+<body>
+<div id="shell">
+<nav><div><i class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></i>灯下电台</div><div>回忆暗房　/　0.43</div></nav>
+<header>
+<div id="cover"><svg viewBox="0 0 620 310" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="n" x1="0" x2=".1" y2="1"><stop stop-color="#112937"/><stop offset=".47" stop-color="#38586a"/><stop offset=".68" stop-color="#f6bd89"/><stop offset="1" stop-color="#142e3d"/></linearGradient>
+ <linearGradient id="waves" x1="0" x2=".12" y2="1"><stop stop-color="#416574"/><stop offset=".5" stop-color="#163751"/><stop offset="1" stop-color="#061a26"/></linearGradient>
+ <radialGradient id="lp"><stop offset=".4" stop-color="#0a1b29"/><stop offset=".85" stop-color="#132937"/><stop offset="1" stop-color="#051620"/></radialGradient>
+ <linearGradient id="gleam" x1="0" x2="1" y1=".05" y2=".95"><stop stop-color="#ebcb91" stop-opacity=".85"/><stop offset=".26" stop-color="#87bdbc" stop-opacity=".25"/><stop offset=".5" stop-color="#1a424a" stop-opacity=".1"/><stop offset="1" stop-color="#d8f6e9" stop-opacity=".62"/></linearGradient>
+ <linearGradient id="case" x1="0" x2=".75" y2="1"><stop stop-color="#d7a365"/><stop offset=".35" stop-color="#bf7350"/><stop offset="1" stop-color="#743933"/></linearGradient>
+ <linearGradient id="arm"><stop stop-color="#455e6b"/><stop offset=".38" stop-color="#fff6cf"/><stop offset="1" stop-color="#b1d2cb"/></linearGradient>
+</defs>
+<rect width="620" height="310" fill="url(#n)"/>
+<g fill="#f6f4d2"><circle cx="0" cy="0" r="0.85" opacity="0.5"/><circle cx="58" cy="48" r="1.3" opacity="0.8"/><circle cx="154" cy="14" r="0.65" opacity="0.7"/><circle cx="288" cy="14" r="0.56" opacity="0.5"/><circle cx="460" cy="48" r="0.85" opacity="0.8"/><circle cx="58" cy="0" r="1.3" opacity="0.7"/><circle cx="306" cy="102" r="0.65" opacity="0.5"/><circle cx="592" cy="6" r="0.56" opacity="0.8"/><circle cx="304" cy="60" r="0.85" opacity="0.7"/><circle cx="54" cy="32" r="1.3" opacity="0.5"/><circle cx="454" cy="38" r="0.65" opacity="0.8"/><circle cx="280" cy="78" r="0.56" opacity="0.7"/><circle cx="144" cy="36" r="0.85" opacity="0.5"/><circle cx="46" cy="28" r="1.3" opacity="0.8"/><circle cx="598" cy="54" r="0.65" opacity="0.7"/><circle cx="576" cy="114" r="0.56" opacity="0.5"/><circle cx="592" cy="92" r="0.85" opacity="0.8"/><circle cx="34" cy="104" r="1.3" opacity="0.7"/><circle cx="126" cy="34" r="0.65" opacity="0.5"/><circle cx="256" cy="114" r="0.56" opacity="0.8"/><circle cx="424" cy="112" r="0.85" opacity="0.7"/><circle cx="18" cy="28" r="1.3" opacity="0.5"/><circle cx="262" cy="94" r="0.65" opacity="0.8"/><circle cx="544" cy="78" r="0.56" opacity="0.7"/><circle cx="252" cy="96" r="0.85" opacity="0.5"/><circle cx="610" cy="32" r="1.3" opacity="0.8"/><circle cx="394" cy="2" r="0.65" opacity="0.7"/><circle cx="216" cy="6" r="0.56" opacity="0.5"/><circle cx="76" cy="44" r="0.85" opacity="0.8"/><circle cx="586" cy="0" r="1.3" opacity="0.7"/><circle cx="522" cy="106" r="0.65" opacity="0.5"/><circle cx="496" cy="14" r="0.56" opacity="0.8"/><circle cx="508" cy="72" r="0.85" opacity="0.7"/><circle cx="558" cy="48" r="1.3" opacity="0.5"/><circle cx="34" cy="58" r="0.65" opacity="0.8"/><circle cx="160" cy="102" r="0.56" opacity="0.7"/><circle cx="324" cy="64" r="0.85" opacity="0.5"/><circle cx="526" cy="60" r="1.3" opacity="0.8"/><circle cx="154" cy="90" r="0.65" opacity="0.7"/><circle cx="432" cy="38" r="0.56" opacity="0.5"/><circle cx="136" cy="20" r="0.85" opacity="0.8"/></g>
+<circle fill="#ffdfa2" cx="168" cy="101" r="31"/><circle cx="168" cy="101" r="40" fill="#ffdfa2" opacity=".083"/>
+<path fill="#244556" d="M0 132L69 143 127 124 175 150 221 138 265 92 353 143 539 125 620 92V201H0Z"/>
+<path fill="#162e3d" d="M0 124L71 127 99 146 132 153 195 154 281 129 314 147 399 99 504 155 620 122V200H0Z"/>
+<path fill="url(#waves)" d="M0 160H620V310H0Z"/><g fill="none" stroke="#bddbd9" stroke-width="1.6" opacity=".27"><path d="M0 166h9" /><path d="M124 193h22" /><path d="M248 220h35" /><path d="M372 247h18" /><path d="M496 274h31" /><path d="M9 183h14" /><path d="M133 210h27" /><path d="M257 237h10" /><path d="M381 264h23" /><path d="M505 173h36" /><path d="M18 200h19" /><path d="M142 227h32" /><path d="M266 254h15" /><path d="M598 281h28" /><path d="M111 190h11" /><path d="M235 217h24" /><path d="M359 244h37" /><path d="M483 271h20" /><path d="M607 180h33" /><path d="M120 207h16" /><path d="M244 234h29" /><path d="M368 261h12" /><path d="M492 170h25" /><path d="M5 197h38" /><path d="M129 224h21" /><path d="M253 251h34" /><path d="M585 278h17" /><path d="M98 187h30" /><path d="M222 214h13" /><path d="M346 241h26" /><path d="M470 268h9" /><path d="M594 177h22" /><path d="M107 204h35" /><path d="M231 231h18" /><path d="M355 258h31" /><path d="M479 167h14" /><path d="M603 194h27" /><path d="M116 221h10" /><path d="M240 248h23" /><path d="M572 275h36" /><path d="M85 184h19" /><path d="M209 211h32" /></g>
+<path stroke="#fac279" stroke-linecap="round" d="M135 168h55m-45 5h52m-48 6h31m-46 8h45m-16 6h26m-52 8h33m-13 6h38m-43 8h24m-24 10h28m-4 5h18m-41 11h20m-4 9h10" opacity=".8" stroke-width="2.5"/>
+<path fill="#081d29" d="M0 289l61-15 42 4 42-7 68-12 65 4 57-15 132 34 96-31 57 11v48H0Z"/>
+<path d="M210 136l4-42h7l6 42z" fill="#e7d7ad"/><path d="M212 116h13l1 9h-15zM213 98h10l1 7h-12z" fill="#c66448"/>
+<path d="M211 88l7-7 7 7M210 96h16v3h-16z" fill="#08212e"/><path d="M214 89h8v6h-8z" fill="#ffcd5f"/>
+<path d="M216 91L65 81v18z" fill="#ffe598" opacity=".2"/>
+<g transform="rotate(8 413 154)">
+<rect x="245" y="27" width="333" height="278" rx="17" fill="#061320" opacity=".48"/>
+<rect x="248" y="22" width="330" height="271" rx="15" fill="#512e28"/>
+<rect x="245" y="15" width="330" height="272" rx="15" fill="url(#case)" stroke="#e89d60"/>
+<rect x="256" y="26" width="307" height="250" rx="10" fill="#254454" stroke="#582928" stroke-width="2"/>
+<rect x="260" y="30" width="299" height="243" rx="9" fill="#183340" stroke="#759598" stroke-width=".7"/>
+<circle cx="387" cy="154" r="113" fill="#06131b"/><circle cx="386" cy="150" r="112" fill="url(#lp)" stroke="#849194" stroke-width="1.5"/>
+<g fill="none"><circle cx="386" cy="150" r="50" stroke="#758a90" stroke-width="1.1" opacity="0.5"/><circle cx="386" cy="150" r="52.7" stroke="#445560" stroke-width="0.7" opacity="0.67"/><circle cx="386" cy="150" r="55.4" stroke="#445560" stroke-width="0.7" opacity="0.67"/><circle cx="386" cy="150" r="58.1" stroke="#445560" stroke-width="0.7" opacity="0.67"/><circle cx="386" cy="150" r="60.8" stroke="#445560" stroke-width="0.7" opacity="0.67"/><circle cx="386" cy="150" r="63.5" stroke="#445560" stroke-width="0.7" opacity="0.67"/><circle cx="386" cy="150" r="66.2" stroke="#758a90" stroke-width="1.1" opacity="0.5"/><circle cx="386" cy="150" r="68.9" stroke="#445560" stroke-width="0.7" opacity="0.67"/><circle cx="386" cy="150" r="71.6" stroke="#445560" stroke-width="0.7" opacity="0.67"/><circle cx="386" cy="150" r="74.3" stroke="#445560" stroke-width="0.7" opacity="0.67"/><circle cx="386" cy="150" r="77" stroke="#445560" stroke-width="0.7" opacity="0.67"/><circle cx="386" cy="150" r="79.7" stroke="#445560" stroke-width="0.7" opacity="0.67"/><circle cx="386" cy="150" r="82.4" stroke="#758a90" stroke-width="1.1" opacity="0.5"/><circle cx="386" cy="150" r="85.1" stroke="#445560" stroke-width="0.7" opacity="0.67"/><circle cx="386" cy="150" r="87.80000000000001" stroke="#445560" stroke-width="0.7" opacity="0.67"/><circle cx="386" cy="150" r="90.5" stroke="#445560" stroke-width="0.7" opacity="0.67"/><circle cx="386" cy="150" r="93.2" stroke="#445560" stroke-width="0.7" opacity="0.67"/><circle cx="386" cy="150" r="95.9" stroke="#445560" stroke-width="0.7" opacity="0.67"/><circle cx="386" cy="150" r="98.6" stroke="#758a90" stroke-width="1.1" opacity="0.5"/><circle cx="386" cy="150" r="101.30000000000001" stroke="#445560" stroke-width="0.7" opacity="0.67"/><circle cx="386" cy="150" r="104" stroke="#445560" stroke-width="0.7" opacity="0.67"/><circle cx="386" cy="150" r="106.7" stroke="#445560" stroke-width="0.7" opacity="0.67"/></g>
+<path d="M386 150l-63-90a111 111 0 0 1 60-21zM386 150l63 90a111 111 0 0 1-60 21z" fill="url(#gleam)"/>
+<circle cx="386" cy="150" r="43" fill="#e8bc78"/><circle cx="386" cy="150" r="38" fill="none" stroke="#9f5b3f"/>
+<path d="M348 149a38 38 0 0 1 76 0z" fill="#d2633a"/>
+<path d="M362 138l11-10 10 7 9-14 17 17zm-4 4h55" stroke="#f8deb0" fill="none"/>
+<path d="M366 166h41m-34 4h26m-21 4h16" stroke="#834832" stroke-width="1.6" opacity=".7"/>
+<circle cx="386" cy="150" r="5.6" fill="#102737"/><circle cx="386" cy="149" r="2.7" fill="#fff6e2"/>
+<circle cx="526" cy="70" r="22" fill="#102631" stroke="#8ca3a1" stroke-width="2"/>
+<circle cx="526" cy="70" r="14" fill="#587178" stroke="#f8d197" stroke-width="3"/>
+<path d="M530 46v92l-52 68" stroke="#061b28" stroke-width="11" stroke-linejoin="round" fill="none"/>
+<path d="M526 43v92l-52 68" stroke="url(#arm)" stroke-width="7" stroke-linejoin="round" fill="none"/>
+<path d="M462 213l-10-9 21-26 14 11z" fill="#f6dba2" stroke="#0e1a23" stroke-width="2"/><path d="M451 208l10 8" stroke="#f47750" stroke-width="4"/>
+<circle cx="528" cy="235" r="14" fill="#dcc394" stroke="#092330" stroke-width="3"/><path d="M528 222v10" stroke="#642f27" stroke-width="2"/>
+<rect x="276" y="239" width="30" height="12" rx="3" fill="#0d212d" stroke="#69808a"/><rect x="279" y="241" rx="2" width="10" height="8" fill="#eb9a64"/>
+</g></svg></div>
+<div class="headline"><span class="kicker">七页虚构手记　·　一张唱片</span>
+<h1>没播完的那一晚</h1>
+<p>那晚为什么少了一首歌？<br>后来，我想到了好几个理由。</p></div>
+</header>
+<main>
+<div class="console">
+<div class="tuner"><strong id="counter">第六天</strong><div class="track">
+<input id="date" type="range" min="1" max="7" value="6" step="1" aria-label="查看第几天已经写下的内容">
+<div id="ticks" aria-label="直达另一天"></div>
+</div><button type="button" id="reset">重新开始</button></div>
+<div class="switch"><span id="direction" role="group" aria-label="翻页方向"><button id="forth" type="button" aria-pressed="true">从第一天往后</button><button id="back" type="button" aria-pressed="false">从第六天往回</button></span>
+<label><input type="checkbox" id="closed"><span>收起第二页的封套记录</span></label>
+</div>
+<div class="record" aria-live="polite" aria-atomic="true"><div id="thisDay"></div><blockquote id="line"></blockquote></div>
+</div>
+<section id="sheet">
+<div class="label"><h2>沿着自己选过的页</h2><span><span id="reading">向右读</span> · 点页看原文</span></div>
+<div class="graph">
+<svg viewBox="0 0 720 316" preserveAspectRatio="none" aria-hidden="true" id="edges"></svg>
+<div id="nodes"></div>
+</div>
+<div class="legend"><span class="l1">本次走的路</span><span class="l2">也能走</span><span class="l3">其他书签</span></div>
+<div id="inspect" aria-live="polite" aria-atomic="true"><b id="which"></b><p id="quote"></p></div>
+</section>
+<section id="readout" aria-live="polite" aria-atomic="true">
+<h2 id="finding"></h2><p id="route"></p><p id="caution"></p>
+</section>
+<section class="notes">
+<h2>她在什么时候想到了潮声？</h2>
+<p>把刻度拨回第一天。那一页只有一个动作，没留下原因。到第六天，那句话才第一次出现。即使你觉得它最动人，也请把它留在第六天。</p>
+<p>试着收起第二页。第三天写下想法时，一起选了两页。少一页，这一组选择就不能用。另一条路还在。再翻到第七天，书签仍会带你经过一份后来改过的想法。</p>
+<p>如果从第六天往回查，会读到第一天没有直接通向的第二页。一起被选过的两页彼此没有指向，沿书签不能半路掉头。</p>
+<details id="details"><summary>查看内核返回的路径和记录时间</summary>
+<p>结果由本页所带的 <code>project</code> 和 <code>bookmarkTrail</code> 在浏览器中计算。<code>steps</code> 是最少几步，<code>via</code> 是靠近起点那一侧的相邻页，<code>multiple</code> 表示还存在其他路线。<code>oldBetween</code> 只统计所列路线上有可见后续修订的中间页。下方显示内核返回的原始字段。字母是这本虚构手记内的页号。</p>
+<p id="key"></p><pre id="raw"></pre>
+<p>第七页修订了第四页，没有另选书签，所以不画成书签的一步。灰线代表未参与本次路线的书签。图上的书签来自本例明确给出的选择，不从正文猜测。收起操作只改变这个虚构样本的可见性。</p>
+</details>
+<details><summary>这次能说明什么？</summary>
+<p>同一段经历可以引发不止一次回想。多条路回到同一页，仍然只有一页原件。作者读过旧页，可能认同、犹豫、反对，甚至只是想再看一看。没有写下的原因，程序不能补上。</p>
+<p>“收起”只在本地演示中改变可见范围，文件内容保持原样。虚构数据全部包含在网页里。实际使用时，宿主负责身份、可见性、持久化与原件验证。页面没有任何真实手记，不联网，也不保存操作。</p></details>
+</section>
+</main><footer><span>灯下电台　·　虚构档案</span><span>离线运行　/　0.43.0-rc.1</span></footer></div>
+<noscript>这个本地页面需要启用脚本才能计算来路。</noscript>
+<script>'use strict';
+const engine = (() => {
+// Pure, offline projection over a complete, single-scope snapshot.
+// Problem: picking the newest *visible* row can revive an old decision. Mark
+// revisions at the requested knowledge time, then apply today's permissions
+// through every dependency. Tests include hidden tips and late evidence.
+
+const KINDS = Object.freeze(['speech', 'event', 'judgment', 'plan', 'report', 'reflection', 'hearsay', 'inference']);
+const SPEAKERS = Object.freeze(['self', 'other', 'unknown', 'system']);
+// Explicit claims about the account, never predictions from its wording.
+const FRAMES = Object.freeze(['recalled', 'imagined', 'hypothetical', 'dreamed', 'reported', 'mixed', 'unknown']);
+const STATES = new Set(['visible', 'hidden', 'withdrawn']);
+const FIELDS = new Set(['id', 'scope', 'kind', 'speaker', 'text', 'recordedAt',
+  'occurredAt', 'episode', 'sources', 'cues', 'state', 'revises', 'replyTo', 'quotes', 'review', 'frame', 'link']);
+const OPTIONS = new Set(['scope', 'knownAt']);
+
+function requireValid(ok, code) {
+  if (!ok) throw Object.assign(new Error(code), { code });
+}
+
+// Refuse unknown keys, including misspelled permissions. Only read own data
+// properties and rebuild plain output rows so no opaque metadata gets copied.
+function fields(value, allowed) {
+  requireValid(value && typeof value === 'object' &&
+    [null, Object.prototype].includes(Object.getPrototypeOf(value)), 'LEDGER_OBJECT');
+  const result = Object.create(null);
+  for (const key of Reflect.ownKeys(value)) {
+    const prop = Object.getOwnPropertyDescriptor(value, key);
+    requireValid(allowed.has(key) && prop?.enumerable && Object.hasOwn(prop, 'value'), 'LEDGER_FIELD');
+    result[key] = prop.value;
+  }
+  return result;
+}
+
+const LINK = new Set(['from','relation','to']);
+// A host-provided retrieval key, never a substitute for text, dependency
+// provenance or an authorization boundary. Keep field order canonical.
+function association(value) {
+  const link = fields(value, LINK);
+  for (const k of LINK) requireValid(identifier(link[k]).length <= 512, 'LEDGER_LINK');
+  return { from:link.from, relation:link.relation, to:link.to };
+}
+
+function identifier(value) {
+  requireValid(typeof value === 'string' && value.length && value.isWellFormed() && value.trim() === value &&
+    !/[\u0000-\u001f\u007f-\u009f\u2028-\u202e\u2066-\u2069]/u.test(value), 'LEDGER_ID');
+  return value;
+}
+
+function arrayItem(array, index) {
+  const prop = Object.getOwnPropertyDescriptor(array, index);
+  requireValid(prop?.enumerable && Object.hasOwn(prop, 'value'), 'LEDGER_ARRAY');
+  return prop.value;
+}
+
+function tokens(array) {
+  requireValid(Array.isArray(array) && Object.getPrototypeOf(array) === Array.prototype &&
+    Reflect.ownKeys(array).length === array.length + 1, 'LEDGER_ARRAY');
+  const items = new Set();
+  for (let i = 0; i < array.length; i++) items.add(identifier(arrayItem(array, i)));
+  requireValid(items.size === array.length, 'LEDGER_DUPLICATE_TOKEN');
+  return [...items];
+}
+
+// Fixed four-digit calendar year and explicit offset. Normalize once so that
+// string order on UTC output is instant order, even across offset changes.
+const ISO = /^(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d)(?:\.\d{1,3})?(Z|[+-](?:0\d|1[0-3]):[0-5]\d|[+-]14:00)$/;
+function instant(value) {
+  const match = typeof value === 'string' && ISO.exec(value);
+  requireValid(match && match[2] !== '-00:00', 'LEDGER_TIME');
+  const local = Date.parse(match[1] + 'Z');
+  requireValid(Number.isFinite(local) &&
+    new Date(local).toISOString().slice(0, 19) === match[1], 'LEDGER_TIME');
+  const millis = Date.parse(value);
+  requireValid(Number.isFinite(millis), 'LEDGER_TIME');
+  const canonical = new Date(millis).toISOString();
+  requireValid(canonical.length === 24, 'LEDGER_TIME');
+  return millis;
+}
+
+function utc(value) {
+  // Most archive rows are already in the exact UTC representation. Round-trip
+  // them once (including calendar validation) instead of parsing local time too.
+  if (typeof value === 'string' && value.length === 24 && value.endsWith('Z')) {
+    const stamp = Date.parse(value);
+    requireValid(Number.isFinite(stamp) && new Date(stamp).toISOString() === value, 'LEDGER_TIME');
+    return value;
+  }
+  return new Date(instant(value)).toISOString();
+}
+
+function normalize(record, scope) {
+  const row = fields(record, FIELDS);
+  requireValid(row.scope === scope, 'LEDGER_SCOPE');
+  identifier(row.id);
+  if ('link' in row) row.link = association(row.link);
+  requireValid(KINDS.includes(row.kind) && SPEAKERS.includes(row.speaker), 'LEDGER_ROLE');
+  if ('frame' in row) {
+    requireValid(FRAMES.includes(row.frame), 'LEDGER_FRAME');
+    row.basisFrame = row.frame;
+  }
+  if ('review' in row) requireValid(['tentative', 'inherited'].includes(row.review), 'LEDGER_REVIEW');
+  if (!('state' in row)) row.state = 'visible';
+  requireValid(STATES.has(row.state), 'LEDGER_STATE');
+  // Hidden tombstones may carry an empty body. Their links must survive.
+  requireValid(typeof row.text === 'string' && row.text.isWellFormed() && (row.state !== 'visible' || row.text.trim()), 'LEDGER_TEXT');
+  for (const key of ['episode', 'revises', 'replyTo']) {
+    if (key in row) identifier(row[key]);
+  }
+  row.recordedAt = utc(row.recordedAt);
+  row.occurredAt = !('occurredAt' in row) || row.occurredAt === null ? null : utc(row.occurredAt);
+  requireValid(!row.occurredAt || row.occurredAt <= row.recordedAt, 'LEDGER_CAUSALITY');
+  row.sources = 'sources' in row ? tokens(row.sources) : [];
+  if ('quotes' in row) {
+    row.quotes = tokens(row.quotes);
+    requireValid(row.kind === 'speech' && !row.replyTo && row.quotes.length >= 2, 'LEDGER_REPLY');
+  }
+  row.cues = 'cues' in row ? tokens(row.cues) : [];
+  row.current = true;
+  // Compact after validating the null-prototype copy. Return this independent
+  // data record directly; do not keep a second copy while projecting the DAG.
+  return { ...row };
+}
+
+/**
+ * Project a trusted complete snapshot. The host must authorize the scope,
+ * identify authors, and declare every source (including for cues). Keep a
+ * withdrawn revision's header to prevent silent reactivation of its ancestor.
+ * "current" means no known successor, never that a claim has been verified.
+ * Integrity errors reject the entire snapshot without echoing any content.
+ * Returns independent rows in input order. O(records + links + input size).
+ */
+function project(records, options = {}) {
+  return [...projectTable(records, options).values()];
+}
+
+// The declaration of a derived account is not enough to characterize the
+// evidence behind it. Union the bits of itself and all declared sources.
+// Carry missing separately: no annotations anywhere must keep the old shape.
+// Do not collapse a partly unknown branch too soon: a later source may
+// conflict with a definite label inside that branch, independent of order.
+const bit = frame => 1 << FRAMES.indexOf(frame);
+const missing = 1 << FRAMES.length;
+const uncertain = missing | bit('unknown');
+function basisFrame(bits) {
+  const definite = bits & ~uncertain;
+  if ((definite & (definite - 1)) || (bits & bit('mixed'))) return 'mixed';
+  return bits & uncertain ? 'unknown' : FRAMES[Math.log2(definite)];
+}
+
+// currentOnly combines two tests: no known successor and no pending review.
+// Reply and quote relationships still control visibility, not assent.
+const pending = r => r.review || r.basisChanged || r.basisReview;
+function within(r, { basisFrame, currentOnly }) {
+  if (currentOnly && (!r.current || pending(r))) return false;
+  return basisFrame === undefined || (r.basisFrame ?? 'unknown') === basisFrame;
+}
+
+// Validate every requested root against the complete authorized projection.
+// Never discard a former version, quotation or reply target before hashing:
+// it still belongs to the exact historical chain that must be re-checked.
+const PROOF = new Set([...OPTIONS, 'currentOnly', 'basisFrame']);
+function proofView(records, options) {
+  const rule = fields(options, PROOF);
+  const { scope, knownAt, currentOnly, basisFrame } = rule;
+  requireValid(currentOnly === undefined || typeof currentOnly === 'boolean', 'LEDGER_FIELD');
+  requireValid(basisFrame === undefined || FRAMES.includes(basisFrame), 'LEDGER_FIELD');
+  const byId = projectTable(records, { scope, knownAt });
+  return { byId, accepts: row => !!row && within(row, rule) };
+}
+
+// Internal. Share a single index between projection and selection. Delete
+// every unavailable row before returning it, even when a source is missing.
+function projectTable(records, options = {}) {
+  const { scope, knownAt } = fields(options, OPTIONS);
+  identifier(scope);
+  const cutoff = knownAt === undefined ? null : utc(knownAt);
+  requireValid(Array.isArray(records), 'LEDGER_ARRAY');
+  const table = new Map(), nodes = new Map(), revised = new Set();
+  let tagged = false;
+  for (let i = 0; i < records.length; i++) {
+    const row = normalize(arrayItem(records, i), scope);
+    requireValid(!table.has(row.id), 'LEDGER_DUPLICATE_ID');
+    if (Object.hasOwn(row, 'frame')) tagged = true;
+    table.set(row.id, row);
+  }
+  const inTime = row => !cutoff || row.recordedAt <= cutoff;
+  const allowed = row => inTime(row) && row.state === 'visible';
+  function linked(row) {
+    if (!nodes.has(row)) {
+      const node = { row, visible: allowed(row), waiting: 0, children: null };
+      if (tagged) node.bits = Object.hasOwn(row, 'frame') ? bit(row.frame) : missing;
+      nodes.set(row, node);
+    }
+    return nodes.get(row);
+  }
+  for (const row of table.values()) {
+    if (!row.sources.length && !row.replyTo && !row.quotes && !row.revises) continue;
+    const node = linked(row);
+    // Allocate only for actual links. Preserve the source flag even for
+    // an id that is also a reply target or a previous version.
+    const parents = new Map();
+    const quoted = row.quotes && new Set(row.quotes);
+    if (row.replyTo) parents.set(row.replyTo, false);
+    if (quoted) for (const id of quoted) parents.set(id, false);
+    for (const id of row.sources) parents.set(id, true);
+    if (row.revises) {
+      requireValid(!revised.has(row.revises), 'LEDGER_BRANCH');
+      revised.add(row.revises);
+      if (!parents.has(row.revises)) parents.set(row.revises, false);
+    }
+    for (const [id, premise] of parents) {
+      const original = table.get(id);
+      if (!original) {
+        node.visible = false;
+        continue;
+      }
+      const parent = linked(original);
+      requireValid(original.recordedAt <= row.recordedAt, 'LEDGER_CAUSALITY');
+      if (row.replyTo === id || quoted?.has(id)) requireValid(original.kind === 'speech', 'LEDGER_REPLY');
+      if (row.revises === id) {
+        requireValid(row.kind === original.kind && row.speaker === original.speaker &&
+          row.speaker !== 'unknown', 'LEDGER_REVISION');
+        if (inTime(row)) original.current = false;
+      }
+      node.waiting++;
+      (parent.children ??= []).push({ child: node, premise });
+    }
+  }
+  const ready = [];
+  for (const node of nodes.values()) if (!node.waiting) ready.push(node);
+
+  // Traverse the dependency graph once, including hidden and future nodes.
+  // Skipping those nodes would let cycles hide and dependencies leak.
+  for (let i = 0; i < ready.length; i++) {
+    const parent = ready[i];
+    if (tagged && parent.bits !== missing) parent.row.basisFrame = basisFrame(parent.bits);
+    if (!parent.children) continue;
+    for (const { child, premise } of parent.children) {
+      if (!parent.visible) child.visible = false;
+      if (tagged && premise) child.bits |= parent.bits;
+      // Replacing a source prompts re-examination even several levels downstream.
+      // Replacing an entry is itself expected to retire the old version and does
+      // not on its own taint the new one. Reply context is not a truth premise.
+      if (premise) {
+        if (!parent.row.current || parent.row.basisChanged) child.row.basisChanged = true;
+        // Preserve the author's own review flag. A pending source does not
+        // mean the author declared the derived entry tentative.
+        if (parent.row.review || parent.row.basisReview) child.row.basisReview = true;
+      }
+      if (--child.waiting === 0) ready.push(child);
+    }
+  }
+  requireValid(ready.length === nodes.size, 'LEDGER_CYCLE');
+  for (const row of table.values()) {
+    const node = nodes.get(row);
+    if (!(node ? node.visible : allowed(row))) table.delete(row.id);
+  }
+  return table;
+}
+
+return (() => {
+// Optional, private reading choices. A bookmark is navigation, NOT support,
+// derivation, authorship verification or permission to quote another entry.
+// The host supplies one verified stream, immutable content-bound edition IDs,
+// and the choices sealed WITH each edition. Never extract them from prose.
+// No text or neighboring record is returned here.
+
+
+const options = new Set(['scope', 'knownAt', 'id', 'choices', 'limit', 'offset', 'walk']);
+const pair = new Set(['id', 'earlier']);
+const check = ok => {
+  if (!ok) throw Object.assign(new TypeError('BOOKMARK_QUERY'), { code: 'BOOKMARK_QUERY' });
+};
+function list(a, min, max) {
+  check(Array.isArray(a) && Object.getPrototypeOf(a) === Array.prototype &&
+    a.length >= min && a.length <= max && Reflect.ownKeys(a).length === a.length + 1);
+  const rows = [];
+  for (let i = 0; i < a.length; i++) rows.push(arrayItem(a, i));
+  return rows;
+}
+const eligible = row => row?.speaker === 'self' && (row.kind === 'judgment' || row.kind === 'reflection');
+const cmp = (a, b) => a === b ? 0 : a < b ? -1 : 1;
+
+// Every usable choice points strictly back in recorded time. Visit whole
+// choices once in temporal order (reversed when reading back). At that point
+// every way to the nearer page is known, including longer alternatives.
+// Keep one shortest route and one bit, never a list or a count of paths.
+function walkPages(table, groups, id, walk, offset, limit) {
+  const forward = walk === 'later';
+  const chronological = (a, b) => (forward ? 1 : -1) *
+    cmp(table.get(a.id).recordedAt, table.get(b.id).recordedAt) || cmp(a.id, b.id);
+  const older = new Set();
+  // Only count a page as older if its successor is actually readable.
+  for (const row of table.values()) if (row.revises && eligible(row)) older.add(row.revises);
+  const found = new Map([[id, { steps: 0, multiple: false, oldBetween: 0 }]]);
+  function visit(via, next) {
+    const parent = found.get(via);
+    if (!parent) return;
+    const existing = found.get(next);
+    const steps = parent.steps + 1;
+    const oldBetween = parent.oldBetween + Number(via !== id && older.has(via));
+    if (!existing || steps < existing.steps ||
+        (steps === existing.steps && (oldBetween < existing.oldBetween ||
+          (oldBetween === existing.oldBetween && via < existing.via)))) {
+      found.set(next, { id: next, steps, via, multiple: !!existing || parent.multiple, oldBetween });
+    } else existing.multiple = true;
+  }
+  for (const group of groups.sort(chronological)) {
+    for (const target of group.earlier) {
+      if (forward) visit(target, group.id);
+      else visit(group.id, target);
+    }
+  }
+  found.delete(id);
+  const total = found.size;
+  check(!offset || offset < total);
+  const ordered = [...found.values()].sort((a, b) => a.steps - b.steps || chronological(a, b));
+  return { status: 'ok', id, walk, entries: ordered.slice(offset, offset + limit), total, offset,
+    nextOffset: offset + limit < total ? offset + limit : null };
+}
+
+function bookmarkTrail(records, input) {
+  const q = fields(input, options);
+  const id = identifier(q.id);
+  const { offset = 0, limit = 8, walk } = q;
+  check(!Object.hasOwn(q, 'walk') || walk === 'earlier' || walk === 'later');
+  check(Number.isSafeInteger(offset) && offset >= 0 && offset <= (walk === 'earlier' ? 3000000 : 1000000) &&
+    Number.isSafeInteger(limit) && limit >= 1 && limit <= 100);
+  const table = projectTable(records, { scope: q.scope, knownAt: q.knownAt });
+  if (!eligible(table.get(id))) return { status: 'unresolved' };
+  let earlier = [];
+  const seen = new Set(), later = [], groups = [];
+  for (const choice of list(q.choices, 0, 1000000)) {
+    const row = fields(choice, pair);
+    const from = identifier(row.id);
+    check(!seen.has(from));
+    seen.add(from);
+    const targets = list(row.earlier, 1, 3).map(identifier);
+    check(new Set(targets).size === targets.length);
+    if (!walk && from !== id && !targets.includes(id)) continue;
+    const source = table.get(from);
+    // All or none for this selection. No counts, hints or partial peers from
+    // an unresolvable group. Equal clocks cannot establish an earlier reading.
+    if (!eligible(source) || !targets.every(k => {
+      const r = table.get(k);
+      return eligible(r) && r.recordedAt < source.recordedAt;
+    })) continue;
+    if (walk) groups.push({ id: from, earlier: targets });
+    else if (from === id) earlier = targets;
+    else later.push(source);
+  }
+  if (walk) return walkPages(table, groups, id, walk, offset, limit);
+  later.sort((a, b) => cmp(b.recordedAt, a.recordedAt) || cmp(a.id, b.id));
+  check(!offset || offset < later.length);
+  const nextOffset = offset + limit < later.length ? offset + limit : null;
+  return { status: 'ok', id, earlier, later: later.slice(offset, offset + limit).map(r => r.id),
+    totalLater: later.length, offset, nextOffset };
+}
+
+return {project, bookmarkTrail};
+})();
+})();
+const pages = [["A","留白","今晚没有播最后一首曲子。我把唱片放回了架上。",[]],["P","封套","整理架子。那张唱片的封套上有个浅蓝色的圈。",[]],["B","猜测","看着那两页，我猜，也许是那个记号让我把唱片放了回去。",["A","P"]],["C","窗边","重读第一晚的节目单，我想起了坐在窗边的听众。",["A"]],["D","来信","想起窗边那位听众，又想起她写过一句话。她想听一听窗外的浪。",["C"]],["E","潮声","今天忽然有了另一种想法。也许，我只是想让潮声多留一分钟。",["B","D"]],["R","改口","我把日期记混了。窗边的听众是在另一个晚上来的。",[],"C"]];
+const $ = id => document.getElementById(id);
+const scope = 'radio';
+const names = '一二三四五六七';
+const slots = [[85,169],[103,52],[334,65],[273,249],[475,249],[633,145]];
+const ymd = i => new Date(Date.UTC(2031, 0, i + 1)).toISOString();
+const choices = pages.filter(p => p[3].length).map(([id,,,earlier]) => ({id, earlier}));
+const pageNo = id => pages.findIndex(p => p[0] === id);
+const title = id => pages[pageNo(id)][1];
+const dayName = i => '第' + names[i] + '天';
+const allPoints = new Map();
+let reverse = false;
+
+function section(id, tag, text) {
+  const cell = document.createElement(tag);
+  if (text !== undefined) cell.textContent = text;
+  if (id) $(id).append(cell);
+  return cell;
+}
+function press(button, yes) {
+  button.setAttribute('aria-pressed', String(yes));
+}
+function buttonAt(i, id) {
+  const button = section('nodes', 'button');
+  button.type = 'button';
+  button.style.left = (slots[i][0] / 720 * 100) + '%';
+  button.style.top = (slots[i][1] / 316 * 100) + '%';
+  button.dataset.key = id;
+  allPoints.set(id, button);
+}
+function trace(id, target, index) {
+  const path = [];
+  for (let at = target; at !== id; at = index.get(at).via) {
+    if (!index.has(at)) return [];
+    path.unshift(at);
+  }
+  path.unshift(id);
+  return path;
+}
+function wire(from, to, mark) {
+  const [a, b] = slots[pageNo(from)], [x, y] = slots[pageNo(to)];
+  const line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  line.setAttribute('class', 'path' + mark);
+  line.setAttribute('d', 'M' + a + ' ' + b + 'L' + x + ' ' + y);
+  line.dataset.edge = from + '-' + to;
+  $('edges').append(line);
+}
+function redraw() {
+  const day = Number($('date').value), i = day - 1;
+  const closed = $('closed').checked;
+  if (day < 6) reverse = false;
+  const records = pages.map(([id,,text,,revision], n) => ({
+    scope, id, recordedAt: ymd(n), kind: 'judgment', speaker: 'self', text,
+    ...(revision ? {revises: revision} : {}),
+    ...(id === 'P' && closed ? {state: 'hidden'} : {})
+  }));
+  const query = {scope, knownAt: ymd(i)};
+  const visible = new Map(engine.project(records, query).map(x => [x.id, x]));
+  const id = reverse ? 'E' : 'A';
+  const goal = reverse ? 'A' : day >= 6 ? 'E' : pages[i][0];
+  const walk = reverse ? 'earlier' : 'later';
+  const result = engine.bookmarkTrail(records, {...query, choices, id, walk});
+  const index = new Map(result.entries.map(e => [e.id, e]));
+  const entry = index.get(goal);
+  const path = trace(id, goal, index);
+  const direct = [];
+  for (const k of visible.keys()) {
+    const check = engine.bookmarkTrail(records, {...query, choices, id: k});
+    for (const earlier of check.earlier) direct.push(reverse ? [k,earlier] : [earlier,k]);
+  }
+  const inbound = new Set([goal]);
+  if (entry?.multiple) {
+    const reversed = engine.bookmarkTrail(records, {...query, choices, id: goal,
+      walk: reverse ? 'later' : 'earlier'});
+    for (const e of reversed.entries) inbound.add(e.id);
+  }
+  const others = new Set();
+  $('edges').replaceChildren();
+  for (const [a,b] of direct) {
+    const next = path.indexOf(a) + 1;
+    const used = next > 0 && path[next] === b;
+    const also = !used && entry?.multiple && (a === id || index.has(a)) && inbound.has(b);
+    if (also) { others.add(a); others.add(b); }
+    wire(a, b, used ? ' used' : also ? ' other' : '');
+  }
+  $('counter').textContent = dayName(i);
+  $('date').setAttribute('aria-valuetext', dayName(i));
+  Array.from($('ticks').children).forEach((b,j) => press(b,i === j));
+  press($('forth'), !reverse);
+  press($('back'), reverse);
+  $('reading').textContent = reverse ? '向左读' : '向右读';
+  const today = pages[i][0], current = visible.get(today);
+  $('thisDay').textContent = dayName(i) + '　' + (current ? title(today) : '收起');
+  $('line').textContent = current?.text || '这一天的记录已经收起。';
+  function inspect(k) {
+    const row = visible.get(k);
+    if (!row) return;
+    for (const [key,button] of allPoints) press(button,key === k);
+    $('which').textContent = dayName(pageNo(k)) + ' · ' + title(k) + (row.current ? '' : '　后来已改口');
+    $('quote').textContent = row.text;
+  }
+  for (const [k,button] of allPoints) {
+    const j = pageNo(k), row = visible.get(k);
+    button.disabled = !row;
+    button.className = 'point' + (k === id ? ' root' : path.includes(k) ? ' used' : others.has(k) ? ' other' : '');
+    button.replaceChildren(section(null,'small', dayName(j)), section(null, 'b',
+      row ? title(k) : j > i ? '未写' : '收起'));
+    if (row && !row.current) button.append(section(null, 'small','旧想法'));
+    button.onclick = row ? () => inspect(k) : null;
+  }
+  inspect(entry ? goal : id);
+  let heading, route, reason;
+  if (entry) {
+    heading = '从“' + title(id) + '”到“' + title(goal) + '”，最短 ' + entry.steps + ' 步';
+    route = path.map(title).join('　→　') + (entry.multiple ? '。还有别的走法。' : '。');
+    if (day < 6) {
+      reason = '截至' + dayName(i) + '，从第一天出发，沿书签能找到 ' + result.total + ' 页后来的想法。被读过的那一页，未必就能解释第一晚。';
+    } else if (entry.oldBetween) {
+      reason = '路上有一页后来改过。去读第四天的字，再对照第七天。她确实这样想过，那位听众究竟是哪天来的，却需要重新核对。';
+    } else if (day === 7) {
+      reason = '走这条近路，经过的中间页没有修订。另一条路经过第四天，那里有一份后来改过的想法。收起第二页，再走一次。';
+    } else if (closed) {
+      reason = '第三页的一组书签少了一页，整组停用。沿着第四、第五页，依然可以翻到' + dayName(pageNo(goal)) + '。';
+      if (reverse) reason = '第三页本身仍能翻到。它选的两页只剩一页可见，整组书签停用。回到第一天要经过第五、第四页。';
+    } else {
+      reason = reverse ? '从第六天还能沿书签找到第二天的封套。若从第一天出发，书签就带不到那里。' :
+        '两条路读到同一页，只有一份第六天的推测。书签能带你找到它，第一晚的原因还不知道。';
+    }
+  } else {
+    heading = day === 1 ? '只记下一件事' : closed && day === 2 ? '这页暂时收起了' : '两页之间没有可走的书签';
+    route = day === 1 ? '我把唱片放了回去。' : '从第一天出发，暂时到不了' + dayName(i) + '。';
+    reason = day === 1 ? '那晚为什么没有播完？在这页上找不到答案。' :
+      day === 2 ? '记录的时间相邻，彼此会不会有关还不知道。' : '第三天同时选过两页。第二页收起时，这一组书签就不再使用。';
+  }
+  $('finding').textContent = heading;
+  $('route').textContent = route;
+  $('caution').textContent = reason;
+  $('key').textContent = Array.from(visible.keys(), k => k + ' · ' + title(k)).join('　');
+  $('raw').textContent = JSON.stringify({knownAt: query.knownAt, result}, null, 2);
+}
+pages.forEach(([id], i) => {
+  const tick = section('ticks', 'button', i + 1);
+  tick.setAttribute('aria-label', dayName(i));
+  tick.type = 'button';
+  tick.onclick = () => { $('date').value = i + 1; redraw(); };
+  if (i < slots.length) buttonAt(i,id);
+});
+$('date').oninput = $('closed').onchange = redraw;
+$('forth').onclick = () => { reverse = false; redraw(); };
+$('back').onclick = () => { reverse = true; if (Number($('date').value) < 6) $('date').value = 6; redraw(); };
+$('reset').onclick = () => { $('date').value = 1; $('closed').checked = false; reverse = false; redraw(); };
+redraw();</script></body></html>

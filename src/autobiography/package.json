@@ -1,0 +1,17 @@
+{
+  "name": "autobiography-darkroom",
+  "version": "0.43.0-rc.1",
+  "private": true,
+  "type": "module",
+  "description": "Offline autobiographical evidence, revision history and source-aware recall",
+  "exports": "./index.mjs",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "test": "node --test ledger.test.mjs source.test.mjs excerpt.test.mjs passage.test.mjs connections.test.mjs recall.test.mjs context.test.mjs reflection.test.mjs bookmarks.test.mjs reconsider.test.mjs receipts.test.mjs routes.test.mjs meaning.test.mjs reread.test.mjs statements.test.mjs weigh.test.mjs windows.test.mjs snapshots.test.mjs && node example.mjs",
+    "assessment": "node assessment.mjs 731",
+    "demo": "node build-lab.mjs",
+    "wind": "node build-lab.mjs wind"
+  }
+}

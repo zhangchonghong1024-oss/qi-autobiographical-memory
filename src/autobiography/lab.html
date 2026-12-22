@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>底片上的白线 · 回忆暗房</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper:#f7f5ed; --ink:#122f38; --blue:#225766; --muted:#50646a;
+      --rule:#c5cec7; --warm:#9c391e; --orange:#c8562d; --cool:#dce9e7;
+      --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+      --mono:"SFMono-Regular","Cascadia Mono","Consolas",monospace;
+    }
+    * { box-sizing:border-box }
+    body { margin:0; color:var(--ink); background:var(--paper); font:16px/1.55 system-ui,"PingFang SC","Microsoft YaHei",sans-serif }
+    main, header, footer { width:min(1100px,92%); margin-inline:auto }
+    button, input { font:inherit; color:inherit; border-radius:0 }
+    button { background:none; border:none; cursor:pointer; padding:0 }
+    :focus-visible { outline:3px solid var(--orange); outline-offset:4px }
+    h1,h2,p,figure,blockquote { margin:0 }
+    header,footer,.line,.top,.tools,.switch,.entry-top,.brand,.reset { display:flex; align-items:center; justify-content:space-between; gap:12px }
+    header { min-height:68px; border-bottom:1px solid var(--rule) }
+    .brand { gap:11px; font:700 21px var(--serif); letter-spacing:.11em }
+    .brand svg { width:38px }
+    .reset { gap:6px; font-size:14px; min-height:40px; color:var(--blue) }
+    .reset:hover,summary:hover { color:var(--warm) }
+    .top { gap:22px }
+    .small,footer { color:var(--muted); font-size:13px }
+    .intro { display:grid; grid-template-columns:44% minmax(0,1fr); gap:clamp(28px,5vw,70px); padding:28px 0 }
+    figure { background:#0b2b3a; position:relative; overflow:hidden; border-radius:3px; isolation:isolate }
+    figure>svg { display:block; position:absolute; inset:0; width:100%; height:100%; z-index:-1 }
+    figcaption { display:flex; justify-content:space-between; align-items:center; position:absolute; bottom:16px; left:5%; right:5%; color:#fff5db; font-size:12px; letter-spacing:.12em }
+    .mono, time, .day { font:13px var(--mono); letter-spacing:.04em }
+    .eyebrow { font-size:12px; font-weight:600; letter-spacing:.18em; color:var(--warm) }
+    h1 { margin:5px 0 9px; font:700 clamp(34px,4vw,49px)/1.2 var(--serif); letter-spacing:.03em }
+    .lead { line-height:1.75; text-wrap:pretty }
+    .when { margin-top:20px }
+    .when label { font-size:14px; font-weight:650 }
+    output { color:var(--warm); font-size:14px; font-weight:600 }
+    .range { margin:1px 18px 0 }
+    input[type="range"] { display:block; margin:0; width:100%; cursor:pointer; accent-color:var(--warm); height:30px }
+    .dates { display:flex; justify-content:space-between; margin-top:-5px }
+    .day { font-size:14px; min-height:29px; width:52px; color:var(--muted) }
+    .day[aria-pressed="true"] { color:var(--warm); font-weight:800; text-decoration:underline; text-underline-offset:4px }
+    .switch { cursor:pointer; margin-top:14px; min-height:44px; justify-content:start; gap:10px; flex-wrap:wrap; font-size:14px; border-top:1px dashed var(--rule); padding-top:10px }
+    .switch input { accent-color:var(--warm); width:19px; height:19px; margin:0; cursor:pointer }
+    .switch span { font-weight:650 }
+    .tools { gap:8px; padding:17px 0; border-bottom:1px solid var(--rule) }
+    .presets { display:flex; flex-wrap:wrap; gap:2px }
+    .presets button { font-size:15px; padding:9px clamp(8px,1.15vw,16px); min-height:44px; border-radius:3px; font-weight:550 }
+    .presets button:hover { background:var(--cool) }
+    .presets button[aria-pressed="true"] { background:var(--ink); color:white }
+    form { display:flex; flex:1; max-width:310px; min-width:225px; height:44px; border:1px solid #778f92; background:#fffef8; border-radius:3px }
+    form input { background:transparent; padding:0 12px; min-width:0; flex:1; border:none }
+    form input::placeholder { font-size:14px; color:#627073 }
+    form button { display:grid; place-items:center; width:44px; background:var(--blue); color:white }
+    form button:hover { background:var(--ink) }
+    form input:focus-visible { outline-offset:0 }
+    form[aria-current] { box-shadow:0 0 0 2px var(--ink) }
+    #error { margin:12px 0; color:var(--warm); font-weight:550 }
+    .readings { display:grid; grid-template-columns:29% minmax(0,1fr); gap:5.6%; padding:28px 0 24px }
+    h2 { font:700 clamp(22px,2.35vw,28px)/1.5 var(--serif); margin:6px 0 12px; text-wrap:balance }
+    .guide { overflow-wrap:anywhere; color:var(--muted); font-size:15px; line-height:1.8 }
+    #count { margin-top:18px; border-left:3px solid var(--orange); padding-left:10px; font-size:14px }
+    .entry { position:relative; padding:0 0 23px 26px; margin-left:5px }
+    .entry:last-child { padding-bottom:0 }
+    .entry:not(:last-child)::after { content:""; position:absolute; left:0; width:1px; background:var(--rule); top:14px; bottom:-8px }
+    .entry::before { content:""; position:absolute; top:8px; left:-4px; width:9px; height:9px; background:var(--blue); border-radius:50% }
+    .entry.old::before { background:var(--paper); border:1.5px solid var(--muted); left:-5px; top:7px }
+    .entry.center-line::before { background:var(--orange); box-shadow:0 0 0 4px var(--paper), 0 0 0 5px var(--orange) }
+    .center-line .entry-top, .center-line > p.small { color:var(--warm); font-weight:650 }
+    .entry-top { align-items:baseline; flex-wrap:wrap; gap:4px 12px; color:var(--blue); font-weight:650; font-size:14px }
+    .entry-top small { font-weight:500; font-size:13px; color:var(--muted) }
+    blockquote { font:600 19px/1.75 var(--serif); margin:5px 0 6px; overflow-wrap:anywhere }
+    mark { color:inherit; background:linear-gradient(transparent 53%,#f7d28f 53%) }
+    .aside, .blank { padding:13px 16px; margin:10px 0 0; background:#e7ede9; border-inline-start:2px solid #72969d; font-size:15px; line-height:1.7 }
+    .aside .entry-top { font-size:13px; margin-bottom:5px }
+    .blank { margin:0; padding:24px; min-height:126px; color:var(--muted) }
+    .blank b { display:block; color:var(--ink); font-size:18px; margin-bottom:8px }
+    .warning { font-size:14px; color:var(--warm); margin-top:8px }
+    details { border-top:1px solid var(--rule); padding:10px 0 16px; color:var(--muted); font-size:14px }
+    summary { width:fit-content; cursor:pointer; color:var(--blue); padding:8px 0 }
+    pre { white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.6; margin-bottom:0 }
+    footer { border-top:1px solid var(--rule); padding:19px 0 27px; line-height:1.7; flex-wrap:wrap }
+    [hidden] { display:none!important }
+    .intro>div,.readings>div,.tools,.presets,form { min-width:0 }
+    .brand { flex-shrink:0 }
+    .strip { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-block:1px solid var(--rule) }
+    .slot { position:relative; display:flex; flex-direction:column; justify-content:flex-start; text-align:start; padding:13px clamp(12px,2vw,24px) 14px; min-width:0 }
+    .slot:hover,.slot[aria-pressed="true"] { background:var(--cool) }
+    .slot[aria-pressed="true"] { box-shadow:inset 0 -3px var(--blue) }
+    .slot+.slot { border-inline-start:1px solid var(--rule) }
+    .slot+.slot::before {
+      content:""; display:block; width:8px; height:8px; border-top:1px solid var(--muted);
+      border-right:1px solid var(--muted); position:absolute; top:46%; left:-6px; transform:rotate(45deg)
+    }
+    .slot b,.slot span { display:block }
+    .slot b { font:700 19px/1.45 var(--serif) }
+    .slot b i { font:12px var(--mono); color:var(--warm); letter-spacing:.06em; margin-inline-end:9px }
+    .slot span { color:var(--muted); font-size:14px; margin-top:5px }
+    .slot time { font:inherit }
+    .slot em { font-style:normal }
+    .slot em::before { content:" · " }
+    .try { color:var(--blue); padding:10px 0 7px; min-height:42px; margin-top:8px; border-bottom:1px solid var(--rule); font-size:14px; text-align:start }
+    .try:hover { color:var(--warm); border-color:currentColor }
+    .slot[data-state="check"] span { color:var(--warm); font-weight:600 }
+    .tools { gap:15px; flex-wrap:wrap }
+    .presets button { font-size:14px; padding:8px clamp(7px,.85vw,12px) }
+    form { min-width:0; max-width:none; flex:1 1 400px; height:auto; align-items:stretch }
+    form select { border:none; border-right:1px solid var(--rule); min-width:5.6em; padding:0 7px; background:var(--paper); color:var(--blue); font:600 14px system-ui,"Microsoft YaHei",sans-serif; cursor:pointer }
+    form button { min-height:44px }
+    .fields { flex:1; min-width:0 }
+    .fields input { display:block; min-height:44px; width:100%; font-size:16px }
+    .fields input#second { border-top:1px dashed var(--rule) }
+    .fields input::placeholder { color:#56696b }
+    .fields textarea {
+      display:block; width:100%; padding:9px 12px; min-height:76px; max-height:16em; field-sizing:content; resize:vertical;
+      border:none; background:transparent; font:inherit; line-height:1.55; color:inherit
+    }
+    .fields textarea:focus-visible { outline-offset:0 }
+    .fields textarea::placeholder { color:#56696b }
+    .presets :is([data-task="frames"],[data-task="use"]):not([aria-pressed="true"]) { color:var(--warm) }
+    #framePicker { display:grid; gap:6px; margin:14px 0 8px; font-size:14px; color:var(--blue) }
+    #frameFilter {
+      min-width:0; max-width:100%; min-height:44px; padding:0 10px; font:inherit; font-weight:600;
+      background:#fffef8; border:1px solid #778f92; border-radius:3px; color:inherit; cursor:pointer
+    }
+    .frame { font-size:13px; padding:2px 7px; border-radius:2px; background:var(--cool); color:var(--blue) }
+    .frame.caution { background:#f6e3d5; color:#833114 }
+    .entry-top:has(.frame) { justify-content:flex-start }
+    .entry-top .frame { margin-right:auto }
+    .inspect { margin:14px 0 0; padding:0; list-style:none; font-size:14px; color:var(--blue) }
+    .inspect li+li { margin-top:5px }
+    .inspect li { overflow-wrap:anywhere }
+    .entry { line-height:1.6 }
+    .entry .warning,.entry .small { overflow-wrap:anywhere }
+    .controls { display:flex; align-items:center; gap:15px; flex-wrap:wrap; margin-top:6px }
+    .controls button,.back { font-size:14px; min-height:34px; color:var(--blue); font-weight:600 }
+    .controls button:hover,.back:hover { color:var(--warm); text-decoration:underline }
+    .back { margin-bottom:8px }
+    .ticket { border-block-start:1px solid var(--rule); padding:21px 0; display:grid; gap:3%; grid-template-columns:31% minmax(0,1fr); align-items:start }
+    .ticket h2 { font-size:22px; margin:5px 0 }
+    .ticket-art { background:var(--cool); padding:18px 20px; border-inline-start:3px solid var(--blue); border-radius:0 3px 3px 0 }
+    .ticket-art[data-state="check"] { border-color:var(--orange); background:#f4e8d6 }
+    .ticket-art b { font-size:17px }
+    .ticket-art p { margin-top:4px; font-size:15px }
+    .ticket-art .switch { border-color:#97a9a4; padding:8px 0 0; margin-top:12px; min-height:36px }
+    .ticket-art .switch span { font-weight:500 }
+    small,h2,b { overflow-wrap:anywhere }
+    .ticket-art input:disabled+span { color:var(--muted) }
+    .warn-note { line-height:1.65; font-size:14px; padding:12px 0; color:var(--warm) }
+    @media(max-width:960px) {
+      .intro { grid-template-columns:39% 1fr }
+      .switch { gap:6px }
+      .switch .small { width:100%; padding-inline-start:25px }
+      .tools { flex-wrap:wrap }
+      .presets { flex:1 0 100% }
+      .presets button { flex:auto }
+      form { max-width:none }
+    }
+    @media(max-width:720px) {
+      main, header, footer { width:90% }
+      header { min-height:55px }
+      .brand { font-size:18px }
+      .brand svg { width:31px }
+      .top .small { display:none }
+      .intro,.readings { grid-template-columns:minmax(0,1fr); gap:14px; padding:15px 0 }
+      figure { height:clamp(118px,34vw,212px) }
+      figcaption { bottom:8px; font-size:11px }
+      .lead { font-size:15px; text-wrap:balance }
+      .lead br { display:none }
+      .switch { margin-top:8px }
+      .switch .small { width:auto; font-size:12px; padding-inline-start:0 }
+      .when { margin-top:14px }
+      .presets { display:grid; grid-template-columns:repeat(3,1fr); gap:4px }
+      .presets button { padding:7px 2px; font-size:14px; min-height:40px }
+      .presets button { grid-column:auto; min-height:44px }
+      .presets { grid-template-columns:repeat(6,minmax(0,1fr)) }
+      .presets button { grid-column:span 2 }
+      .presets :is([data-task="frames"],[data-task="use"]) { grid-column:span 3; background:#e7ede9 }
+      .presets :is([data-task="frames"],[data-task="use"])[aria-pressed="true"] { background:var(--ink) }
+      .ticket { grid-template-columns:minmax(0,1fr); gap:10px; padding:17px 0 }
+      .ticket-art { padding:15px }
+      .strip { align-items:stretch }
+      .slot { padding:10px 10px 12px }
+      .slot b { font-size:17px }
+      .slot b i { display:block; margin:0 0 6px }
+      .slot span { font-size:13px; line-height:1.5 }
+      .slot time,.slot em { display:block }
+      .slot em::before { content:none }
+      .try { margin:0; padding:4px 0; justify-self:start }
+      .intro>div { min-width:0 }
+      .intro .lead { text-wrap:pretty }
+      .day { min-height:36px }
+      form select { padding:0 3px; font-size:14px }
+      .fields input { padding:0 8px }
+      .fields textarea { padding:9px 8px; font-size:16px; min-height:94px }
+      @supports not (field-sizing:content) { .fields textarea { min-height:150px } }
+      .fields input::placeholder { font-size:14px }
+      .controls button { min-height:42px }
+      .inspect { margin:3px 0 }
+      .tools { gap:9px }
+      .tools { padding:9px 0 }
+      .readings { gap:9px }
+      .readings>div:first-child { display:contents }
+      #method { display:none }
+      #count { margin:0 0 7px }
+      .guide { line-height:1.6; font-size:14px }
+      h2 { margin:0 }
+      blockquote { font-size:18px }
+      .entry { padding-left:19px }
+      .aside { padding:10px 12px }
+    }
+    @media(max-width:420px) {
+      .slot { padding-inline:9px }
+      .slot b { font-size:16px }
+      .slot span { font-size:12px }
+      .switch .small { width:100%; padding-left:25px }
+      .presets button { font-size:13px }
+      .entry-top small { font-size:12px }
+    }
+    @media(forced-colors:active) {
+      button[aria-pressed="true"] { outline:2px solid ButtonText }
+      .entry::before { border:1px solid }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 40 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M2 16a18 18 0 0 1 36 0M8 16a12 12 0 0 1 24 0M0 19h40M5 24h30M12 29h16"/>
+        <circle cx="20" cy="16" r="6" fill="#b74a28" stroke="none"/>
+      </svg>
+      回忆暗房
+    </div>
+    <div class="top">
+      <span class="small">自传体记忆实验 &nbsp; / &nbsp; 纯虚构 · 离线运行</span>
+      <button type="button" id="reset" class="reset">
+        <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M3 4v5h5M3.3 9a7 7 0 1 1 1.6 5.9"/>
+        </svg>
+        重新开始
+      </button>
+    </div>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="title">
+      <figure>
+        <svg viewBox="0 0 620 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="air" x2="0" y2="1">
+              <stop stop-color="#081e32"/><stop offset=".47" stop-color="#13475e"/>
+              <stop offset=".79" stop-color="#457b89"/><stop offset="1" stop-color="#f1a675"/>
+            </linearGradient>
+            <linearGradient id="sea" x2="0" y2="1">
+              <stop stop-color="#456d7b"/><stop offset=".34" stop-color="#203f53"/><stop offset="1" stop-color="#041c2c"/>
+            </linearGradient>
+            <linearGradient id="streak" x2="1" y2="0">
+              <stop stop-color="#bee3e6" stop-opacity="0"/><stop offset=".42" stop-color="#c1ebea"/>
+              <stop offset=".9" stop-color="#fff7dd"/><stop offset="1" stop-color="#fff7dd" stop-opacity="0"/>
+            </linearGradient>
+            <radialGradient id="glow">
+              <stop stop-color="#ffe296" stop-opacity=".92"/><stop offset=".24" stop-color="#ffa65f" stop-opacity=".3"/>
+              <stop offset="1" stop-color="#ffba7d" stop-opacity="0"/>
+            </radialGradient>
+            <pattern id="stars" width="195" height="129" patternUnits="userSpaceOnUse" patternTransform="rotate(10)">
+              <g fill="#d3e9e2">
+                <circle cx="62" cy="7" r=".7"/><circle cx="40" cy="26" r="1"/><circle cx="70" cy="87" r=".55"/>
+                <circle cx="139" cy="43" r=".85"/><circle cx="124" cy="117" r=".65"/><circle cx="88" cy="69" r=".9"/>
+                <circle cx="13" cy="103" r=".7"/><circle cx="180" cy="90" r=".6"/><circle cx="192" cy="30" r=".5"/>
+                <circle cx="105" cy="10" r=".4"/><circle cx="14" cy="65" r=".6"/><circle cx="153" cy="81" r=".6"/>
+              </g>
+            </pattern>
+            <filter id="grain" x="0" y="0" width="100%" height="100%">
+              <feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" stitchTiles="stitch"/>
+            </filter>
+          </defs>
+          <path fill="url(#air)" d="M0 0h620v267H0z"/>
+          <path fill="url(#stars)" d="M0 0h620v214H0z"/>
+          <g fill="none" stroke="#bdd4de" stroke-width=".7" opacity=".45">
+            <path d="M20 132Q87 97 134 51M162 16Q93 88 51 97M72 188Q118 157 153 102M143 132Q162 112 171 94M31 56Q48 50 75 32M8 201Q42 185 69 165M177 48Q198 14 210-10"/>
+            <path d="M231 104Q263 63 267 21M221 164Q262 128 271 99M362 134Q374 118 386 64M426 24Q429 79 411 122M444 95Q450 74 452 24M514 98Q524 51 521 34M548 105Q555 66 552 43"/>
+          </g>
+          <g fill="#fff4d4">
+            <circle cx="125" cy="63" r="1.8"/><circle cx="288" cy="89" r="1.3"/><circle cx="485" cy="161" r="1.7"/>
+            <path d="m173 78 1 5 5 1-5 1-1 5-1-5-5-1 5-1zM362 47l1 4 4 1-4 1-1 4-1-4-4-1 4-1z"/>
+          </g>
+          <path stroke="url(#streak)" stroke-width="1.5" d="M128 184 481 65"/>
+          <path fill="#26465b" d="m0 210 40 17 34 2 43 23 45-8 28 3 19 9 75 10H0zM620 190l-43 18-52 15-74 33-40 1-24 11h233z"/>
+          <path fill="url(#sea)" d="M0 266h620v114H0z"/>
+          <path fill="#a0bec3" opacity=".5" d="M0 275h116l-109 2zM118 272h126l-84 1zM154 296h186l-167 2zM219 287h137l-77 1zM54 319h229l-129 2zM17 309h112l-81 1zM254 326h125l-80 2zM6 354h150l-86 2zM247 274h160l-120 1z"/>
+          <g fill="#e3ac79">
+            <path d="M330 268h50l-26 2zM349 278h48l-35 2zM323 283h89l-61 2zM350 290h42l-25 2zM309 299h88l-74 2zM331 307h49l-28 2z"/>
+            <circle cx="102" cy="252" r="1.5"/><circle cx="113" cy="254" r="1.3"/><circle cx="126" cy="259" r="1"/>
+          </g>
+          <path d="m0 236 48 19 52 11 10 8H0zM620 225l-82 25-62 7-43 7-28 9h215z" fill="#132e40"/>
+          <g transform="translate(366 171)">
+            <path fill="#061b2b" d="M-14 87-7 8H7l7 79zM-12 5h24v5h-24zM-10-7 0-14 10-7zM-8-7H8V6H-8z"/>
+            <path fill="#cec3a2" d="M-11 78-6 11h8l-1 67z"/>
+            <path d="M0-21v10M-12 0h24M-11 0v8M11 0v8" fill="none" stroke="#061b2b" stroke-width="1.6"/>
+            <path fill="#ffe692" d="M-6-5H5v8H-6z"/>
+            <path fill="#061b2b" d="M-5 29h3v6h-3zM-6 49h3v6h-3z"/>
+            <circle r="43" fill="url(#glow)"/>
+            <path fill="#ffedb5" opacity=".13" d="M-3-3-239 1-241 56-3 2z"/>
+          </g>
+          <path fill="#071d2c" d="M620 249 535 264 501 249 452 250 410 236 374 241 337 245 319 257 286 265 458 268 436 280 393 304 365 335 301 352 254 380H620z"/>
+          <g fill="#091c29">
+            <path d="M394 237h29v16h-29zM389 238l17-11 22 11z"/>
+            <path d="M-1 325 42 319 139 345 189 380H-1z"/>
+          </g>
+          <path fill="#ffb768" d="M401 241h4v4h-4zM408 241h4v4h-4z"/>
+          <path d="M0 0h620v380H0z" opacity=".105" filter="url(#grain)"/>
+        </svg>
+        <figcaption><span>海岬 · 示意图</span><span class="mono">08 / 12 &nbsp; 21:42</span></figcaption>
+      </figure>
+      <div>
+        <p class="eyebrow">一卷星空底片 &nbsp; / &nbsp; 五天的记录</p>
+        <h1 id="title">底片上的白线</h1>
+        <p class="lead">我想把那晚的照片印成明信片。题名刚写好，同伴却改了底片说明。我的决定会跟着改变吗？</p>
+        <div class="when">
+          <div class="line">
+            <label for="cutoff">把日历拨到</label>
+            <output id="date" for="cutoff"></output>
+          </div>
+          <div class="range"><input type="range" id="cutoff" min="0" max="4" step="1" value="3"></div>
+          <div class="dates">
+            <button type="button" data-day="0" class="day" aria-label="截至八月十二日">08.12</button>
+            <button type="button" data-day="1" class="day" aria-label="截至八月十三日">08.13</button>
+            <button type="button" data-day="2" class="day" aria-label="截至八月十四日">08.14</button>
+            <button type="button" data-day="3" class="day" aria-label="截至八月十五日">08.15</button>
+            <button type="button" data-day="4" class="day" aria-label="截至八月十六日">08.16</button>
+          </div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="redact" autocomplete="off">
+          <span>模拟撤回最初的底片说明</span>
+          <small class="small">对回看的每一天都生效</small>
+        </label>
+      </div>
+    </section>
+    <div class="strip" role="group" aria-label="沿记录查看每一处的变化">
+      <button type="button" class="slot" data-task="print">
+        <b><i>01</i>底片说明</b>
+        <span id="sourceState"></span>
+      </button>
+      <button type="button" class="slot" data-task="change">
+        <b><i>02</i>我的判断</b>
+        <span id="ideaState"></span>
+      </button>
+      <button type="button" class="slot" data-task="plan">
+        <b><i>03</i>我的决定</b>
+        <span id="planState"></span>
+      </button>
+    </div>
+    <div class="tools">
+      <div class="presets" role="group" aria-label="选择问题">
+        <button type="button" data-task="today">当天变化</button>
+        <button type="button" data-task="impact">后来影响</button>
+        <button type="button" data-task="voices">两种看法</button>
+        <button type="button" data-task="reply">谁在答哪句</button>
+        <button type="button" data-task="both">分开问</button>
+        <button type="button" data-task="mix">一起核</button>
+        <button type="button" data-task="frames">回忆与想象</button>
+        <button type="button" data-task="use">沿用旧决定</button>
+      </div>
+      <form id="search" role="search" autocomplete="off">
+        <select id="mode" aria-label="查找方式">
+          <option value="revisit">整句</option>
+          <option value="find">原词</option>
+          <option value="compare">分两问</option>
+          <option value="retell">复述</option>
+        </select>
+        <div class="fields">
+          <input id="words" type="search" autocomplete="off" required maxlength="1560" spellcheck="false"
+            placeholder="明信片后来叫什么？" aria-label="你的问题或原词">
+          <textarea id="story" hidden rows="2" spellcheck="false" autocomplete="off"
+            placeholder="用自己的话说一遍，至多 4096 字" aria-label="整段复述，至多 4096 字"></textarea>
+          <input id="second" type="search" autocomplete="off" hidden maxlength="768" spellcheck="false"
+            placeholder="第二问" aria-label="第二个问题">
+        </div>
+        <button type="submit" aria-label="查找故事里的原件">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+            <circle cx="10" cy="10" r="6.7"/><path d="M15 15l6 6"/>
+          </svg>
+        </button>
+      </form>
+    </div>
+    <p id="error" role="alert" hidden></p>
+    <p id="notice" class="warn-note" role="status" hidden></p>
+    <section class="readings" aria-labelledby="topic" id="readings">
+      <div>
+        <button id="back" type="button" class="back" hidden>← 上一页材料</button>
+        <p class="eyebrow" id="method"></p>
+        <h2 id="topic" tabindex="-1"></h2>
+        <p class="guide" id="guide"></p>
+        <label id="framePicker" hidden>这条记录和它的依据
+          <select id="frameFilter" autocomplete="off">
+            <option value="">全部来源</option>
+            <option value="recalled">只看回忆</option>
+            <option value="imagined">只看想象</option>
+            <option value="mixed">来源混合</option>
+            <option value="unknown">来源未明</option>
+          </select>
+        </label>
+        <div id="currentPicker" hidden>
+          <label class="switch">
+            <input type="checkbox" id="currentOnly" autocomplete="off" aria-describedby="currentHelp">
+            <span>只看末版，排除待核</span>
+          </label>
+          <p id="currentHelp" class="small">本条及每一层依据都须是末版，且没有待核标记。核对原文是否被改动，还要看页末的复核码。</p>
+        </div>
+        <p id="count" role="status" aria-live="polite" aria-atomic="true"></p>
+        <ul id="checks" class="inspect" hidden></ul>
+        <button type="button" id="tryFee" class="try">试问　印明信片多少钱？ →</button>
+      </div>
+      <div id="entries"></div>
+    </section>
+    <section class="ticket" aria-labelledby="ticket-heading">
+      <div>
+        <p class="eyebrow">八月十四日 &nbsp; / &nbsp; 留存</p>
+        <h2 id="ticket-heading">旧决定还能核对吗？</h2>
+        <p class="small">复核码记住当时那项决定和它的全部来路。切换日期、模拟撤回或改字，看看结果有何不同。</p>
+      </div>
+      <div class="ticket-art" id="ticket">
+        <div role="status" aria-live="polite" aria-atomic="true">
+          <b id="sealTitle">正在对照当时的记录</b>
+          <p id="sealText"></p>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="tamper" autocomplete="off">
+          <span>模拟把初版说明里的一个字直接改掉</span>
+        </label>
+      </div>
+    </section>
+    <details>
+      <summary>查看本次查询、记录编号和复核过程</summary>
+      <p>所有操作都只在这份虚构档案里运行。时间为东八区。检索按当时能知道什么来回看，权限按现在核验。相同的复核码不能证明事情属实，也不能用来获取权限。</p>
+      <pre id="audit"></pre>
+    </details>
+    <noscript>请在允许本地脚本运行的浏览器中打开这一页。</noscript>
+  </main>
+  <footer>
+    <span>五天的故事、人物与记录均为虚构，插图不参与检索。</span>
+    <span>仅搜索这卷故事 · 无网络请求 · 不保存输入</span>
+  </footer>
+  <!--INLINE_APP-->
+</body>
+</html>
