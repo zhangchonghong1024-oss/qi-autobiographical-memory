@@ -4,12 +4,12 @@
 
 ## 再分发前
 
-这个仓库是「栖-自传体记忆系统」的私有审阅版。项目名称与内部源码的历史命名分开保留。`autobiography-darkroom` 是独立内核既有的包名，部分读本仍沿用“回忆暗房”。根包标有 `private: true`，没有配置自动发布。
+这里是「栖-自传体记忆系统」的源码仓库。`autobiography-darkroom` 是独立内核既有的包名，部分读本仍沿用“回忆暗房”。根包标有 `private: true`，用于防止误发到 npm。下载源码后即可按[复验指南](VERIFICATION.md)在本机运行。
 
 - [LICENSE](LICENSE) 原样保留日用工程携带的 MIT 版权、许可声明与上游说明。早期桥接与第三方运行时的说明保留其原始语境，不能据此推断本仓库包含那些服务。
-- [SurfCore](https://github.com/Mieksido/surfcore) 的历史移植或启发见 [联想](src/memory-associate.js)、[容量](src/memory-capacity.js)、[分析索引](src/memory-analysis-index.js)，参阅[上游许可](https://github.com/Mieksido/surfcore/blob/main/LICENSE)。保留原始署名与声明。公开发行前需再次检查每项来源和授权范围。
+- [SurfCore](https://github.com/Mieksido/surfcore) 的历史移植或启发见 [联想](src/memory-associate.js)、[容量](src/memory-capacity.js)、[分析索引](src/memory-analysis-index.js)。对应上游文件位于 `kernel/memory/`。这三个上游文件在历史提交 `e0c591e9787d13a3d1d91a06fbfeac33f8839806` 与 `v0.8.11-pre-release.1` 中逐字节一致。两版的许可文本有别。早期提交的许可与[根目录原件](LICENSE)仅换行不同，后者的[非商业使用许可原文](third-party/SurfCore-v0.8.11-LICENSE.txt)一并附上。复用时请核对具体来源版本并保留相应声明。
 - 复验使用合成记录。历史试验的两组外部汇总在复验预期表单列，不参与 43 项离线检查。没有打包外部评测数据集、第三方模型权重或第三方运行时。
-- 封面是为本项目生成的原创场景插画，使用 OpenAI 图像生成工具制作。信件、插画和项目标识的再使用条件需在公开前单独确认。
+- 封面是为本项目生成的原创场景插画，使用 OpenAI 图像生成工具制作。信件、插画和项目标识未单独声明再使用条件，若要单独使用，请先与作者确认。
 
 ## 哪些部分可能联网
 
